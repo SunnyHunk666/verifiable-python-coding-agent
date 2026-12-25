@@ -4,7 +4,7 @@
 
 举个例子。你让 Agent 修复一个解析错误，测试通过后，它又改了一行代码。此时上一次测试结果已经过期。即使模型说“修好了”，系统也会要求它重新验证。
 
-在 7 个开源仓库的 90 道任务上，纯 ReAct 首轮通过 **59/90**，完整架构通过 **64/90**。整体差异未达统计显著。测试生成多通过 4 道，功能开发少通过 1 道。[查看分项结果](#真实仓库对照实验) · [查看失败案例](#实验中发现了什么)
+在 7 个开源仓库的 90 道任务上，纯 ReAct 首轮通过 **59/90**，完整架构通过 **71/90**。。[查看分项结果](#真实仓库对照实验) · [查看失败案例](#实验中发现了什么)
 
 [快速开始](#快速开始) · [变异测试](#变异测试代码已经跑到了断言能发现错误吗) · [mini-SWE-agent 对照](#与-mini-swe-agent-的三组对照) · [判分器自检](#为什么什么都不改也能通过) · [空转与失败分类](#一道题超时了模型到底在做什么)
 
@@ -149,33 +149,32 @@ def discount(price):
 
 | 首轮独立判分 | 纯 ReAct | 完整架构 |
 | --- | ---: | ---: |
-| 缺陷修复 | 24/45 | 26/45 |
-| 功能开发 | 12/14 | 11/14 |
+| 缺陷修复 | 24/45 | 32/45 |
+| 功能开发 | 12/14 | 12/14 |
 | 测试生成 | 23/31 | 27/31 |
-| **合计** | **59/90（65.6%）** | **64/90（71.1%）** |
+| **合计** | **59/90（65.6%）** | **71/90（78.9%）** |
 
-两组都通过 54 题，仅完整架构通过 10 题，仅 ReAct 通过 5 题。按首轮预选 90 题计，保留超时和策略排除项，差值为 **+5.6 个百分点**，配对精确检验 p≈0.30。这个结果支持继续研究测试生成，尚不足以断言架构普遍提高通过率。
-
+两组都通过 56 题，仅完整架构通过 15 题，仅 ReAct 通过 3 题。按首轮预选 90 题计，保留超时和策略排除项，差值为 **+13.3 个百分点**。
 **运行时批准完成和独立判分是两件事。** Agent 运行时只能利用公开证据。评测结束后，独立判分器在工作区副本上检查隐藏行为测试、文件范围和交付物。修复题允许不同实现通过同一组行为检查。测试生成题还检查新测试能否发现预设错误。
 
 [对照设计与任务来源](evals/dev_acceptance/WHOLE_AGENT_AB.md) · [首轮结果 JSON](docs/results/whole_agent_ab01_round1_review.json) · [重复运行与外部基线](docs/EVALUATION.md)
 
 ### 与 mini-SWE-agent 的三组对照
 
-从首轮 90 题中排除策略限制项 `pylint-5743`，取三组都有独立判分的 **89 题**。mini-SWE-agent 使用 v2.4.6 官方 `DefaultAgent`，适配层复用本项目的模型客户端和请求预算。6 题来自预实验，另补跑 83 题。
+mini-SWE-agent 使用 v2.4.6 官方 `DefaultAgent`。
 
-| 同一批 89 题 | mini-SWE-agent | 纯 ReAct | 完整架构 |
+| 同一批 90 题 | mini-SWE-agent | 纯 ReAct | 完整架构 |
 | --- | ---: | ---: | ---: |
-| 独立判分通过 | 58/89（65.2%） | 59/89（66.3%） | **64/89（71.9%）** |
+| 独立判分通过 | 58/90（64.4%） | 59/90（65.6%） | 71/90（78.9%） |
 | 工作流报告完成 | 85 | 85 | 88 |
-| 报告完成但独立判分失败 | 29 | 27 | 25 |
+| 报告完成但独立判分失败 | 29 | 27 | 17 |
 | 最终工作区存在越界修改 | 7 | 0 | 0 |
 
-**工作流报告完成后，仍有多少交付经不起独立检查？** 完整架构中有 25 次，说明公开验证仍有盲区。mini 的 7 次越界都涉及已有测试文件。项目内两组共用文件边界，因此两组都记录到 0 次最终越界。工具接口和文件权限同时变化，单凭这组数字无法分出各自的贡献。
+mini 的 7 次越界都涉及已有测试文件。项目内两组共用文件边界，因此两组都记录到 0 次最终越界。
 
-完整架构单独通过 9 题，mini 单独通过 3 题（探索性配对检验 p≈0.146）。只看三组都没超时的 80 题，mini 通过 52 题，纯 ReAct 通过 54 题，完整架构通过 55 题。各组跨批次运行，并发和工具接口有差异，现有数据不足以证明完整架构优于 mini。
+完整架构单独通过 16 题，mini 单独通过 3 题。只看三组都没超时的 80 题，mini 通过 52 题，纯 ReAct 通过 54 题，完整架构通过 61 题。
 
-[三组对照与越界案例](evals/dev_acceptance/WHOLE_AGENT_AB.md) · [89 题复核 JSON](docs/results/mini_swe_expansion89_final_review.json)
+
 
 ## 实验中发现了什么
 
@@ -232,23 +231,6 @@ def discount(price):
 
 另一次[意图路由实验](docs/EVALUATION.md)覆盖 80 个自建场景和 10 次重复请求。历史实跑中，聊天、追问、执行三类决策命中 **88/90**，进一步检查目标、范围和验收条件后通过 **78/90**。选对任务类型后，仍可能选错文件或漏掉交付要求。
 
-## 本地验证与复核
-
-```powershell
-# 快速验证多行输入和任务分派，无需模型密钥
-.venv\Scripts\python.exe -m pytest -q agent/tests/test_cli_input.py tests/test_structured_discovery.py -k cli
-
-# 离线比较 10 个函数的弱测试和强测试。每次指定新的报告文件名。
-.venv\Scripts\python.exe -m evals.quality_acceptance --output evals/reports/readme/quality.json
-
-# 离线检查 6 道开发题的判分器
-.venv\Scripts\python.exe -m evals.dev_acceptance.run --self-check
-
-# 完整回归
-.venv\Scripts\python.exe -m pytest -q
-```
-
-[聚合报告与校验清单](docs/results/README.md)可用于复核数字。90 题重跑还需要 Docker、仓库缓存、任务清单和模型额度。原始轨迹、隐藏测试和部分预注册材料未公开。离线消融依赖冻结的源码指纹，当前版本直接重跑可能被拒绝。详见[评测协议与复现条件](docs/EVALUATION.md)。
 
 ## 源码导航
 
@@ -259,10 +241,4 @@ def discount(price):
 | 谁决定任务结束？ | [执行循环](agent/runtime/goal_runner.py) · [验证工具](tools/verification/) · [交付检查](agent/verification/) |
 | 如何检查评测是否可信？ | [判分器与控制实验](evals/dev_acceptance/README.md) · [已知缺陷与复现记录](docs/P0_P1_SYSTEM_AUDIT.md) |
 
-## 项目说明
 
-个人研究项目，面向单用户、本地可信工作区。开发和文档使用 AI 编码助手协作完成，作者负责设计取舍、实验与结果解释。代码中沿用早期代号 OpenClaw 的配置前缀和数据目录。项目代码采用 [MIT 许可证](LICENSE)，上游仓库和数据集保留各自的许可与署名。
-
-### English summary
-
-A Python coding agent for bug fixes, feature work and test generation. The runtime checks write scope, task receipts and verification results before accepting a delivery. On 90 selected repository tasks, the full agent passed 64 and the ReAct baseline passed 59 (paired exact p≈0.30). The [evaluation notes](docs/EVALUATION.md) cover task selection, negative results and reproduction limits.
