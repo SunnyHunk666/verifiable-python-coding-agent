@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-5980__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_e79610cc.py",
+  "buggy_src": "import json\n\ndef sym_e79610cc_0(report):\n    if isinstance(report, (TestReport, CollectReport)):\n        data = report._to_json()\n        data['_report_type'] = report.__class__.__name__\n        return data\n\ndef sym_e79610cc_1(data):\n    if '_report_type' in data:\n        if data['_report_type'] == 'TestReport':\n            return TestReport._from_json(data)\n        elif data['_report_type'] == 'CollectReport':\n            return CollectReport._from_json(data)\n        assert False, 'Unknown report_type unserialize data: {}'.format(data['_report_type'])\n\nclass TestReport:\n\n    def __init__(self, value):\n        self.value = value\n\n    def _to_json(self):\n        return {'value': self.value}\n\n    @classmethod\n    def _from_json(cls, data):\n        return cls(data['value'])\n\nclass CollectReport:\n\n    def __init__(self, value):\n        self.value = value\n\n    def _to_json(self):\n        return {'value': self.value}\n\n    @classmethod\n    def _from_json(cls, data):\n        return cls(data['value'])\n",
+  "fixed_src": "import json\n\ndef sym_e79610cc_0(report):\n    if isinstance(report, (TestReport, CollectReport)):\n        data = report._to_json()\n        data['$report_type'] = report.__class__.__name__\n        return data\n\ndef sym_e79610cc_1(data):\n    if '$report_type' in data:\n        if data['$report_type'] == 'TestReport':\n            return TestReport._from_json(data)\n        elif data['$report_type'] == 'CollectReport':\n            return CollectReport._from_json(data)\n        assert False, 'Unknown report_type unserialize data: {}'.format(data['$report_type'])\n\nclass TestReport:\n\n    def __init__(self, value):\n        self.value = value\n\n    def _to_json(self):\n        return {'value': self.value}\n\n    @classmethod\n    def _from_json(cls, data):\n        return cls(data['value'])\n\nclass CollectReport:\n\n    def __init__(self, value):\n        self.value = value\n\n    def _to_json(self):\n        return {'value': self.value}\n\n    @classmethod\n    def _from_json(cls, data):\n        return cls(data['value'])\n",
+  "assertions": "serialized = sym_e79610cc_0(TestReport(42))\nassert serialized == {'value': 42, '$report_type': 'TestReport'}\nroundtrip = sym_e79610cc_1(serialized)\nassert isinstance(roundtrip, TestReport)\nassert roundtrip.value == 42\nserialized = sym_e79610cc_0(CollectReport('collected'))\nassert serialized == {'value': 'collected', '$report_type': 'CollectReport'}\nroundtrip = sym_e79610cc_1(serialized)\nassert isinstance(roundtrip, CollectReport)\nassert roundtrip.value == 'collected'\ntry:\n    sym_e79610cc_1({'$report_type': 'UnknownReport'})\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError('Expected AssertionError for unknown report type')\n",
+  "goal": "Provide an alternative to --result-log\nAfter discussion in https://github.com/pytest-dev/pytest/pull/4447#issuecomment-441132410, @RonnyPfannschmidt mentions he would like to provide a replacement to `--result-log` in the core before removing it (#3081).\n\nThis potentially is an easy contribution given that we have the `resultlog.py` plugin already which can be used as a starting point.\n\nI would like for us to discuss how that \"log file\" will look like in this issue. \n\n文件 mod_e79610cc.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5980",
+  "obfuscation": {
+    "mapping": {
+      "pytest_report_to_serializable": "sym_e79610cc_0",
+      "pytest_report_from_serializable": "sym_e79610cc_1"
+    },
+    "file_name": "mod_e79610cc.py"
+  }
+}

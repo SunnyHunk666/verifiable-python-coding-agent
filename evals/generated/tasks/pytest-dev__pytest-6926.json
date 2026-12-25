@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-6926",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "sys_capture_binary_writeorg.py",
+  "buggy_src": "import io\nimport os\nimport sys\nimport tempfile\n\n\nclass SysCaptureBinary:\n    def __init__(self, fd, tmpfile=None):\n        self._old = sys.stdout\n        self.tmpfile = tmpfile or tempfile.TemporaryFile()\n\n    def writeorg(self, data):\n        self._old.write(data)\n        self._old.flush()\n\n\ndef write_original_binary(capture, data):\n    capture.writeorg(data)\n",
+  "fixed_src": "import io\nimport os\nimport sys\nimport tempfile\n\n\nclass SysCaptureBinary:\n    def __init__(self, fd, tmpfile=None):\n        self._old = sys.stdout\n        self.tmpfile = tmpfile or tempfile.TemporaryFile()\n\n    def writeorg(self, data):\n        self._old.flush()\n        self._old.buffer.write(data)\n        self._old.buffer.flush()\n\n\ndef write_original_binary(capture, data):\n    capture.writeorg(data)\n",
+  "assertions": "class FakeStream:\n    def __init__(self):\n        self.buffer = io.BytesIO()\n    def flush(self):\n        pass\n\nold_stdout = sys.stdout\nsys.stdout = FakeStream()\ntry:\n    capture = SysCaptureBinary(1)\n    data = b'\\xff\\xfe'\n    try:\n        write_original_binary(capture, data)\n        assert capture._old.buffer.getvalue() == b'\\xff\\xfe'\n    except Exception as exc:\n        assert False, f'writeorg should accept binary data, got {exc!r}'\nfinally:\n    sys.stdout = old_stdout\n",
+  "goal": "SysCaptureBinary: decode in writeorg\nFixes https://github.com/pytest-dev/pytest/issues/6871.\n\n文件 sys_capture_binary_writeorg.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

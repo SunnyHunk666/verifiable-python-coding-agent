@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-8250",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "faulthandler_stderr.py",
+  "buggy_src": "import sys\nimport io\n\n\ndef _get_stderr_fileno():\n    try:\n        return sys.stderr.fileno()\n    except (AttributeError, io.UnsupportedOperation):\n        return None\n",
+  "fixed_src": "import sys\nimport io\n\n\ndef _get_stderr_fileno():\n    try:\n        fileno = sys.stderr.fileno()\n        # The Twisted Logger will return an invalid file descriptor since it is not backed\n        # by an FD. So, let's also forward this to the same code path as with pytest-xdist.\n        if fileno == -1:\n            raise AttributeError()\n        return fileno\n    except (AttributeError, io.UnsupportedOperation):\n        return None\n",
+  "assertions": "class FakeStderr:\n    def fileno(self):\n        return -1\n\nold_stderr = sys.stderr\nsys.stderr = FakeStderr()\ntry:\n    assert _get_stderr_fileno() is None\nfinally:\n    sys.stderr = old_stderr\n\nclass RealStderr:\n    def fileno(self):\n        return 2\n\nold_stderr = sys.stderr\nsys.stderr = RealStderr()\ntry:\n    assert _get_stderr_fileno() == 2\nfinally:\n    sys.stderr = old_stderr\n",
+  "goal": "Problem with faulthandler when used with Twisted Logger and \"pytest --capture=no\"\nDear `pytest` developers,\n\nthanks a stack for conceiving and maintaining this excellent package. I never expected to file an issue or submit a patch here, but here we go.\n\n### Introduction\n\n文件 faulthandler_stderr.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

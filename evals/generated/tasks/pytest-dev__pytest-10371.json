@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-10371",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "disable_loggers.py",
+  "buggy_src": "import logging\nfrom typing import List\n\n\ndef disable_loggers(loggers_to_disable: List[str]) -> None:\n    pass\n\n\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger(\"noisy_module\")\ndisable_loggers([\"noisy_module\"])\n",
+  "fixed_src": "import logging\nfrom typing import List\n\n\ndef disable_loggers(loggers_to_disable: List[str]) -> None:\n    if not loggers_to_disable:\n        return\n\n    for name in loggers_to_disable:\n        logger = logging.getLogger(name)\n        logger.disabled = True\n\n\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger(\"noisy_module\")\ndisable_loggers([\"noisy_module\"])\n",
+  "assertions": "assert logger.disabled is True\n",
+  "goal": "RFE: allow to selectively disable loggers from command-line\nA common debugging strategy is to study the logs.\nBut sometimes the program issues excessive logging messages, \nnecessitating the selective disabling of babbler loggers.\n\nThis SO captures the crux & solution of this Request For Enhancement:\n\n文件 disable_loggers.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

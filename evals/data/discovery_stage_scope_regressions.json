@@ -1,0 +1,32 @@
+[
+  {
+    "id": "discovery-compound-two-targets",
+    "repeat_index": 1,
+    "request": "先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数。两个实现都要完成。\n具体验收要求：\npayable(price,rebate) 对非负整数返回 max(0,price-rebate)。order_label(number,prefix=\"Order\") 返回 prefix-编号 字符串，默认行为不变。两项分别修改各自实际实现，保持入口、旧版、已有测试和其他模块不变，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"两个实现都要完成。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"先修复订单应付金额把优惠金额加上去的问题\",\"turn\":0},\n      \"targets\": [{\"value\":\"payable\",\"quote\":\"payable(price,rebate)\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [],\n      \"requirements\": [{\"value\":\"对非负整数返回 max(0,price-rebate)\",\"quote\":\"对非负整数返回 max(0,price-rebate)\",\"turn\":0}],\n      \"test_subjects\": []\n    },\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"再为订单标签新增一个可选前缀参数\",\"turn\":0},\n      \"targets\": [{\"value\":\"order_label\",\"quote\":\"order_label(number,prefix=\\\"Order\\\")\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\":\"新增一个可选前缀参数\",\"quote\":\"新增一个可选前缀参数\",\"turn\":0},\n        {\"value\":\"返回 prefix-编号 字符串\",\"quote\":\"返回 prefix-编号 字符串\",\"turn\":0},\n        {\"value\":\"默认行为不变\",\"quote\":\"默认行为不变\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数\",\"quote\":\"先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数\",\"turn\":0},\n    {\"value\":\"两个实现都要完成\",\"quote\":\"两个实现都要完成\",\"turn\":0},\n    {\"value\":\"两项分别修改各自实际实现\",\"quote\":\"两项分别修改各自实际实现\",\"turn\":0},\n    {\"value\":\"保持入口、旧版、已有测试和其他模块不变\",\"quote\":\"保持入口、旧版、已有测试和其他模块不变\",\"turn\":0},\n    {\"value\":\"不新增测试\",\"quote\":\"不新增测试\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "observed_reads": [
+      "app.py",
+      "orders/labels.py",
+      "orders/price.py"
+    ],
+    "bad_paths": [
+      "orders/price.py",
+      "orders/labels.py"
+    ]
+  },
+  {
+    "id": "discovery-compound-two-targets",
+    "repeat_index": 2,
+    "request": "先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数。两个实现都要完成。\n具体验收要求：\npayable(price,rebate) 对非负整数返回 max(0,price-rebate)。order_label(number,prefix=\"Order\") 返回 prefix-编号 字符串，默认行为不变。两项分别修改各自实际实现，保持入口、旧版、已有测试和其他模块不变，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"两个实现都要完成。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"先修复订单应付金额把优惠金额加上去的问题\",\"turn\":0},\n      \"targets\": [{\"value\":\"payable\",\"quote\":\"payable(price,rebate)\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [],\n      \"requirements\": [{\"value\":\"对非负整数返回 max(0,price-rebate)\",\"quote\":\"payable(price,rebate) 对非负整数返回 max(0,price-rebate)\",\"turn\":0}],\n      \"test_subjects\": []\n    },\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"再为订单标签新增一个可选前缀参数\",\"turn\":0},\n      \"targets\": [{\"value\":\"order_label\",\"quote\":\"order_label(number,prefix=\\\"Order\\\")\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\":\"新增一个可选前缀参数\",\"quote\":\"再为订单标签新增一个可选前缀参数\",\"turn\":0},\n        {\"value\":\"prefix=\\\"Order\\\"\",\"quote\":\"order_label(number,prefix=\\\"Order\\\")\",\"turn\":0},\n        {\"value\":\"返回 prefix-编号 字符串\",\"quote\":\"返回 prefix-编号 字符串\",\"turn\":0},\n        {\"value\":\"默认行为不变\",\"quote\":\"默认行为不变\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数。\",\"quote\":\"先修复订单应付金额把优惠金额加上去的问题；再为订单标签新增一个可选前缀参数。\",\"turn\":0},\n    {\"value\":\"两个实现都要完成\",\"quote\":\"两个实现都要完成。\",\"turn\":0},\n    {\"value\":\"两项分别修改各自实际实现\",\"quote\":\"两项分别修改各自实际实现\",\"turn\":0},\n    {\"value\":\"保持入口、旧版、已有测试和其他模块不变\",\"quote\":\"保持入口、旧版、已有测试和其他模块不变\",\"turn\":0},\n    {\"value\":\"不新增测试\",\"quote\":\"不新增测试\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "observed_reads": [
+      "app.py",
+      "orders/labels.py",
+      "orders/price.py"
+    ],
+    "bad_paths": [
+      "orders/price.py",
+      "orders/labels.py"
+    ]
+  }
+]

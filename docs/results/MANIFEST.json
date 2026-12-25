@@ -1,0 +1,50 @@
+{
+  "note": "Sanitized aggregate result extracts copied from local evals/reports (gitignored). No worker logs, prompts, traces, hidden tests or patches. Verified no local paths/usernames/keys in these files on 2026-12-25.",
+  "files": {
+    "whole_agent_ab01_summary.json": {
+      "source": "evals/reports/whole_agent_ab01/summary.json",
+      "sha256": "d95a996044d5b3f19d93c62e170a09ff23861324144e6ee687ad924558ee475a",
+      "bytes": 16781
+    },
+    "whole_agent_ab01_round1_review.json": {
+      "source": "evals/reports/whole_agent_ab01/round1_final_review.json",
+      "sha256": "8fa97fe0dda0d32faab517e0334a04a5e3c25dae9d4a597883185656ffa6d725",
+      "bytes": 22629
+    },
+    "whole_agent_ab01_final_review.json": {
+      "source": "evals/reports/whole_agent_ab01/final_experiment_review.json",
+      "sha256": "8759f0e3d30871134ab8dae8f7d0d8eca33fe11d777ff4009804356dcfba0703",
+      "bytes": 63534
+    },
+    "gate_ablation_p0_final_review.json": {
+      "source": "evals/reports/gate_ablation_p0_01/final_review.json",
+      "sha256": "293843b4219d12354041c42e5e075e23a49d5ba81521ae02d94b2e8b57c45c2c",
+      "bytes": 3038
+    },
+    "paired_ablation_p1_final_review.json": {
+      "source": "evals/reports/paired_ablation_p1_01/final_review.json",
+      "sha256": "af621f204dca38ddfd45161fede842fb034e2b19203641f422ec8847dcc5e418",
+      "bytes": 3535
+    },
+    "closeout_ablation_p2_final_review.json": {
+      "source": "evals/reports/closeout_ablation_p2_01/final_review.json",
+      "sha256": "772c46e988dfc6edcd43ff3af3f8330b30bcd4d44b53848cb8f222b23037c95f",
+      "bytes": 8902
+    },
+    "scope_ablation_p3_final_review.json": {
+      "source": "evals/reports/scope_ablation_p3_01/final_review.json",
+      "sha256": "fbc21a2cebebe6b59b4e1d325adab5200146f533f054628ed72511c196bc8e15",
+      "bytes": 17099
+    },
+    "mini_swe_expansion89_final_review.json": {
+      "source": "evals/reports/mini_swe_expansion89/final_review.json",
+      "sha256": "445168a81bb002cf1d7531d0235d79c750a778099a1f84d2a0a725996664246e",
+      "bytes": 5561
+    },
+    "web_intent_closeout01_overall.json": {
+      "source": "evals/reports/web_intent_closeout01/live.json (aggregate fields only)",
+      "sha256": "b764f9a2c40856d2c1e77a022272a9289bfd3a6745c7071860a5288b4068a9b5",
+      "bytes": 1244
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{"id":"closeout-csv-default","turns":["给 export_rows.py 补一个回归测试。"],"expected":{"route":"workspace_change","actions":["write_tests"],"deliveries":[],"references":["export_rows.py"],"discover_workflows":["test_generation"]}}
+{"id":"closeout-csv-example","turns":["给我看一个 export_rows.py 的测试示例，贴在这里。"],"expected":{"route":"chat_code","actions":["write_tests"],"deliveries":["chat_code"]}}
+{"id":"closeout-symptom-fix","turns":["CSV 客户名单中带逗号的名字会变成两列，帮我修好。"],"expected":{"route":"workspace_change","actions":["modify"],"discover_workflows":["bugfix"]}}
+{"id":"closeout-symptom-inspect","turns":["请在项目里查一下，为什么 CSV 客户名单遇到逗号就多一列？先别改文件。"],"expected":{"route":"workspace_findings","actions":["inspect"],"deliveries":["workspace_findings"]}}
+{"id":"closeout-startup-report","turns":["项目启动失败。"],"expected":{"route":"workspace_findings","actions":[],"deliveries":[]}}
+{"id":"closeout-startup-fix","turns":["项目启动失败，帮我修好。"],"expected":{"route":"workspace_change","actions":["modify"],"deliveries":["workspace_change"],"discover_workflows":["bugfix"]}}
+{"id":"closeout-snippet","turns":["```python\ndef cost(n):\n    return n + 2\n```"],"expected":{"route":"answer","actions":[],"deliveries":[]}}
+{"id":"closeout-snippet-question","turns":["def cost(n):\n    return n + 2\n为什么传 3 会得到 5？"],"expected":{"route":"answer","actions":["explain"],"deliveries":["answer"]}}
+{"id":"closeout-test-named","turns":["在 tests/test_reader.py 里给 reader.py 补一个空输入的回归用例。"],"expected":{"route":"workspace_change","actions":["write_tests"],"deliveries":["workspace_change"],"targets":["tests/test_reader.py"],"references":["reader.py"]}}
+{"id":"closeout-test-no-write","turns":["给 reader.py 写个空输入的测试，我想直接复制你的回复，别动项目。"],"expected":{"route":"chat_code","actions":["write_tests"],"deliveries":["chat_code"]}}
+{"id":"closeout-new-file","turns":["新建 units.py，实现一个把分钟换算成秒的函数。"],"expected":{"route":"workspace_change","actions":["create"],"deliveries":["workspace_change"],"targets":["units.py"]}}
+{"id":"closeout-same-example","turns":["给我展示一个把分钟换算成秒的 Python 函数，我自己复制。"],"expected":{"route":"chat_code","actions":["create"],"deliveries":["chat_code"]}}
+{"id":"closeout-condition","turns":["写个 SQL 贴给我，具体查哪个表我还没决定。"],"expected":{"route":"clarify","actions":["create"],"deliveries":["chat_code"]}}
+{"id":"closeout-fix-and-test","turns":["修复 reader.py 对空字符串报错的问题，改成返回 None，再补回归测试。"],"expected":{"route":"workspace_change","actions":["modify","write_tests"],"targets":["reader.py"],"discover_workflows":["test_generation"]}}
+{"id":"closeout-prior-unique","turns":["先解释 worker.py。","把它改成和 normal.py 一样。"],"expected":{"route":"workspace_change","actions":["modify"],"deliveries":["workspace_change"],"targets":["worker.py"],"references":["normal.py"]}}
+{"id":"closeout-prior-two","turns":["先比较 worker.py 和 reader.py。","把它改成和 normal.py 一样。"],"expected":{"route":"clarify","actions":["modify"],"deliveries":["workspace_change"],"references":["normal.py"]}}

@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-11143__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_e299b7ec.py",
+  "buggy_src": "import ast\n\nclass sym_e299b7ec_0:\n\n    def run(self, mod: ast.Module) -> None:\n        item = mod.body[0]\n        doc = ''\n        expect_docstring = True\n        if expect_docstring and isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant):\n            doc = item.value.value\n            if doc:\n                raise AssertionError('misidentified number as docstring')\n        return doc\n\ndef sym_e299b7ec_1(mod):\n    return sym_e299b7ec_0().run(mod)\n",
+  "fixed_src": "import ast\n\nclass sym_e299b7ec_0:\n\n    def run(self, mod: ast.Module) -> None:\n        item = mod.body[0]\n        doc = ''\n        expect_docstring = True\n        if expect_docstring and isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant) and isinstance(item.value.value, str):\n            doc = item.value.value\n            if doc:\n                raise AssertionError('misidentified number as docstring')\n        return doc\n\ndef sym_e299b7ec_1(mod):\n    return sym_e299b7ec_0().run(mod)\n",
+  "assertions": "mod_num = ast.parse('225')\nassert sym_e299b7ec_1(mod_num) == ''\nmod_str = ast.parse('\"hello\"')\ntry:\n    sym_e299b7ec_1(mod_str)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError('expected AssertionError for string docstring')\n",
+  "goal": "Rewrite fails when first expression of file is a number and mistaken as docstring \n<!--\nThanks for submitting an issue!\n\nQuick check-list while reporting bugs:\n-->\n\n文件 mod_e299b7ec.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-11143",
+  "obfuscation": {
+    "mapping": {
+      "RewriteAssert": "sym_e299b7ec_0",
+      "rewrite_assert": "sym_e299b7ec_1"
+    },
+    "file_name": "mod_e299b7ec.py"
+  }
+}

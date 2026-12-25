@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7499__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_dec95e42.py",
+  "buggy_src": "import re\n\ndef sym_dec95e42_0(regexp, value):\n    __tracebackhide__ = True\n    assert re.search(regexp, str(value)), 'Pattern {!r} does not match {!r}'.format(regexp, str(value))\n    return True\n",
+  "fixed_src": "import re\n\ndef sym_dec95e42_0(regexp, value):\n    __tracebackhide__ = True\n    msg = 'Regex pattern {!r} does not match {!r}.'\n    if regexp == str(value):\n        msg += ' Did you mean to `re.escape()` the regex?'\n    assert re.search(regexp, str(value)), msg.format(regexp, str(value))\n    return True\n",
+  "assertions": "regexp = 'Length of values (29) does not match length of index (30)'\nvalue = ValueError('Length of values (29) does not match length of index (30)')\ntry:\n    sym_dec95e42_0(regexp, value)\nexcept AssertionError as exc:\n    assert 'Did you mean to `re.escape()` the regex?' in str(exc)\nelse:\n    raise AssertionError('Expected AssertionError but none was raised')\n",
+  "goal": "suggestion: improve raises confusing message when matching\n- [x] a detailed description of the bug or suggestion\n  I would like `pytest.raises` to check if strings have parenthesis in them when match is not None, so that people have that lightbulb moment, rather than head-scratching when it presents two identical strings as not matching.\n\n  ```shell\n  E           AssertionError: Pattern 'Length of values (29) does not match length of index (30)' does not match 'Length of values (29) does not match length of index (30)'\n\n文件 mod_dec95e42.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7499",
+  "obfuscation": {
+    "mapping": {
+      "match_exception_value": "sym_dec95e42_0"
+    },
+    "file_name": "mod_dec95e42.py"
+  }
+}

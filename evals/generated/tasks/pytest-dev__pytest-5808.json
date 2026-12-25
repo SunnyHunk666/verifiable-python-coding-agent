@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-5808",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "pastebin_lexer.py",
+  "buggy_src": "def create_new_paste_params(contents):\n    params = {\"code\": contents, \"lexer\": \"python3\", \"expiry\": \"1week\"}\n    return params\n",
+  "fixed_src": "def create_new_paste_params(contents):\n    params = {\"code\": contents, \"lexer\": \"text\", \"expiry\": \"1week\"}\n    return params\n",
+  "assertions": "params = create_new_paste_params(\"some pytest output\")\nassert params[\"lexer\"] == \"text\"\nassert params[\"code\"] == \"some pytest output\"\nassert params[\"expiry\"] == \"1week\"\n",
+  "goal": "Lexer \"python3\" in --pastebin feature causes HTTP errors\nThe `--pastebin` option currently submits the output of `pytest` to `bpaste.net` using `lexer=python3`: https://github.com/pytest-dev/pytest/blob/d47b9d04d4cf824150caef46c9c888779c1b3f58/src/_pytest/pastebin.py#L68-L73\n\nFor some `contents`, this will raise a \"HTTP Error 400: Bad Request\".\n\nAs an example:\n\n文件 pastebin_lexer.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

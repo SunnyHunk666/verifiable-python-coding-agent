@@ -1,0 +1,8 @@
+FROM openclaw-pytest-8033-eval:3.9 AS legacy
+FROM openclaw-pytest-11178-eval:3.9
+
+# pytest 7 still imports these packages. Both are already in the cached legacy image.
+COPY --from=legacy /usr/local/lib/python3.9/site-packages/py /usr/local/lib/python3.9/site-packages/py
+COPY --from=legacy /usr/local/lib/python3.9/site-packages/py-1.10.0.dist-info /usr/local/lib/python3.9/site-packages/py-1.10.0.dist-info
+COPY --from=legacy /usr/local/lib/python3.9/site-packages/atomicwrites /usr/local/lib/python3.9/site-packages/atomicwrites
+COPY --from=legacy /usr/local/lib/python3.9/site-packages/atomicwrites-1.4.1.dist-info /usr/local/lib/python3.9/site-packages/atomicwrites-1.4.1.dist-info

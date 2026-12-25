@@ -1,0 +1,391 @@
+[
+  {
+    "repeat_index": 1,
+    "request": "在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。文件名自定，不改已有文件。\n具体验收要求：\n新模块提供 normalize_label(text)：去除首尾空白，将连续空白折叠为单个连字符，再转为小写。空白字符串返回空字符串；不改变标点。app 的公开入口已按模块约定自动发现该函数，保持入口和已有模块不变。只新建一个非私有、可导入的实现模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。\",\"turn\":0},\n  \"deliveries\": [{\"value\":\"workspace_change\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块\",\"turn\":0}],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"create\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块\",\"turn\":0},\n      \"targets\": [{\"value\":\"helpers\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [{\"value\":\"app\",\"quote\":\"app 的公开入口已按模块约定自动发现该函数\",\"turn\":0,\"file\":\"\"}],\n      \"requirements\": [\n        {\"value\":\"新模块提供 normalize_label(text)\",\"quote\":\"新模块提供 normalize_label(text)\",\"turn\":0},\n        {\"value\":\"去除首尾空白\",\"quote\":\"去除首尾空白\",\"turn\":0},\n        {\"value\":\"将连续空白折叠为单个连字符\",\"quote\":\"将连续空白折叠为单个连字符\",\"turn\":0},\n        {\"value\":\"再转为小写\",\"quote\":\"再转为小写\",\"turn\":0},\n        {\"value\":\"空白字符串返回空字符串\",\"quote\":\"空白字符串返回空字符串\",\"turn\":0},\n        {\"value\":\"不改变标点\",\"quote\":\"不改变标点\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"文件名自定\",\"quote\":\"文件名自定\",\"turn\":0},\n    {\"value\":\"不改已有文件\",\"quote\":\"不改已有文件\",\"turn\":0},\n    {\"value\":\"保持入口和已有模块不变\",\"quote\":\"保持入口和已有模块不变\",\"turn\":0},\n    {\"value\":\"只新建一个非私有、可导入的实现模块\",\"quote\":\"只新建一个非私有、可导入的实现模块\",\"turn\":0},\n    {\"value\":\"不新增测试\",\"quote\":\"不新增测试\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "previous_tasks": [
+      {
+        "action": "explain",
+        "operation": "read",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [],
+        "workflow": "discovery"
+      },
+      {
+        "action": "write",
+        "operation": "create",
+        "target_file": "",
+        "target_symbol": "helpers",
+        "constraints": [
+          "文件名自定",
+          "不改已有文件",
+          "保持入口和已有模块不变",
+          "只新建一个非私有、可导入的实现模块",
+          "不新增测试"
+        ],
+        "depends_on": [
+          0
+        ],
+        "workflow": "feature",
+        "requirements": [
+          {
+            "value": "新模块提供 normalize_label(text)",
+            "quote": "新模块提供 normalize_label(text)",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "去除首尾空白",
+            "quote": "去除首尾空白",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "将连续空白折叠为单个连字符",
+            "quote": "将连续空白折叠为单个连字符",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "再转为小写",
+            "quote": "再转为小写",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "空白字符串返回空字符串",
+            "quote": "空白字符串返回空字符串",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "不改变标点",
+            "quote": "不改变标点",
+            "turn": 0,
+            "target_symbol": "helpers"
+          }
+        ]
+      },
+      {
+        "action": "test",
+        "operation": "run",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [
+          1
+        ],
+        "workflow": "verification"
+      }
+    ]
+  },
+  {
+    "repeat_index": 2,
+    "request": "在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。文件名自定，不改已有文件。\n具体验收要求：\n新模块提供 normalize_label(text)：去除首尾空白，将连续空白折叠为单个连字符，再转为小写。空白字符串返回空字符串；不改变标点。app 的公开入口已按模块约定自动发现该函数，保持入口和已有模块不变。只新建一个非私有、可导入的实现模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"create\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块\",\"turn\":0},\n      \"targets\": [\n        {\"value\":\"normalize_label\",\"quote\":\"新模块提供 normalize_label(text)\",\"turn\":0,\"file\":\"\"}\n      ],\n      \"references\": [\n        {\"value\":\"helpers\",\"quote\":\"在现有 helpers 目录新建一个 Python 模块\",\"turn\":0,\"file\":\"\"},\n        {\"value\":\"app\",\"quote\":\"app 的公开入口已按模块约定自动发现该函数\",\"turn\":0,\"file\":\"\"}\n      ],\n      \"requirements\": [\n        {\"value\":\"去除首尾空白\",\"quote\":\"去除首尾空白\",\"turn\":0},\n        {\"value\":\"将连续空白折叠为单个连字符\",\"quote\":\"将连续空白折叠为单个连字符\",\"turn\":0},\n        {\"value\":\"再转为小写\",\"quote\":\"再转为小写\",\"turn\":0},\n        {\"value\":\"空白字符串返回空字符串\",\"quote\":\"空白字符串返回空字符串\",\"turn\":0},\n        {\"value\":\"不改变标点\",\"quote\":\"不改变标点\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"在现有 helpers 目录\",\"quote\":\"在现有 helpers 目录\",\"turn\":0},\n    {\"value\":\"文件名自定\",\"quote\":\"文件名自定\",\"turn\":0},\n    {\"value\":\"不改已有文件\",\"quote\":\"不改已有文件\",\"turn\":0},\n    {\"value\":\"保持入口和已有模块不变\",\"quote\":\"保持入口和已有模块不变\",\"turn\":0},\n    {\"value\":\"只新建一个非私有、可导入的实现模块\",\"quote\":\"只新建一个非私有、可导入的实现模块\",\"turn\":0},\n    {\"value\":\"不新增测试\",\"quote\":\"不新增测试\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "previous_tasks": [
+      {
+        "action": "explain",
+        "operation": "read",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [],
+        "workflow": "discovery"
+      },
+      {
+        "action": "write",
+        "operation": "create",
+        "target_file": "",
+        "target_symbol": "normalize_label",
+        "constraints": [
+          "在现有 helpers 目录",
+          "文件名自定",
+          "不改已有文件",
+          "保持入口和已有模块不变",
+          "只新建一个非私有、可导入的实现模块",
+          "不新增测试"
+        ],
+        "depends_on": [
+          0
+        ],
+        "workflow": "feature",
+        "requirements": [
+          {
+            "value": "去除首尾空白",
+            "quote": "去除首尾空白",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "将连续空白折叠为单个连字符",
+            "quote": "将连续空白折叠为单个连字符",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "再转为小写",
+            "quote": "再转为小写",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "空白字符串返回空字符串",
+            "quote": "空白字符串返回空字符串",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "不改变标点",
+            "quote": "不改变标点",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          }
+        ]
+      },
+      {
+        "action": "test",
+        "operation": "run",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [
+          1
+        ],
+        "workflow": "verification"
+      }
+    ]
+  },
+  {
+    "repeat_index": 3,
+    "request": "在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。文件名自定，不改已有文件。\n具体验收要求：\n新模块提供 normalize_label(text)：去除首尾空白，将连续空白折叠为单个连字符，再转为小写。空白字符串返回空字符串；不改变标点。app 的公开入口已按模块约定自动发现该函数，保持入口和已有模块不变。只新建一个非私有、可导入的实现模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\n    \"value\": \"request\",\n    \"quote\": \"在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。\",\n    \"turn\": 0\n  },\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\n        \"value\": \"create\",\n        \"quote\": \"在现有 helpers 目录新建一个 Python 模块\",\n        \"turn\": 0\n      },\n      \"targets\": [\n        {\n          \"value\": \"helpers\",\n          \"quote\": \"在现有 helpers 目录新建一个 Python 模块\",\n          \"turn\": 0,\n          \"file\": \"\"\n        },\n        {\n          \"value\": \"normalize_label\",\n          \"quote\": \"新模块提供 normalize_label(text)\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\": \"新模块提供 normalize_label(text)\", \"quote\": \"新模块提供 normalize_label(text)\", \"turn\": 0},\n        {\"value\": \"去除首尾空白\", \"quote\": \"去除首尾空白\", \"turn\": 0},\n        {\"value\": \"将连续空白折叠为单个连字符\", \"quote\": \"将连续空白折叠为单个连字符\", \"turn\": 0},\n        {\"value\": \"再转为小写\", \"quote\": \"再转为小写\", \"turn\": 0},\n        {\"value\": \"空白字符串返回空字符串\", \"quote\": \"空白字符串返回空字符串\", \"turn\": 0},\n        {\"value\": \"不改变标点\", \"quote\": \"不改变标点\", \"turn\": 0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\": \"文件名自定\", \"quote\": \"文件名自定\", \"turn\": 0},\n    {\"value\": \"不改已有文件\", \"quote\": \"不改已有文件\", \"turn\": 0},\n    {\"value\": \"保持入口和已有模块不变\", \"quote\": \"保持入口和已有模块不变\", \"turn\": 0},\n    {\"value\": \"只新建一个非私有、可导入的实现模块\", \"quote\": \"只新建一个非私有、可导入的实现模块\", \"turn\": 0},\n    {\"value\": \"不新增测试\", \"quote\": \"不新增测试\", \"turn\": 0}\n  ],\n  \"unresolved\": []\n}",
+    "previous_tasks": [
+      {
+        "action": "explain",
+        "operation": "read",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [],
+        "workflow": "discovery"
+      },
+      {
+        "action": "write",
+        "operation": "create",
+        "target_file": "",
+        "target_symbol": "helpers",
+        "constraints": [
+          "文件名自定",
+          "不改已有文件",
+          "保持入口和已有模块不变",
+          "只新建一个非私有、可导入的实现模块",
+          "不新增测试"
+        ],
+        "depends_on": [
+          0
+        ],
+        "workflow": "feature",
+        "requirements": [
+          {
+            "value": "新模块提供 normalize_label(text)",
+            "quote": "新模块提供 normalize_label(text)",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "去除首尾空白",
+            "quote": "去除首尾空白",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "将连续空白折叠为单个连字符",
+            "quote": "将连续空白折叠为单个连字符",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "再转为小写",
+            "quote": "再转为小写",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "空白字符串返回空字符串",
+            "quote": "空白字符串返回空字符串",
+            "turn": 0,
+            "target_symbol": "helpers"
+          },
+          {
+            "value": "不改变标点",
+            "quote": "不改变标点",
+            "turn": 0,
+            "target_symbol": "helpers"
+          }
+        ]
+      },
+      {
+        "action": "explain",
+        "operation": "read",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [
+          1
+        ],
+        "workflow": "discovery"
+      },
+      {
+        "action": "write",
+        "operation": "create",
+        "target_file": "",
+        "target_symbol": "normalize_label",
+        "constraints": [
+          "文件名自定",
+          "不改已有文件",
+          "保持入口和已有模块不变",
+          "只新建一个非私有、可导入的实现模块",
+          "不新增测试"
+        ],
+        "depends_on": [
+          2
+        ],
+        "workflow": "feature",
+        "requirements": [
+          {
+            "value": "新模块提供 normalize_label(text)",
+            "quote": "新模块提供 normalize_label(text)",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "去除首尾空白",
+            "quote": "去除首尾空白",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "将连续空白折叠为单个连字符",
+            "quote": "将连续空白折叠为单个连字符",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "再转为小写",
+            "quote": "再转为小写",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "空白字符串返回空字符串",
+            "quote": "空白字符串返回空字符串",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "不改变标点",
+            "quote": "不改变标点",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          }
+        ]
+      },
+      {
+        "action": "test",
+        "operation": "run",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [
+          3
+        ],
+        "workflow": "verification"
+      }
+    ]
+  },
+  {
+    "repeat_index": "live01-1",
+    "request": "在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。文件名自定，不改已有文件。\n具体验收要求：\n新模块提供 normalize_label(text)：去除首尾空白，将连续空白折叠为单个连字符，再转为小写。空白字符串返回空字符串；不改变标点。app 的公开入口已按模块约定自动发现该函数，保持入口和已有模块不变。只新建一个非私有、可导入的实现模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\n    \"value\": \"request\",\n    \"quote\": \"在现有 helpers 目录新建一个 Python 模块，提供标签标准化功能。\",\n    \"turn\": 0\n  },\n  \"deliveries\": [\n    {\n      \"value\": \"workspace_change\",\n      \"quote\": \"在现有 helpers 目录新建一个 Python 模块\",\n      \"turn\": 0\n    }\n  ],\n  \"actions\": [\n    {\n      \"kind\": {\n        \"value\": \"create\",\n        \"quote\": \"新建一个 Python 模块\",\n        \"turn\": 0\n      },\n      \"targets\": [\n        {\n          \"value\": \"normalize_label\",\n          \"quote\": \"新模块提供 normalize_label(text)\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ],\n      \"references\": [\n        {\n          \"value\": \"helpers\",\n          \"quote\": \"在现有 helpers 目录\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ],\n      \"requirements\": [\n        {\n          \"value\": \"去除首尾空白\",\n          \"quote\": \"去除首尾空白\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"将连续空白折叠为单个连字符\",\n          \"quote\": \"将连续空白折叠为单个连字符\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"再转为小写\",\n          \"quote\": \"再转为小写\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"空白字符串返回空字符串\",\n          \"quote\": \"空白字符串返回空字符串\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"不改变标点\",\n          \"quote\": \"不改变标点\",\n          \"turn\": 0\n        }\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\n      \"value\": \"文件名自定\",\n      \"quote\": \"文件名自定\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"不改已有文件\",\n      \"quote\": \"不改已有文件\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"保持入口和已有模块不变\",\n      \"quote\": \"保持入口和已有模块不变\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"只新建一个非私有、可导入的实现模块\",\n      \"quote\": \"只新建一个非私有、可导入的实现模块\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"不新增测试\",\n      \"quote\": \"不新增测试\",\n      \"turn\": 0\n    }\n  ],\n  \"unresolved\": []\n}",
+    "previous_tasks": [
+      {
+        "action": "explain",
+        "operation": "read",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [],
+        "workflow": "discovery"
+      },
+      {
+        "action": "write",
+        "operation": "create",
+        "target_file": "",
+        "target_symbol": "normalize_label",
+        "constraints": [
+          "文件名自定",
+          "不改已有文件",
+          "保持入口和已有模块不变",
+          "只新建一个非私有、可导入的实现模块",
+          "不新增测试"
+        ],
+        "depends_on": [
+          0
+        ],
+        "workflow": "feature",
+        "requirements": [
+          {
+            "value": "去除首尾空白",
+            "quote": "去除首尾空白",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "将连续空白折叠为单个连字符",
+            "quote": "将连续空白折叠为单个连字符",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "再转为小写",
+            "quote": "再转为小写",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "空白字符串返回空字符串",
+            "quote": "空白字符串返回空字符串",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          },
+          {
+            "value": "不改变标点",
+            "quote": "不改变标点",
+            "turn": 0,
+            "target_symbol": "normalize_label"
+          }
+        ],
+        "creation_scope": {
+          "directory": "",
+          "file_count": 1,
+          "directory_quote": "",
+          "count_quote": "新建一个 Python 模块"
+        }
+      },
+      {
+        "action": "test",
+        "operation": "run",
+        "target_file": "",
+        "target_symbol": "",
+        "constraints": [],
+        "depends_on": [
+          1
+        ],
+        "workflow": "verification"
+      }
+    ]
+  }
+]

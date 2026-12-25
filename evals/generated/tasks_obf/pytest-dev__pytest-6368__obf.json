@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-6368__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_7ec7f05c.py",
+  "buggy_src": "import os\n\ndef sym_7ec7f05c_0(package_files):\n    for fn in package_files:\n        is_simple_module = '/' not in fn and fn.endswith('.py')\n        is_package = fn.count('/') == 1 and fn.endswith('__init__.py')\n        if is_simple_module:\n            module_name, _ = os.path.splitext(fn)\n            yield module_name\n        elif is_package:\n            package_name = os.path.dirname(fn)\n            yield package_name\n",
+  "fixed_src": "import os\n\ndef sym_7ec7f05c_0(package_files):\n    package_files = list(package_files)\n    seen_some = False\n    for fn in package_files:\n        is_simple_module = '/' not in fn and fn.endswith('.py')\n        is_package = fn.count('/') == 1 and fn.endswith('__init__.py')\n        if is_simple_module:\n            module_name, _ = os.path.splitext(fn)\n            if module_name != 'setup':\n                seen_some = True\n                yield module_name\n        elif is_package:\n            package_name = os.path.dirname(fn)\n            seen_some = True\n            yield package_name\n    if not seen_some:\n        new_package_files = []\n        for fn in package_files:\n            parts = fn.split('/')\n            new_fn = '/'.join(parts[1:])\n            if new_fn:\n                new_package_files.append(new_fn)\n        if new_package_files:\n            for _module in sym_7ec7f05c_0(new_package_files):\n                yield _module\n",
+  "assertions": "assert list(sym_7ec7f05c_0(['pytest_mock/__init__.py', 'pytest_mock/plugin.py'])) == ['pytest_mock']\nassert list(sym_7ec7f05c_0(['src/pytest_mock/__init__.py', 'src/pytest_mock/plugin.py', 'setup.py'])) == ['pytest_mock']\nassert list(sym_7ec7f05c_0(['setup.py'])) == []\n",
+  "goal": "Module re-write doesn't work with non dist-info based installations\nMore context behind this issue is available at: https://github.com/pytest-dev/pytest-mock/issues/167\n\nTL;DR:\n\nThe function `sym_7ec7f05c_0` doesn't detect modules that can be rewritten, if they are installed by a method which doesn't adopt the dist-info format.\n\n文件 mod_7ec7f05c.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6368",
+  "obfuscation": {
+    "mapping": {
+      "_iter_rewritable_modules": "sym_7ec7f05c_0"
+    },
+    "file_name": "mod_7ec7f05c.py"
+  }
+}

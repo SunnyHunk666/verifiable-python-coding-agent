@@ -1,0 +1,48 @@
+{
+  "suite_sha256": "f778c7318986b5a2e280722aca683ed7ad5490144205510cbc1c294fe6cb8940",
+  "model": "gpt-6.2-sol",
+  "mode": "live",
+  "overall": {
+    "scenarios": 90,
+    "http_requests": 111,
+    "all_checks_passed": 78,
+    "decision_correct": 88,
+    "expected_goals": 30,
+    "returned_goals": 30,
+    "unrequested_goals": 0,
+    "missed_goals": 0,
+    "wrong_write_scopes": 0,
+    "writable_references": 0
+  },
+  "rounds": {
+    "1": {
+      "scenarios": 80,
+      "http_requests": 98,
+      "all_checks_passed": 69,
+      "decision_correct": 78,
+      "expected_goals": 24,
+      "returned_goals": 24,
+      "unrequested_goals": 0,
+      "missed_goals": 0,
+      "wrong_write_scopes": 0,
+      "writable_references": 0
+    },
+    "2": {
+      "scenarios": 10,
+      "http_requests": 13,
+      "all_checks_passed": 9,
+      "decision_correct": 10,
+      "expected_goals": 6,
+      "returned_goals": 6,
+      "unrequested_goals": 0,
+      "missed_goals": 0,
+      "wrong_write_scopes": 0,
+      "writable_references": 0
+    }
+  },
+  "errors": {
+    "wrong_delivery": 10,
+    "wrong_decision": 2
+  },
+  "note": "Aggregate-only extract; per-scenario rows and raw replies are not published."
+}

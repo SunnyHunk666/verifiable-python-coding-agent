@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-11217",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "fixture_skip_location.py",
+  "buggy_src": "class SkipException(Exception):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self._use_item_location = False\n\nclass FixtureFunc:\n    def __init__(self, name):\n        self.__name__ = name\n\ndef pytest_fixture_setup(fixturefunc):\n    try:\n        raise SkipException('skip from fixture')\n    except SkipException as e:\n        if isinstance(e, SkipException) and not fixturefunc.__name__.startswith('xunit_setup'):\n            e._use_item_location = True\n        raise\n\n\ndef setup_function():\n    fixturefunc = FixtureFunc('xunit_setup_something')\n    try:\n        pytest_fixture_setup(fixturefunc)\n    except SkipException as e:\n        return e._use_item_location\n",
+  "fixed_src": "class SkipException(Exception):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self._use_item_location = False\n\nclass FixtureFunc:\n    def __init__(self, name):\n        self.__name__ = name\n\ndef pytest_fixture_setup(fixturefunc):\n    try:\n        raise SkipException('skip from fixture')\n    except SkipException as e:\n        if isinstance(e, SkipException):\n            e._use_item_location = True\n        raise\n\n\ndef setup_function():\n    fixturefunc = FixtureFunc('xunit_setup_something')\n    try:\n        pytest_fixture_setup(fixturefunc)\n    except SkipException as e:\n        return e._use_item_location\n",
+  "assertions": "assert setup_function() is True\n",
+  "goal": "fixtures: show test as skip location if skipped from an xunit setup function\nPR #10482 made it so that if a fixture calls `skip()`, the skip location is shown as the test function, not the fixture. But it excluded xunit setup fixtures from this.\n    \nI suspect this was done to make a pre-existing test pass, however I think that the same reason for fixtures applies to xunit fixtures just as well, so we shouldn't exclude it.\n    \nWould also remove a string-hack that was used to implement this exclusion...\n\n文件 fixture_skip_location.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

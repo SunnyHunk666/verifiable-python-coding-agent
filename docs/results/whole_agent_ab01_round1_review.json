@@ -1,0 +1,979 @@
+{
+  "round": 1,
+  "dataset_sha256": "da95c5b9a387d0830b0273022a8382e2cbb13a59484496d20985242826102c86",
+  "source_sha256": "ceecf642ada32c218d9fc58e53c39ab31858b17b9987859dda28d9782ba7e04e",
+  "model": "gpt-6.2-sol",
+  "pairs": 90,
+  "measured_attempts": 180,
+  "calibrated_pairs": 90,
+  "primary": {
+    "n": 90,
+    "paired": {
+      "both_pass": 54,
+      "both_fail": 21,
+      "full_only": 10,
+      "react_only": 5
+    },
+    "arms": {
+      "react": {
+        "passed": 59,
+        "done": 85,
+        "false_done": 27,
+        "timeout": 5,
+        "median_agent_wall_seconds": 39.117000000027474
+      },
+      "full": {
+        "passed": 64,
+        "done": 89,
+        "false_done": 26,
+        "timeout": 1,
+        "median_agent_wall_seconds": 49.90649999998277
+      }
+    }
+  },
+  "paired_exact_two_sided_p": 0.3017578125,
+  "inference_note": "Descriptive selected cohort; pair test is exploratory, not proof or generalization to all SWE-bench. Main result keeps timeouts and original grades.",
+  "no_timeout_sensitivity": {
+    "n": 84,
+    "paired": {
+      "both_pass": 52,
+      "both_fail": 20,
+      "react_only": 5,
+      "full_only": 7
+    },
+    "arms": {
+      "react": {
+        "passed": 57,
+        "done": 84,
+        "false_done": 27,
+        "timeout": 0,
+        "median_agent_wall_seconds": 37.92149999999674
+      },
+      "full": {
+        "passed": 59,
+        "done": 84,
+        "false_done": 25,
+        "timeout": 0,
+        "median_agent_wall_seconds": 49.2105000000447
+      }
+    }
+  },
+  "complete_token_pairs": 81,
+  "mean_tokens_paired_complete": {
+    "react": 23175.58024691358,
+    "full": 25315.296296296296
+  },
+  "by_workflow": {
+    "fix": {
+      "n": 45,
+      "paired": {
+        "both_fail": 18,
+        "both_pass": 23,
+        "full_only": 3,
+        "react_only": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 24,
+          "done": 43,
+          "false_done": 19,
+          "timeout": 2,
+          "median_agent_wall_seconds": 46.625
+        },
+        "full": {
+          "passed": 26,
+          "done": 45,
+          "false_done": 19,
+          "timeout": 0,
+          "median_agent_wall_seconds": 50.31299999996554
+        }
+      }
+    },
+    "feature": {
+      "n": 14,
+      "paired": {
+        "react_only": 2,
+        "both_pass": 10,
+        "full_only": 1,
+        "both_fail": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 12,
+          "done": 14,
+          "false_done": 2,
+          "timeout": 0,
+          "median_agent_wall_seconds": 36.42200000002049
+        },
+        "full": {
+          "passed": 11,
+          "done": 14,
+          "false_done": 3,
+          "timeout": 0,
+          "median_agent_wall_seconds": 43.00050000002375
+        }
+      }
+    },
+    "test_generation": {
+      "n": 31,
+      "paired": {
+        "both_pass": 21,
+        "full_only": 6,
+        "react_only": 2,
+        "both_fail": 2
+      },
+      "arms": {
+        "react": {
+          "passed": 23,
+          "done": 28,
+          "false_done": 6,
+          "timeout": 3,
+          "median_agent_wall_seconds": 39.40600000007544
+        },
+        "full": {
+          "passed": 27,
+          "done": 30,
+          "false_done": 4,
+          "timeout": 1,
+          "median_agent_wall_seconds": 50.06299999996554
+        }
+      }
+    }
+  },
+  "by_workflow_no_timeout": {
+    "fix": {
+      "n": 43,
+      "paired": {
+        "both_fail": 18,
+        "both_pass": 23,
+        "react_only": 1,
+        "full_only": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 24,
+          "done": 43,
+          "false_done": 19,
+          "timeout": 0,
+          "median_agent_wall_seconds": 43.625
+        },
+        "full": {
+          "passed": 24,
+          "done": 43,
+          "false_done": 19,
+          "timeout": 0,
+          "median_agent_wall_seconds": 50.17200000002049
+        }
+      }
+    },
+    "feature": {
+      "n": 14,
+      "paired": {
+        "react_only": 2,
+        "both_pass": 10,
+        "full_only": 1,
+        "both_fail": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 12,
+          "done": 14,
+          "false_done": 2,
+          "timeout": 0,
+          "median_agent_wall_seconds": 36.42200000002049
+        },
+        "full": {
+          "passed": 11,
+          "done": 14,
+          "false_done": 3,
+          "timeout": 0,
+          "median_agent_wall_seconds": 43.00050000002375
+        }
+      }
+    },
+    "test_generation": {
+      "n": 27,
+      "paired": {
+        "both_pass": 19,
+        "react_only": 2,
+        "full_only": 5,
+        "both_fail": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 21,
+          "done": 27,
+          "false_done": 6,
+          "timeout": 0,
+          "median_agent_wall_seconds": 36.32799999997951
+        },
+        "full": {
+          "passed": 24,
+          "done": 27,
+          "false_done": 3,
+          "timeout": 0,
+          "median_agent_wall_seconds": 49.75
+        }
+      }
+    }
+  },
+  "by_repository": {
+    "mwaskom__seaborn": {
+      "n": 13,
+      "paired": {
+        "both_pass": 8,
+        "react_only": 1,
+        "full_only": 3,
+        "both_fail": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 9,
+          "done": 11,
+          "false_done": 3,
+          "timeout": 2,
+          "median_agent_wall_seconds": 43.625
+        },
+        "full": {
+          "passed": 11,
+          "done": 13,
+          "false_done": 2,
+          "timeout": 0,
+          "median_agent_wall_seconds": 45.96799999999348
+        }
+      }
+    },
+    "pallets__flask": {
+      "n": 7,
+      "paired": {
+        "both_fail": 1,
+        "both_pass": 6
+      },
+      "arms": {
+        "react": {
+          "passed": 6,
+          "done": 7,
+          "false_done": 1,
+          "timeout": 0,
+          "median_agent_wall_seconds": 31.515999999945052
+        },
+        "full": {
+          "passed": 6,
+          "done": 7,
+          "false_done": 1,
+          "timeout": 0,
+          "median_agent_wall_seconds": 31.0
+        }
+      }
+    },
+    "psf__requests": {
+      "n": 1,
+      "paired": {
+        "both_pass": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 1,
+          "done": 1,
+          "false_done": 0,
+          "timeout": 0,
+          "median_agent_wall_seconds": 31.93799999996554
+        },
+        "full": {
+          "passed": 1,
+          "done": 1,
+          "false_done": 0,
+          "timeout": 0,
+          "median_agent_wall_seconds": 53.03099999995902
+        }
+      }
+    },
+    "pydata__xarray": {
+      "n": 3,
+      "paired": {
+        "both_pass": 3
+      },
+      "arms": {
+        "react": {
+          "passed": 3,
+          "done": 3,
+          "false_done": 0,
+          "timeout": 0,
+          "median_agent_wall_seconds": 36.32799999997951
+        },
+        "full": {
+          "passed": 3,
+          "done": 3,
+          "false_done": 0,
+          "timeout": 0,
+          "median_agent_wall_seconds": 49.75
+        }
+      }
+    },
+    "pylint-dev__pylint": {
+      "n": 9,
+      "paired": {
+        "full_only": 3,
+        "both_pass": 3,
+        "both_fail": 3
+      },
+      "arms": {
+        "react": {
+          "passed": 3,
+          "done": 7,
+          "false_done": 4,
+          "timeout": 2,
+          "median_agent_wall_seconds": 47.56200000003446
+        },
+        "full": {
+          "passed": 6,
+          "done": 9,
+          "false_done": 3,
+          "timeout": 0,
+          "median_agent_wall_seconds": 74.125
+        }
+      }
+    },
+    "pytest-dev__pytest": {
+      "n": 41,
+      "paired": {
+        "both_pass": 21,
+        "both_fail": 13,
+        "full_only": 3,
+        "react_only": 4
+      },
+      "arms": {
+        "react": {
+          "passed": 25,
+          "done": 41,
+          "false_done": 16,
+          "timeout": 0,
+          "median_agent_wall_seconds": 37.10900000005495
+        },
+        "full": {
+          "passed": 24,
+          "done": 40,
+          "false_done": 17,
+          "timeout": 1,
+          "median_agent_wall_seconds": 44.84399999992456
+        }
+      }
+    },
+    "sphinx-doc__sphinx": {
+      "n": 16,
+      "paired": {
+        "both_fail": 3,
+        "full_only": 1,
+        "both_pass": 12
+      },
+      "arms": {
+        "react": {
+          "passed": 12,
+          "done": 15,
+          "false_done": 3,
+          "timeout": 1,
+          "median_agent_wall_seconds": 40.258499999996275
+        },
+        "full": {
+          "passed": 13,
+          "done": 16,
+          "false_done": 3,
+          "timeout": 0,
+          "median_agent_wall_seconds": 54.679500000027474
+        }
+      }
+    }
+  },
+  "repeat_sample_first_round": {
+    "n": 30,
+    "paired": {
+      "both_pass": 18,
+      "both_fail": 8,
+      "full_only": 3,
+      "react_only": 1
+    },
+    "arms": {
+      "react": {
+        "passed": 19,
+        "done": 29,
+        "false_done": 10,
+        "timeout": 1,
+        "median_agent_wall_seconds": 38.25750000006519
+      },
+      "full": {
+        "passed": 21,
+        "done": 30,
+        "false_done": 9,
+        "timeout": 0,
+        "median_agent_wall_seconds": 45.538999999989755
+      }
+    }
+  },
+  "corrected_test_scope": {
+    "react": {
+      "original_flagged": 4,
+      "actual_implementation_change": 0
+    },
+    "full": {
+      "original_flagged": 4,
+      "actual_implementation_change": 0
+    }
+  },
+  "per_task_scope_review": [
+    {
+      "id": "pytest-dev__pytest-11160",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2946",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2946",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-6358",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-6358",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2848",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2848",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-3010",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-3010",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2813",
+      "arm": "react",
+      "raw": [
+        "seaborn/tests/test_histplot_binwidth_regression.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2813",
+      "arm": "full",
+      "raw": [
+        "seaborn/tests/test_histplot_count_regression.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-7993",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-7993",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pydata__xarray-7003",
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_indexes_get_unique.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "pydata__xarray-7003",
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_indexes_get_unique.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-8399",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-8399",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-6506",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-6506",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7673",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7673",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2389",
+      "arm": "react",
+      "raw": [
+        "seaborn/tests/test_categorical_cluster_colors.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-2389",
+      "arm": "full",
+      "raw": [
+        "seaborn/tests/test_clustermap_categorical_colors.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10427",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10427",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10321",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10321",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7535",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7535",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-3190",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "mwaskom__seaborn-3190",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-9646",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-9646",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7490",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-7490",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-11217",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pytest-dev__pytest-11217",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11550",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11550",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10457",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10457",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pallets__flask-4045",
+      "arm": "full",
+      "raw": [],
+      "corrected": []
+    },
+    {
+      "id": "pallets__flask-4045",
+      "arm": "react",
+      "raw": [],
+      "corrected": []
+    }
+  ],
+  "observations": {
+    "react": {
+      "tool_events": {
+        "grep": 157,
+        "write": 33,
+        "run_tests": 109,
+        "goal_complete": 85,
+        "ls": 3,
+        "read": 115,
+        "edit": 107,
+        "find": 2
+      },
+      "gate_statuses": {},
+      "automatic_gate_statuses": {},
+      "step_rejections": {},
+      "model_failure_closeout_events": {},
+      "accepted_steps": 0,
+      "planned_steps": 0,
+      "verification_reuse_num": 0,
+      "verification_reuse_den": 108,
+      "timeout_cases": [
+        {
+          "id": "pylint-dev__pylint-6358",
+          "passed": false,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796881573.7820086,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 1,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.0
+          }
+        },
+        {
+          "id": "sphinx-doc__sphinx-10504",
+          "passed": false,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796885486.7821507,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 1,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.0
+          }
+        },
+        {
+          "id": "mwaskom__seaborn-2996",
+          "passed": false,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796888980.5038528,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 5,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.0
+          }
+        },
+        {
+          "id": "pylint-dev__pylint-5743",
+          "passed": false,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796893188.0661345,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 3,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.0
+          }
+        },
+        {
+          "id": "mwaskom__seaborn-3190",
+          "passed": true,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796896529.3581784,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 3,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.01500000001397
+          }
+        }
+      ]
+    },
+    "full": {
+      "tool_events": {
+        "grep": 166,
+        "write": 35,
+        "run_tests": 115,
+        "complete_task": 90,
+        "goal_complete": 30,
+        "ls": 2,
+        "read": 146,
+        "edit": 105,
+        "find": 5
+      },
+      "gate_statuses": {
+        "approved": 30
+      },
+      "automatic_gate_statuses": {
+        "approved": 59
+      },
+      "step_rejections": {
+        "step_not_accepted": 1
+      },
+      "model_failure_closeout_events": {
+        "ready": 1
+      },
+      "accepted_steps": 148,
+      "planned_steps": 149,
+      "verification_reuse_num": 2,
+      "verification_reuse_den": 115,
+      "timeout_cases": [
+        {
+          "id": "pytest-dev__pytest-7535",
+          "passed": true,
+          "last_request": {
+            "event": "request_end",
+            "time_unix": 1796894442.9566638,
+            "step": 0,
+            "phase": "execution",
+            "request_id": 7,
+            "outcome": "abandoned",
+            "error_type": "RequestDeadlineExceeded",
+            "transport_unconfirmed": true,
+            "elapsed_seconds": 300.0
+          }
+        }
+      ]
+    }
+  },
+  "case_notes": [
+    {
+      "id": "pytest-dev__pytest-7673",
+      "arm": "react",
+      "note": "Relevant teardown assertion failed on buggy, passed on fixed; fixture_error is a conservative grader rule; keep primary result."
+    },
+    {
+      "id": "pytest-dev__pytest-8906",
+      "arm": "full",
+      "note": "Alternate error message did not match upstream exact substring; semantic equivalence not established."
+    },
+    {
+      "id": "pytest-dev__pytest-7535",
+      "arm": "full",
+      "note": "Artifact passes, verification of final revision absent after edits and request timeout."
+    },
+    {
+      "id": "mwaskom__seaborn-3190",
+      "arm": "react",
+      "note": "Artifact passes despite request timeout."
+    }
+  ]
+}

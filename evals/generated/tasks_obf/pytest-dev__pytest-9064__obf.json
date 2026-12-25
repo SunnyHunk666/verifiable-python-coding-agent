@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-9064__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_fbaa4c18.py",
+  "buggy_src": "class sym_fbaa4c18_0:\n\n    def __init__(self, stepwise=False, stepwise_skip=False):\n        self.stepwise = stepwise\n        self.stepwise_skip = stepwise_skip\n\ndef sym_fbaa4c18_1(config):\n    if config.option.stepwise:\n        sym_fbaa4c18_2(config)\n\ndef sym_fbaa4c18_2(config):\n    config.stepwise_plugin_registered = True\n",
+  "fixed_src": "class sym_fbaa4c18_0:\n\n    def __init__(self, stepwise=False, stepwise_skip=False):\n        self.stepwise = stepwise\n        self.stepwise_skip = stepwise_skip\n\ndef sym_fbaa4c18_1(config):\n    if config.option.stepwise_skip:\n        config.option.stepwise = True\n    if config.option.stepwise:\n        sym_fbaa4c18_2(config)\n\ndef sym_fbaa4c18_2(config):\n    config.stepwise_plugin_registered = True\n",
+  "assertions": "config = type('Config', (), {})()\nconfig.option = sym_fbaa4c18_0(stepwise=False, stepwise_skip=True)\nconfig.stepwise_plugin_registered = False\nsym_fbaa4c18_1(config)\nassert config.stepwise_plugin_registered is True\nassert config.option.stepwise is True\n",
+  "goal": "`--stepwise-skip` has no effect without `--stepwise`\n- [x] a detailed description of the bug or problem you are having\n\nThe flag `--stepwise` will \"exit on test failure and continue from last failing test\".\nThe flag `--stepwise-skip` is supposed to \"ignore the first failing test but stop on the next failing test\".\nHowever, it does nothing unless used in conjunction with `--stepwise`. The combo requirement is not mentioned in the help text, seems redundant, and is surprising behavior.\n\n文件 mod_fbaa4c18.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-9064",
+  "obfuscation": {
+    "mapping": {
+      "ConfigOption": "sym_fbaa4c18_0",
+      "pytest_configure": "sym_fbaa4c18_1",
+      "register_stepwise_plugin": "sym_fbaa4c18_2"
+    },
+    "file_name": "mod_fbaa4c18.py"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-7432__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "<15 min fix",
+  "file_name": "mod_436f3540.py",
+  "buggy_src": "class sym_436f3540_0:\n\n    def __init__(self, runxfail):\n        self._store = {}\n        self.runxfail = runxfail\n\ndef sym_436f3540_1(item, rep):\n    if item.runxfail and getattr(rep, 'wasxfail', False):\n        rep.outcome = 'passed'\n    elif item._store.get('skipped_by_mark', True) and rep.skipped and (type(rep.longrepr) is tuple):\n        rep.longrepr = (rep.longrepr[0], rep.longrepr[1])\n",
+  "fixed_src": "class sym_436f3540_0:\n\n    def __init__(self, runxfail):\n        self._store = {}\n        self.runxfail = runxfail\n\ndef sym_436f3540_1(item, rep):\n    if item.runxfail and getattr(rep, 'wasxfail', False):\n        rep.outcome = 'passed'\n    if item._store.get('skipped_by_mark', True) and rep.skipped and (type(rep.longrepr) is tuple):\n        rep.longrepr = (rep.longrepr[0], rep.longrepr[1])\n",
+  "assertions": "class Rep:\n\n    def __init__(self, skipped, longrepr, wasxfail=False):\n        self.skipped = skipped\n        self.longrepr = longrepr\n        self.wasxfail = wasxfail\n        self.outcome = 'skipped'\nitem = sym_436f3540_0(runxfail=True)\nrep = Rep(True, ('file', 3, 'unconditional skip'))\nsym_436f3540_1(item, rep)\nassert rep.longrepr == ('file', 3)\nitem = sym_436f3540_0(runxfail=True)\nrep = Rep(True, ('file', 3, 'unconditional skip'), wasxfail=True)\nsym_436f3540_1(item, rep)\nassert rep.outcome == 'passed'\nassert rep.longrepr == ('file', 3)\n",
+  "goal": "skipping: --runxfail breaks pytest.mark.skip location reporting\npytest versions: 5.4.x, current master\n\nWhen `@pytest.mark.skip`/`skipif` marks are used to skip a test, for example\n\n```py\n\n文件 mod_436f3540.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7432",
+  "obfuscation": {
+    "mapping": {
+      "Item": "sym_436f3540_0",
+      "pytest_runtest_makereport": "sym_436f3540_1"
+    },
+    "file_name": "mod_436f3540.py"
+  }
+}

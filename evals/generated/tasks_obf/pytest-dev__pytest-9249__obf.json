@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-9249__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_34b2df82.py",
+  "buggy_src": "import re\nfrom typing import Iterator, NamedTuple\n\nclass sym_34b2df82_0:\n    IDENT = 'IDENT'\n\nclass sym_34b2df82_1(NamedTuple):\n    type: str\n    value: str\n    pos: int\n\nclass sym_34b2df82_2:\n    ident_re = re.compile('(:?\\\\w|:|\\\\+|-|\\\\.|\\\\[|\\\\]|\\\\\\\\)+')\n\n    def lex(self, input: str) -> Iterator[sym_34b2df82_1]:\n        pos = 0\n        while pos < len(input):\n            match = self.ident_re.match(input, pos)\n            if match:\n                value = match.group(0)\n                yield sym_34b2df82_1(sym_34b2df82_0.IDENT, value, pos)\n                pos = match.end()\n            else:\n                pos += 1\n",
+  "fixed_src": "import re\nfrom typing import Iterator, NamedTuple\n\nclass sym_34b2df82_0:\n    IDENT = 'IDENT'\n\nclass sym_34b2df82_1(NamedTuple):\n    type: str\n    value: str\n    pos: int\n\nclass sym_34b2df82_2:\n    ident_re = re.compile('(:?\\\\w|:|\\\\+|-|\\\\.|\\\\[|\\\\]|\\\\\\\\|/)+')\n\n    def lex(self, input: str) -> Iterator[sym_34b2df82_1]:\n        pos = 0\n        while pos < len(input):\n            match = self.ident_re.match(input, pos)\n            if match:\n                value = match.group(0)\n                yield sym_34b2df82_1(sym_34b2df82_0.IDENT, value, pos)\n                pos = match.end()\n            else:\n                pos += 1\n",
+  "assertions": "lexer = sym_34b2df82_2()\ntokens = list(lexer.lex('foo/playbook.yml'))\nident_values = [t.value for t in tokens if t.type == sym_34b2df82_0.IDENT]\nassert 'foo/playbook.yml' in ident_values\n",
+  "goal": "test ids with `/`s cannot be selected with `-k`\nBy default pytest 6.2.2 parametrize does user arguments to generate IDs, but some of these ids cannot be used with `-k` option because you endup with errors like  `unexpected character \"/\"` when trying to do so.\n\nThe solution for this bug is to assure that auto-generated IDs are sanitized so they can be used with -k option.\n\nExample:\n\n文件 mod_34b2df82.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-9249",
+  "obfuscation": {
+    "mapping": {
+      "TokenType": "sym_34b2df82_0",
+      "Token": "sym_34b2df82_1",
+      "ExpressionLexer": "sym_34b2df82_2"
+    },
+    "file_name": "mod_34b2df82.py"
+  }
+}

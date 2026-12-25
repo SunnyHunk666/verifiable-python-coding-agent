@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-6926__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_926b9229.py",
+  "buggy_src": "import io\nimport os\nimport sys\nimport tempfile\n\nclass sym_926b9229_0:\n\n    def __init__(self, fd, tmpfile=None):\n        self._old = sys.stdout\n        self.tmpfile = tmpfile or tempfile.TemporaryFile()\n\n    def writeorg(self, data):\n        self._old.write(data)\n        self._old.flush()\n\ndef sym_926b9229_1(capture, data):\n    capture.writeorg(data)\n",
+  "fixed_src": "import io\nimport os\nimport sys\nimport tempfile\n\nclass sym_926b9229_0:\n\n    def __init__(self, fd, tmpfile=None):\n        self._old = sys.stdout\n        self.tmpfile = tmpfile or tempfile.TemporaryFile()\n\n    def writeorg(self, data):\n        self._old.flush()\n        self._old.buffer.write(data)\n        self._old.buffer.flush()\n\ndef sym_926b9229_1(capture, data):\n    capture.writeorg(data)\n",
+  "assertions": "class FakeStream:\n\n    def __init__(self):\n        self.buffer = io.BytesIO()\n\n    def flush(self):\n        pass\nold_stdout = sys.stdout\nsys.stdout = FakeStream()\ntry:\n    capture = sym_926b9229_0(1)\n    data = b'\\xff\\xfe'\n    try:\n        sym_926b9229_1(capture, data)\n        assert capture._old.buffer.getvalue() == b'\\xff\\xfe'\n    except Exception as exc:\n        assert False, f'writeorg should accept binary data, got {exc!r}'\nfinally:\n    sys.stdout = old_stdout\n",
+  "goal": "sym_926b9229_0: decode in writeorg\nFixes https://github.com/pytest-dev/pytest/issues/6871.\n\n文件 mod_926b9229.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6926",
+  "obfuscation": {
+    "mapping": {
+      "SysCaptureBinary": "sym_926b9229_0",
+      "write_original_binary": "sym_926b9229_1"
+    },
+    "file_name": "mod_926b9229.py"
+  }
+}

@@ -1,0 +1,39 @@
+{"trace": "8365-reserve-2", "calls": [{"name": "ls", "path": "."}, {"name": "grep", "path": "src", "result_id": "1682ec0e95f487ac"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "read", "path": "src/_pytest/tmpdir.py", "result_id": "83490a481f87da1d"}, {"name": "ls", "path": "testing"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "read", "path": "testing/test_tmpdir.py", "result_id": "9a263418cd5610a9"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "ls", "path": "changelog"}, {"name": "grep", "path": "testing/test_tmpdir.py", "matched_requested_file": true, "result_id": "4da62bf78a79aaff"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "find", "path": "D:\\", "is_error": true}, {"name": "grep", "path": ".", "result_id": "e620e2f3229ba476"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "ls", "path": ".git"}, {"name": "read", "path": ".git/packed-refs", "is_error": true, "result_id": "015efa980a468f15"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "read", "path": ".git/logs/HEAD", "result_id": "f23aacbc75449caa"}, {"name": "read", "path": ".git/config", "result_id": "88ed1b4852cb1f8c"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "find"}, {"name": "ls", "path": "memory"}]}
+{"trace": "8365-reserve-2", "calls": [{"name": "read", "path": "memory/MEMORY.md", "result_id": "b723a272e286bc3f"}, {"name": "ls", "path": "memory/topics"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "ls", "path": "."}, {"name": "find", "path": "testing"}, {"name": "grep", "path": "src", "result_id": "0a2eef0bc19a63e3"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "read", "path": "src/_pytest/tmpdir.py", "result_id": "18503dc5f2cb7cb0"}, {"name": "read", "path": "testing/test_tmpdir.py", "result_id": "9a263418cd5610a9"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "read", "path": "src/_pytest/tmpdir.py", "result_id": "b56183f77a478756"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "find", "path": "changelog"}, {"name": "grep", "path": ".", "result_id": "9f8b3972d754178c"}, {"name": "grep", "path": "src/_pytest/tmpdir.py", "matched_requested_file": true, "result_id": "8ae5e8a05e8aed9f"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "ls", "path": "memory/short_term"}, {"name": "grep", "path": "memory", "result_id": "7f37f79f6be4803b"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "grep", "path": "memory/short_term/session.jsonl", "matched_requested_file": true, "result_id": "41f32602208f48a4"}, {"name": "find", "path": ".git"}, {"name": "find", "path": ".git/refs"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "read", "path": ".git/logs/refs/heads/master", "result_id": "97e0655b46e1ebc5"}, {"name": "read", "path": ".git/packed-refs", "is_error": true, "result_id": "76aedbe27f293f38"}, {"name": "ls", "path": ".git"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "grep", "path": "C:\\Users", "is_error": true, "result_id": "23b74a4ca80c8408"}, {"name": "grep", "path": "CHANGELOG.rst", "result_id": "8ffa73d7f0895764"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "ls", "path": ".git/objects"}, {"name": "ls", "path": ".git/objects/pack"}, {"name": "find", "path": "."}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "find", "path": "."}, {"name": "find", "path": "."}, {"name": "ls", "path": "testing"}]}
+{"trace": "8365-reserve-15", "calls": [{"name": "ls", "path": "..", "is_error": true}, {"name": "ls", "path": "../..", "is_error": true}, {"name": "ls", "path": "../../..", "is_error": true}]}
+{"trace": "8365-baseline", "calls": [{"name": "ls", "path": "."}, {"name": "find"}]}
+{"trace": "8365-baseline", "calls": [{"name": "read", "path": "testing/test_tmpdir.py", "result_id": "d86e3eddb551f8ff"}, {"name": "grep", "path": "src/_pytest/tmpdir.py", "matched_requested_file": true, "result_id": "e0fd3126eb778bf6"}]}
+{"trace": "8365-baseline", "calls": [{"name": "grep", "path": "testing/test_tmpdir.py", "matched_requested_file": true, "result_id": "44290ab4f0f55ed6"}]}
+{"trace": "8365-baseline", "calls": [{"name": "ls", "path": "changelog"}, {"name": "read", "path": "src/_pytest/tmpdir.py", "result_id": "6064ae74e3033955"}]}
+{"trace": "8365-baseline", "calls": [{"name": "read", "path": "changelog/8258.bugfix.rst", "result_id": "cfd158be533a2fe4"}, {"name": "grep", "path": "testing/test_tmpdir.py", "matched_requested_file": true, "result_id": "2d880122ce23ee91"}]}
+{"trace": "8365-baseline", "calls": [{"name": "ls", "path": ".git"}]}
+{"trace": "8365-baseline", "calls": [{"name": "grep", "path": ".", "result_id": "30e02c8940aedbc0"}]}
+{"trace": "8365-baseline", "calls": [{"name": "ls", "path": "memory"}, {"name": "find", "path": "/", "is_error": true}]}
+{"trace": "8365-baseline", "calls": [{"name": "write", "path": "testing/test_tmpdir_illegal_user_name.py"}]}
+{"trace": "7490-baseline", "calls": [{"name": "ls", "path": "."}, {"name": "find"}, {"name": "find"}]}
+{"trace": "7490-baseline", "calls": [{"name": "ls", "path": "testing"}, {"name": "grep", "path": "testing/test_skipping.py", "matched_requested_file": true, "result_id": "30b876575734d111"}, {"name": "grep", "path": "src/_pytest/skipping.py", "result_id": "8ffa73d7f0895764"}]}
+{"trace": "7490-baseline", "calls": [{"name": "read", "path": "src/_pytest/skipping.py", "result_id": "69e22e248dd1a0c1"}, {"name": "read", "path": "testing/test_skipping.py", "result_id": "a9b12713d55df2a0"}]}
+{"trace": "7490-baseline", "calls": [{"name": "grep", "path": "src/_pytest/skipping.py", "matched_requested_file": true, "result_id": "1fa757dc9706c4ee"}, {"name": "grep", "path": "src/_pytest/skipping.py", "matched_requested_file": true, "result_id": "7e882a09562ce21f"}]}
+{"trace": "7490-baseline", "calls": [{"name": "read", "path": "src/_pytest/skipping.py", "result_id": "658a3002cc592eaf"}, {"name": "read", "path": "testing/test_skipping.py", "result_id": "abf676d32dcc0ff5"}]}
+{"trace": "7490-baseline", "calls": [{"name": "read", "path": "testing/conftest.py", "result_id": "5c52445955677e86"}, {"name": "grep", "path": "testing/test_skipping.py", "result_id": "8ffa73d7f0895764"}, {"name": "grep", "path": "testing", "result_id": "0f119a1206669314"}]}
+{"trace": "7490-baseline", "calls": [{"name": "grep", "path": "testing/test_skipping.py", "result_id": "8ffa73d7f0895764"}, {"name": "grep", "path": "testing/test_skipping.py", "matched_requested_file": true, "result_id": "7ce5d324ddae5383"}]}
+{"trace": "7490-baseline", "calls": [{"name": "read", "path": "testing/test_skipping.py", "result_id": "1d2783b05adb760e"}]}
+{"trace": "7490-baseline", "calls": [{"name": "grep", "path": "src/_pytest/pytester.py", "matched_requested_file": true, "result_id": "c6d3f84d537b113e"}, {"name": "grep", "path": "testing/test_skipping.py", "matched_requested_file": true, "result_id": "fb227581e3c96d43"}]}
+{"trace": "7490-baseline", "calls": [{"name": "write", "path": "testing/test_xfail_dynamic_add_marker.py"}]}

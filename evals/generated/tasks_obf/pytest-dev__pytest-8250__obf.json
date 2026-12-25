@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-8250__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_e37a8b7f.py",
+  "buggy_src": "import sys\nimport io\n\ndef sym_e37a8b7f_0():\n    try:\n        return sys.stderr.fileno()\n    except (AttributeError, io.UnsupportedOperation):\n        return None\n",
+  "fixed_src": "import sys\nimport io\n\ndef sym_e37a8b7f_0():\n    try:\n        fileno = sys.stderr.fileno()\n        if fileno == -1:\n            raise AttributeError()\n        return fileno\n    except (AttributeError, io.UnsupportedOperation):\n        return None\n",
+  "assertions": "class FakeStderr:\n\n    def fileno(self):\n        return -1\nold_stderr = sys.stderr\nsys.stderr = FakeStderr()\ntry:\n    assert sym_e37a8b7f_0() is None\nfinally:\n    sys.stderr = old_stderr\n\nclass RealStderr:\n\n    def fileno(self):\n        return 2\nold_stderr = sys.stderr\nsys.stderr = RealStderr()\ntry:\n    assert sym_e37a8b7f_0() == 2\nfinally:\n    sys.stderr = old_stderr\n",
+  "goal": "Problem with faulthandler when used with Twisted Logger and \"pytest --capture=no\"\nDear `pytest` developers,\n\nthanks a stack for conceiving and maintaining this excellent package. I never expected to file an issue or submit a patch here, but here we go.\n\n### Introduction\n\n文件 mod_e37a8b7f.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8250",
+  "obfuscation": {
+    "mapping": {
+      "_get_stderr_fileno": "sym_e37a8b7f_0"
+    },
+    "file_name": "mod_e37a8b7f.py"
+  }
+}

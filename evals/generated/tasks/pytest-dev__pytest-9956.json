@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-9956",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "pytest_return_not_none_warning.py",
+  "buggy_src": "import warnings\n\n\nclass PytestDeprecationWarning(DeprecationWarning):\n    pass\n\n\nclass PytestReturnNotNoneWarning(PytestDeprecationWarning):\n    __module__ = \"pytest\"\n\n\ndef pytest_pyfunc_call(testfunction):\n    result = testfunction()\n    if hasattr(result, \"__await__\") or hasattr(result, \"__aiter__\"):\n        return 'skip'\n    return True\n",
+  "fixed_src": "import warnings\n\n\nclass PytestDeprecationWarning(DeprecationWarning):\n    pass\n\n\nclass PytestReturnNotNoneWarning(PytestDeprecationWarning):\n    __module__ = \"pytest\"\n\n\ndef pytest_pyfunc_call(testfunction):\n    result = testfunction()\n    if hasattr(result, \"__await__\") or hasattr(result, \"__aiter__\"):\n        return 'skip'\n    elif result is not None:\n        warnings.warn(\n            PytestReturnNotNoneWarning(\n                f\"Expected None, but test returned {result!r}, which will be an error in a \"\n                \"future version of pytest.  Did you mean to use `assert` instead of `return`?\"\n            )\n        )\n    return True\n",
+  "assertions": "def fake_test():\n    return 1\n\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter(\"always\")\n    pytest_pyfunc_call(fake_test)\n    assert len(caught) == 1\n    assert issubclass(caught[0].category, PytestReturnNotNoneWarning)\n\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter(\"always\")\n\n    def fake_test_none():\n        return None\n\n    pytest_pyfunc_call(fake_test_none)\n    assert len(caught) == 0\n",
+  "goal": "Test functions that return non-None should raise a warning/error\nConsider this test:\n\n```python\n# The function we're testing\ndef foo(a: int, b: int) -> int:\n\n文件 pytest_return_not_none_warning.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

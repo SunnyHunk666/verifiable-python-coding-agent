@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-5787__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "1-4 hours",
+  "file_name": "mod_e2d0384a.py",
+  "buggy_src": "class sym_e2d0384a_0:\n\n    def __init__(self, chain):\n        self.chain = chain\n\ndef sym_e2d0384a_1(rep):\n    \"\"\"Serialize a longrepr object, handling only non-chained exceptions.\"\"\"\n    result = {'reprcrash': rep.longrepr.reprcrash.__dict__.copy() if rep.longrepr.reprcrash else None, 'reprtraceback': rep.longrepr.reprtraceback.__dict__.copy() if rep.longrepr.reprtraceback else None, 'sections': rep.longrepr.sections}\n    return result\n\ndef sym_e2d0384a_2(rep):\n    \"\"\"Convert report object to JSON-serializable dict.\"\"\"\n    d = rep.__dict__.copy()\n    if hasattr(rep.longrepr, 'toterminal'):\n        d['longrepr'] = sym_e2d0384a_1(rep)\n    else:\n        d['longrepr'] = str(rep.longrepr)\n    return d\n",
+  "fixed_src": "class sym_e2d0384a_0:\n\n    def __init__(self, chain):\n        self.chain = chain\n\ndef sym_e2d0384a_1(rep):\n    \"\"\"Serialize a longrepr object, including chained exceptions.\"\"\"\n    result = {'reprcrash': rep.longrepr.reprcrash.__dict__.copy() if rep.longrepr.reprcrash else None, 'reprtraceback': rep.longrepr.reprtraceback.__dict__.copy() if rep.longrepr.reprtraceback else None, 'sections': rep.longrepr.sections}\n    if isinstance(rep.longrepr, sym_e2d0384a_0):\n        result['chain'] = [{'reprcrash': item.reprcrash.__dict__.copy() if item.reprcrash else None, 'reprtraceback': item.reprtraceback.__dict__.copy() if item.reprtraceback else None} for item in rep.longrepr.chain]\n    return result\n\ndef sym_e2d0384a_2(rep):\n    \"\"\"Convert report object to JSON-serializable dict.\"\"\"\n    d = rep.__dict__.copy()\n    if hasattr(rep.longrepr, 'toterminal'):\n        d['longrepr'] = sym_e2d0384a_1(rep)\n    else:\n        d['longrepr'] = str(rep.longrepr)\n    return d\n",
+  "assertions": "class ReprObj:\n\n    def toterminal(self):\n        pass\n\nclass Crash:\n\n    def __init__(self, path):\n        self.path = path\n\nclass DummyLongrepr:\n\n    def __init__(self):\n        self.reprcrash = Crash('main.py')\n        self.reprtraceback = None\n        self.sections = []\n        self.toterminal = lambda: None\n\nclass ChainItem:\n\n    def __init__(self, path):\n        self.reprcrash = Crash(path)\n        self.reprtraceback = None\n\nclass DummyReport:\n\n    def __init__(self):\n        self.longrepr = sym_e2d0384a_0([ChainItem('inner1.py'), ChainItem('inner2.py')])\n        self.longrepr.reprcrash = Crash('outer.py')\n        self.longrepr.reprtraceback = None\n        self.longrepr.sections = []\n        self.longrepr.toterminal = lambda: None\nrep = DummyReport()\nresult = sym_e2d0384a_2(rep)\nassert 'chain' in result['longrepr']\nassert len(result['longrepr']['chain']) == 2\nassert result['longrepr']['chain'][0]['reprcrash']['path'] == 'inner1.py'\nassert result['longrepr']['chain'][1]['reprcrash']['path'] == 'inner2.py'\nrep2 = DummyReport()\nrep2.longrepr = DummyLongrepr()\nresult2 = sym_e2d0384a_2(rep2)\nassert 'chain' not in result2['longrepr']\n",
+  "goal": "exception serialization should include chained exceptions\ngiven some simple tests:\n```\ndef test_chained_exception_with_from():\n    try:\n        try:\n\n文件 mod_e2d0384a.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5787",
+  "obfuscation": {
+    "mapping": {
+      "ExceptionChainRepr": "sym_e2d0384a_0",
+      "serialize_longrepr": "sym_e2d0384a_1",
+      "report_to_json": "sym_e2d0384a_2"
+    },
+    "file_name": "mod_e2d0384a.py"
+  }
+}

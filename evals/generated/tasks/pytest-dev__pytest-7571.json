@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "15 min - 1 hour",
+  "file_name": "caplog_level_restore.py",
+  "buggy_src": "import logging\n\nclass Handler(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.level = 0\n\n    def setLevel(self, level):\n        self.level = level\n\n    def emit(self, record):\n        pass\n\nclass Caplog:\n    def __init__(self):\n        self.handler = Handler()\n        self._initial_logger_levels = {}\n\n    def set_level(self, level):\n        self._initial_logger_levels.setdefault(None, logging.getLogger(None).level)\n        logging.getLogger(None).setLevel(level)\n        self.handler.setLevel(level)\n\n    def finalize(self):\n        for logger_name, level in self._initial_logger_levels.items():\n            logger = logging.getLogger(logger_name)\n            logger.setLevel(level)\n",
+  "fixed_src": "import logging\n\nclass Handler(logging.Handler):\n    def __init__(self):\n        super().__init__()\n        self.level = 0\n\n    def setLevel(self, level):\n        self.level = level\n\n    def emit(self, record):\n        pass\n\nclass Caplog:\n    def __init__(self):\n        self.handler = Handler()\n        self._initial_handler_level = None\n        self._initial_logger_levels = {}\n\n    def set_level(self, level):\n        self._initial_logger_levels.setdefault(None, logging.getLogger(None).level)\n        logging.getLogger(None).setLevel(level)\n        self._initial_handler_level = self.handler.level\n        self.handler.setLevel(level)\n\n    def finalize(self):\n        if self._initial_handler_level is not None:\n            self.handler.setLevel(self._initial_handler_level)\n        for logger_name, level in self._initial_logger_levels.items():\n            logger = logging.getLogger(logger_name)\n            logger.setLevel(level)\n",
+  "assertions": "caplog = Caplog()\ncaplog.set_level(42)\ncaplog.finalize()\nassert caplog.handler.level == 0\n",
+  "goal": "caplog fixture doesn't restore log level after test\nFrom the documentation at https://docs.pytest.org/en/6.0.0/logging.html#caplog-fixture, \"The log levels set are restored automatically at the end of the test\".\nIt used to work, but looks broken in new 6.0 release. Minimal example to reproduce:\n\n```\ndef test_foo(caplog):\n\n文件 caplog_level_restore.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-5404",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mock_unwrap.py",
+  "buggy_src": "import inspect\n\ndef _is_mocked(obj):\n    return hasattr(obj, '__wrapped__') and getattr(obj, '__wrapped__') is not obj\n\nreal_unwrap = inspect.unwrap\n\ndef _mock_aware_unwrap(obj, stop=None):\n    if stop is None:\n        return real_unwrap(obj, stop=_is_mocked)\n    else:\n        return real_unwrap(obj, stop=lambda obj: _is_mocked(obj) or stop(obj))\n\nclass BadObject:\n    @property\n    def __wrapped__(self):\n        raise KeyError('__wrapped__')\n",
+  "fixed_src": "import inspect\nimport warnings\n\ndef _is_mocked(obj):\n    return hasattr(obj, '__wrapped__') and getattr(obj, '__wrapped__') is not obj\n\nreal_unwrap = inspect.unwrap\n\ndef _mock_aware_unwrap(obj, stop=None):\n    try:\n        if stop is None or stop is _is_mocked:\n            return real_unwrap(obj, stop=_is_mocked)\n        return real_unwrap(obj, stop=lambda obj: _is_mocked(obj) or stop(obj))\n    except Exception as e:\n        warnings.warn(\n            \"Got %r when unwrapping %r.  This is usually caused \"\n            \"by a violation of Python's object protocol; see e.g. \"\n            \"https://github.com/pytest-dev/pytest/issues/5080\" % (e, obj),\n            UserWarning,\n        )\n        raise\n\nclass BadObject:\n    @property\n    def __wrapped__(self):\n        raise KeyError('__wrapped__')\n",
+  "assertions": "bad = BadObject()\ntry:\n    _mock_aware_unwrap(bad)\n    raised = False\nexcept KeyError:\n    raised = True\nassert raised\n\nimport warnings\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter('always')\n    try:\n        _mock_aware_unwrap(bad)\n    except KeyError:\n        pass\n    assert len(w) == 1\n    assert 'Got KeyError' in str(w[0].message)\n",
+  "goal": "KeyError: '__wrapped__' with from xxx import yyy\n# Checklist\n\n- [X] Include a detailed description of the bug or suggestion\n- [ ] `pip list` of the virtual environment you are using\n- [X] pytest and operating system versions\n\n文件 mock_unwrap.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

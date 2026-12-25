@@ -1,0 +1,58 @@
+{
+  "suite": "transfer",
+  "suite_version": 1,
+  "task_count": 12,
+  "task_granularity": "authored synthetic Python modules",
+  "public_fingerprint": "def3013579f7658263754623905ea598d5c3269dee61d619d41b090479d10af4",
+  "evaluation_fingerprint": "d8fc7f65e13b68500786c8505f990057a2872a8326186716401c458b27250bf5",
+  "tasks": [
+    {
+      "id": "transfer-fix-interval-copy",
+      "kind": "fix"
+    },
+    {
+      "id": "transfer-fix-config-falsy",
+      "kind": "fix"
+    },
+    {
+      "id": "transfer-fix-range-inclusive",
+      "kind": "fix"
+    },
+    {
+      "id": "transfer-fix-window-expiry",
+      "kind": "fix"
+    },
+    {
+      "id": "transfer-feature-grouping",
+      "kind": "feature"
+    },
+    {
+      "id": "transfer-feature-duration",
+      "kind": "feature"
+    },
+    {
+      "id": "transfer-feature-retry-delays",
+      "kind": "feature"
+    },
+    {
+      "id": "transfer-feature-dependency-batches",
+      "kind": "feature"
+    },
+    {
+      "id": "transfer-tests-identifiers",
+      "kind": "test_generation"
+    },
+    {
+      "id": "transfer-tests-field-selection",
+      "kind": "test_generation"
+    },
+    {
+      "id": "transfer-tests-bounded-queue",
+      "kind": "test_generation"
+    },
+    {
+      "id": "transfer-tests-csv-escaping",
+      "kind": "test_generation"
+    }
+  ]
+}

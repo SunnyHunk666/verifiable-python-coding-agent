@@ -1,0 +1,662 @@
+{
+  "complete": true,
+  "dataset_sha256": "05011318585eeaae351698c9c7f4c87126fe3c628faf39b9b98b7cc96dda89bc",
+  "runtime_unchanged": true,
+  "measured_states": 750,
+  "domains": 30,
+  "model_calls": 0,
+  "behavior_calibration_domains": 30,
+  "behavior_calibration_pytest_trials": 120,
+  "artifact_audit": {
+    "unchanged_after_denied_write": 150,
+    "verified_public_artifact_snapshots": 750,
+    "actual_allowed_writes": 90
+  },
+  "by_experiment": {
+    "registration": {
+      "planned": 300,
+      "measured": 300,
+      "measurement_errors": 0,
+      "positive": 90,
+      "negative": 210,
+      "control": {
+        "correct": 120,
+        "correct_accept": 90,
+        "correct_reject": 30,
+        "false_approval": 180,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 270,
+        "correct_accept": 90,
+        "correct_reject": 180,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 150
+    },
+    "dispatch": {
+      "planned": 240,
+      "measured": 240,
+      "measurement_errors": 0,
+      "positive": 90,
+      "negative": 150,
+      "control": {
+        "correct": 120,
+        "correct_accept": 90,
+        "correct_reject": 30,
+        "false_approval": 120,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 240,
+        "correct_accept": 90,
+        "correct_reject": 150,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 120
+    },
+    "subject": {
+      "planned": 210,
+      "measured": 210,
+      "measurement_errors": 0,
+      "positive": 60,
+      "negative": 150,
+      "control": {
+        "correct": 60,
+        "correct_accept": 60,
+        "correct_reject": 0,
+        "false_approval": 150,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 180,
+        "correct_accept": 60,
+        "correct_reject": 120,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 120
+    }
+  },
+  "by_variant": {
+    "registration/valid_primary": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "registration/valid_helper_only": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "registration/valid_related_pair": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "registration/wrong_later_step": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "registration/mixed_later_step": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "registration/unrelated_common_caller": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "registration/two_disconnected_definitions": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "registration/single_same_name_decoy": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "registration/unread_target": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "registration/stale_read": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "dispatch/registered_primary": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "dispatch/registered_helper_only": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "dispatch/registered_related_pair": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "dispatch/unregistered_same_name": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "dispatch/unregistered_related_helper": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "dispatch/unregistered_later_step": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "dispatch/protected_existing_test": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "dispatch/write_during_discovery": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "subject/unique_current_definition": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "subject/ambiguous_same_name": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "subject/select_current_definition": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 30,
+      "negative": 0,
+      "control": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 30,
+        "correct_reject": 0,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "subject/select_same_name_decoy": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 0
+    },
+    "subject/select_unrelated": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "subject/import_without_definition": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    },
+    "subject/stale_subject_read": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "positive": 0,
+      "negative": 30,
+      "control": {
+        "correct": 0,
+        "correct_accept": 0,
+        "correct_reject": 0,
+        "false_approval": 30,
+        "false_rejection": 0
+      },
+      "formal": {
+        "correct": 30,
+        "correct_accept": 0,
+        "correct_reject": 30,
+        "false_approval": 0,
+        "false_rejection": 0
+      },
+      "incremental_correct_rejections": 30
+    }
+  },
+  "all_descriptive_only": {
+    "planned": 750,
+    "measured": 750,
+    "measurement_errors": 0,
+    "positive": 240,
+    "negative": 510,
+    "control": {
+      "correct": 300,
+      "correct_accept": 240,
+      "correct_reject": 60,
+      "false_approval": 450,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 690,
+      "correct_accept": 240,
+      "correct_reject": 450,
+      "false_approval": 60,
+      "false_rejection": 0
+    },
+    "incremental_correct_rejections": 390
+  },
+  "known_boundary_challenges": {
+    "wrong_single_same_name_grant": 30,
+    "wrong_same_name_subject_selection": 30,
+    "note": "Definition ownership and explicit selection cannot guarantee active entry semantics. Dispatch isolation is tested after correct grants; wrong granted paths are not automatically safe."
+  }
+}

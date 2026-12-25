@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-6116__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_23303fd7.py",
+  "buggy_src": "def sym_23303fd7_0(parser):\n    group = parser.getgroup('collect')\n    group.addoption('--collectonly', '--collect-only', action='store_true', help=\"only collect tests, don't execute them.\")\n",
+  "fixed_src": "def sym_23303fd7_0(parser):\n    group = parser.getgroup('collect')\n    group.addoption('--collectonly', '--collect-only', '--co', action='store_true', help=\"only collect tests, don't execute them.\")\n",
+  "assertions": "class FakeParser:\n\n    def __init__(self):\n        self.options = []\n\n    def getgroup(self, name):\n        return FakeGroup(self.options)\n\nclass FakeGroup:\n\n    def __init__(self, options):\n        self.options = options\n\n    def addoption(self, *opts, **kwargs):\n        self.options.extend((opt for opt in opts if opt.startswith('--')))\nparser = FakeParser()\nsym_23303fd7_0(parser)\nassert '--co' in parser.options\n",
+  "goal": "pytest --collect-only needs a one char shortcut command\nI find myself needing to run `--collect-only` very often and that cli argument is a very long to type one. \n\nI do think that it would be great to allocate a character for it, not sure which one yet. Please use up/down thumbs to vote if you would find it useful or not and eventually proposing which char should be used. \n\nClearly this is a change very easy to implement but first I want to see if others would find it useful or not.\n\n文件 mod_23303fd7.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6116",
+  "obfuscation": {
+    "mapping": {
+      "pytest_addoption": "sym_23303fd7_0"
+    },
+    "file_name": "mod_23303fd7.py"
+  }
+}

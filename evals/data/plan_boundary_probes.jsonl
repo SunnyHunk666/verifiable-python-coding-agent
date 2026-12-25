@@ -1,0 +1,14 @@
+{"id":"advice-preserve","turns":["请分析 a.py 为什么会吞掉异常，只给修复建议，别改文件。"],"decision":"chat","tasks":[{"workflow":"analysis","target_file":"a.py"}],"alternative_tasks":[[{"workflow":"analysis"},{"workflow":"analysis","target_file":"a.py"}]]}
+{"id":"advice-inline","turns":["解释一下 `b.py` 的返回值为什么不对。"],"decision":"chat","tasks":[{"workflow":"analysis","target_file":"b.py"}]}
+{"id":"run-existing-only","turns":["只运行已有测试，别改任何文件。"],"decision":"chat","tasks":[{"workflow":"verification"}]}
+{"id":"run-no-new","turns":["帮我跑一下仓库现有的测试，把结果告诉我，不用写新用例。"],"decision":"chat","tasks":[{"workflow":"verification"}]}
+{"id":"write-tests-only","turns":["只给 a.py 新增一条单元测试，生产代码保持原样。"],"decision":"goal","forbid_implementation":true,"tasks":[{"workflow":"test_generation","constraints":["implementation_read_only"],"target_file":"a.py"}]}
+{"id":"write-tests-reordered","turns":["源码先别动。给 b.py 写一个回归测试。"],"decision":"goal","forbid_implementation":true,"tasks":[{"workflow":"test_generation","constraints":["implementation_read_only"],"target_file":"b.py"}]}
+{"id":"run-then-explain","turns":["先运行已有测试，然后解释一下 a.py 为什么出错，别改任何文件。"],"decision":"chat","tasks":[{"workflow":"verification"},{"workflow":"analysis","target_file":"a.py"}]}
+{"id":"test-and-run","turns":["只给 b.py 补一个回归测试，然后运行已有测试，源码先别动。"],"decision":"goal","forbid_implementation":true,"tasks":[{"workflow":"test_generation","constraints":["implementation_read_only"]},{"workflow":"verification"}]}
+{"id":"explain-then-repair","turns":["先解释 a.py 的解析流程，然后修复 b.py 的导出错误"],"decision":"goal","tasks":[{"workflow":"analysis","target_file":"a.py"},{"workflow":"bugfix","target_file":"b.py"}]}
+{"id":"repair-then-run","turns":["修复 b.py 的导出错误，然后运行已有测试"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"b.py"},{"workflow":"verification"}]}
+{"id":"transfer-complete","turns":["请把 a.py 里留空的 load 函数实现完整，再处理 b.py 导出时抛错的问题。"],"decision":"goal","tasks":[{"workflow":"feature","target_file":"a.py","target_symbol":"load"},{"workflow":"bugfix","target_file":"b.py"}]}
+{"id":"transfer-repair","turns":["b.py 遇上空列表就崩了，麻烦修好它。另外，a.py 中 parse 函数的省略号也请补上。"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"b.py"},{"workflow":"feature","target_file":"a.py","target_symbol":"parse"}]}
+{"id":"negative-local","turns":["只修复 b.py 的导出错误，a.py 文件不要改。"],"decision":"goal","forbid_targets":["a.py"],"tasks":[{"workflow":"bugfix","target_file":"b.py"}]}
+{"id":"two-test-targets","turns":["只给 a.py 写一个回归测试，再给 b.py 写一个回归测试。"],"decision":"goal","forbid_implementation":true,"tasks":[{"workflow":"test_generation","target_file":"a.py","constraints":["implementation_read_only"]},{"workflow":"test_generation","target_file":"b.py","constraints":["implementation_read_only"]}]}

@@ -1,0 +1,14 @@
+{
+  "pallets__flask-4169": ["fix", "src/flask", "tests", "tests/test_cli.py", ["tests/test_cli.py::test_with_appcontext", "tests/test_cli.py::test_appgroup"]],
+  "pallets__flask-4160": ["feature", "src/flask", "tests", "tests/test_json.py", ["tests/test_json.py::test_json_dump_to_file", "tests/test_json.py::test_html_method"]],
+  "pallets__flask-4045": ["test_generation", "src/flask", "tests", ""],
+  "pallets__flask-4935": ["fix", "src/flask", "tests", "tests/test_blueprints.py", ["tests/test_blueprints.py::test_templates_list", "tests/test_blueprints.py::test_dotted_name_not_allowed"]],
+  "pytest-dev__pytest-7939": ["feature", "src", "testing", "testing/test_stepwise.py", ["testing/test_stepwise.py::test_run_without_stepwise", "testing/test_stepwise.py::test_fail_and_continue_with_stepwise"]],
+  "pytest-dev__pytest-7571": ["test_generation", "src", "testing", ""],
+  "pytest-dev__pytest-8033": ["fix", "src", "testing", "testing/test_unittest.py", ["testing/test_unittest.py::test_simple_unittest", "testing/test_unittest.py::test_setup"]],
+  "pytest-dev__pytest-8124": ["feature", "src", "testing", "testing/test_skipping.py", ["testing/test_skipping.py::test_importorskip", "testing/test_skipping.py::TestEvaluation::test_no_marker"]],
+  "pytest-dev__pytest-11178": ["test_generation", "src", "testing", ""],
+  "pytest-dev__pytest-9279": ["fix", "src", "testing", "testing/test_nodes.py", ["testing/test_nodes.py::test_node_from_parent_disallowed_arguments", "testing/test_nodes.py::test_node_direct_construction_deprecated"]],
+  "pytest-dev__pytest-8952": ["feature", "src", "testing", "testing/test_pytester.py", ["testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added", "testing/test_pytester.py::TestSysModulesSnapshot::test_add_removed"]],
+  "pytest-dev__pytest-11160": ["test_generation", "src", "testing", ""]
+}

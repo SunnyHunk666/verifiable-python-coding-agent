@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7314__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_4bf1e1d0.py",
+  "buggy_src": "def sym_4bf1e1d0_0(report):\n    if report.passed:\n        letter = '.'\n    elif report.skipped:\n        letter = 's'\n    elif report.failed:\n        letter = 'F'\n        if report.when != 'call':\n            letter = 'f'\n    return (report.outcome, letter, report.outcome.upper())\n",
+  "fixed_src": "def sym_4bf1e1d0_0(report):\n    letter = 'F'\n    if report.passed:\n        letter = '.'\n    elif report.skipped:\n        letter = 's'\n    outcome = report.outcome\n    if report.when in ('collect', 'setup', 'teardown') and outcome == 'failed':\n        outcome = 'error'\n        letter = 'E'\n    return (outcome, letter, outcome.upper())\n",
+  "assertions": "class Report:\n\n    def __init__(self):\n        self.passed = False\n        self.skipped = False\n        self.failed = False\n        self.outcome = 'failed'\n        self.when = 'call'\nreport = Report()\ntry:\n    sym_4bf1e1d0_0(report)\nexcept UnboundLocalError:\n    raise AssertionError('unexpected UnboundLocalError')\nassert sym_4bf1e1d0_0(report) == ('failed', 'F', 'FAILED')\nreport.when = 'setup'\nassert sym_4bf1e1d0_0(report) == ('error', 'E', 'ERROR')\nreport.outcome = 'passed'\nreport.passed = True\nreport.when = 'call'\nassert sym_4bf1e1d0_0(report) == ('passed', '.', 'PASSED')\nreport.passed = False\nreport.skipped = True\nreport.outcome = 'skipped'\nassert sym_4bf1e1d0_0(report) == ('skipped', 's', 'SKIPPED')\n",
+  "goal": "pytest~=4.6: `UnboundLocalError: local variable 'letter' referenced before assignment`\nWhile implementing a test for https://github.com/pytest-dev/pytest-forked/issues/33 I've hit this:\n```python\nINTERNALERROR>   File \"~/src/github/pytest-dev/pytest-forked/.tox/py27-pytest46/lib/python2.7/site-packages/_pytest/terminal.py\", line 190, in sym_4bf1e1d0_0\nINTERNALERROR>     return report.outcome, letter, report.outcome.upper()\nINTERNALERROR> UnboundLocalError: local variable 'letter' referenced before assignment\n\n文件 mod_4bf1e1d0.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7314",
+  "obfuscation": {
+    "mapping": {
+      "pytest_report_teststatus": "sym_4bf1e1d0_0"
+    },
+    "file_name": "mod_4bf1e1d0.py"
+  }
+}

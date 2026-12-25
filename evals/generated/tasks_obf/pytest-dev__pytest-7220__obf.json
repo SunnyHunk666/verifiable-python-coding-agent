@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7220__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_a8b34824.py",
+  "buggy_src": "import os\nfrom pathlib import Path\n\ndef sym_a8b34824_0(config_invocation_dir):\n    try:\n        abspath = False\n    except OSError:\n        abspath = True\n    return abspath\n",
+  "fixed_src": "import os\nfrom pathlib import Path\n\ndef sym_a8b34824_0(config_invocation_dir):\n    try:\n        abspath = Path(os.getcwd()) != Path(config_invocation_dir)\n    except OSError:\n        abspath = True\n    return abspath\n",
+  "assertions": "assert sym_a8b34824_0(os.getcwd()) is False\nother = os.path.join(os.getcwd(), 'subdir')\nassert sym_a8b34824_0(other) is True\n",
+  "goal": "Wrong path to test file when directory changed in fixture\nFiles are shown as relative to new directory when working directory is changed in a fixture. This makes it impossible to jump to the error as the editor is unaware of the directory change. The displayed directory should stay relative to the original directory.\n\ntest_path_error.py:\n```python\nimport os\n\n文件 mod_a8b34824.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7220",
+  "obfuscation": {
+    "mapping": {
+      "repr_failure_abspath": "sym_a8b34824_0"
+    },
+    "file_name": "mod_a8b34824.py"
+  }
+}

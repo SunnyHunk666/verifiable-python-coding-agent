@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-10371__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_702ebe15.py",
+  "buggy_src": "import logging\nfrom typing import List\n\ndef sym_702ebe15_0(loggers_to_disable: List[str]) -> None:\n    pass\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger('noisy_module')\nsym_702ebe15_0(['noisy_module'])\n",
+  "fixed_src": "import logging\nfrom typing import List\n\ndef sym_702ebe15_0(loggers_to_disable: List[str]) -> None:\n    if not loggers_to_disable:\n        return\n    for name in loggers_to_disable:\n        logger = logging.getLogger(name)\n        logger.disabled = True\nlogging.basicConfig(level=logging.DEBUG)\nlogger = logging.getLogger('noisy_module')\nsym_702ebe15_0(['noisy_module'])\n",
+  "assertions": "assert logger.disabled is True\n",
+  "goal": "RFE: allow to selectively disable loggers from command-line\nA common debugging strategy is to study the logs.\nBut sometimes the program issues excessive logging messages, \nnecessitating the selective disabling of babbler loggers.\n\nThis SO captures the crux & solution of this Request For Enhancement:\n\n文件 mod_702ebe15.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-10371",
+  "obfuscation": {
+    "mapping": {
+      "disable_loggers": "sym_702ebe15_0"
+    },
+    "file_name": "mod_702ebe15.py"
+  }
+}

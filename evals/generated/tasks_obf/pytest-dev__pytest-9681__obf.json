@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-9681__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_0f0dda50.py",
+  "buggy_src": "import sys\nimport types\nfrom unittest import mock\n\ndef sym_0f0dda50_0(modules, module_name):\n    module_parts = module_name.split('.')\n    while module_name:\n        if module_name not in modules:\n            module = types.ModuleType(module_name, doc=\"Empty module created by pytest's importmode=importlib.\")\n            modules[module_name] = module\n        module_parts.pop(-1)\n        module_name = '.'.join(module_parts)\n",
+  "fixed_src": "import sys\nimport types\nfrom unittest import mock\n\ndef sym_0f0dda50_0(modules, module_name):\n    module_parts = module_name.split('.')\n    while module_name:\n        if module_name not in modules:\n            try:\n                if not sys.meta_path:\n                    raise ModuleNotFoundError\n                importlib.import_module(module_name)\n            except ModuleNotFoundError:\n                module = types.ModuleType(module_name, doc=\"Empty module created by pytest's importmode=importlib.\")\n                modules[module_name] = module\n        module_parts.pop(-1)\n        module_name = '.'.join(module_parts)\n",
+  "assertions": "import sys, types, importlib\nreal_tests = types.ModuleType('tests')\nreal_tests.__path__ = []\nreal_tests.subpath = types.ModuleType('tests.subpath')\nreal_tests.subpath.__path__ = []\n\nclass FakePathFinder:\n\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname == 'tests':\n            return importlib.util.spec_from_loader('tests', loader=None, is_package=True)\n        if fullname == 'tests.subpath':\n            return importlib.util.spec_from_loader('tests.subpath', loader=None, is_package=True)\n        return None\nsys.meta_path.insert(0, FakePathFinder())\nmodules = {}\ntry:\n    sym_0f0dda50_0(modules, 'tests.subpath')\n    assert 'tests' not in modules\n    assert 'tests.subpath' not in modules\nfinally:\n    sys.meta_path.pop(0)\nmodules = {}\nsys.meta_path[:] = []\nsym_0f0dda50_0(modules, 'tests.subpath')\nassert modules['tests.subpath'].__doc__ == \"Empty module created by pytest's importmode=importlib.\"\nassert modules['tests'].__doc__ == \"Empty module created by pytest's importmode=importlib.\"\n",
+  "goal": "7.0.0 regression: Existence of conftest.py messes up package discovery with importlib + pythonpath mode (ModuleNotFoundError: No module named 'tests.<test-packages>')\nConsider the following demo project:\n\n**`setup.cfg`**\n```ini\n# The idea is to use `pythonpath = .` to enable imports from the `tests` folder\n\n文件 mod_0f0dda50.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-9681",
+  "obfuscation": {
+    "mapping": {
+      "insert_missing_modules": "sym_0f0dda50_0"
+    },
+    "file_name": "mod_0f0dda50.py"
+  }
+}

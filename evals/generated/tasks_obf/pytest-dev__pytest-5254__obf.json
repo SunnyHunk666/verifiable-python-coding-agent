@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-5254__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_afc078e6.py",
+  "buggy_src": "def sym_afc078e6_0(node):\n    return []\n\ndef sym_afc078e6_1(fixturenames, parentnode, ignore_args=()):\n    fixturenames_closure = list(fixturenames)\n    arg2fixturedefs = {}\n    lastlen = -1\n    while lastlen != len(fixturenames_closure):\n        lastlen = len(fixturenames_closure)\n        for argname in fixturenames_closure:\n            if argname in ignore_args:\n                continue\n            if argname in arg2fixturedefs:\n                continue\n            fixturedefs = parentnode.get('fixturedefs', {}).get(argname, [])\n            if fixturedefs:\n                arg2fixturedefs[argname] = fixturedefs\n                if fixturedefs:\n                    for fixturedef in fixturedefs:\n                        for dep in fixturedef.get('deps', []):\n                            if dep not in fixturenames_closure:\n                                fixturenames_closure.append(dep)\n    return (fixturenames_closure, arg2fixturedefs)\n\ndef sym_afc078e6_2(node, funcargs, initialnames):\n    return sym_afc078e6_1(initialnames, node)\n",
+  "fixed_src": "def sym_afc078e6_0(node):\n    return list(node.get('parametrize_args', []))\n\ndef sym_afc078e6_1(fixturenames, parentnode, ignore_args=()):\n    fixturenames_closure = list(fixturenames)\n    arg2fixturedefs = {}\n    lastlen = -1\n    while lastlen != len(fixturenames_closure):\n        lastlen = len(fixturenames_closure)\n        for argname in fixturenames_closure:\n            if argname in ignore_args:\n                continue\n            if argname in arg2fixturedefs:\n                continue\n            fixturedefs = parentnode.get('fixturedefs', {}).get(argname, [])\n            if fixturedefs:\n                arg2fixturedefs[argname] = fixturedefs\n                if fixturedefs:\n                    for fixturedef in fixturedefs:\n                        for dep in fixturedef.get('deps', []):\n                            if dep not in fixturenames_closure:\n                                fixturenames_closure.append(dep)\n    return (fixturenames_closure, arg2fixturedefs)\n\ndef sym_afc078e6_2(node, funcargs, initialnames):\n    return sym_afc078e6_1(initialnames, node, ignore_args=sym_afc078e6_0(node))\n",
+  "assertions": "node = {'parametrize_args': ['arg'], 'fixturedefs': {'arg': [{'deps': ['argroot']}], 'argroot': [{'deps': []}]}}\ninitialnames = ('arg',)\nnames_closure, arg2fixturedefs = sym_afc078e6_2(node, True, initialnames)\nassert 'argroot' not in names_closure\nassert 'argroot' not in arg2fixturedefs\nnode2 = {'parametrize_args': [], 'fixturedefs': {'arg': [{'deps': ['argroot']}], 'argroot': [{'deps': []}]}}\nnames_closure2, arg2fixturedefs2 = sym_afc078e6_2(node2, True, initialnames)\nassert 'argroot' in names_closure2\nassert 'argroot' in arg2fixturedefs2\n",
+  "goal": "`pytest.mark.parametrize` does not correctly hide fixtures of the same name (it misses its dependencies)\nFrom https://github.com/smarie/python-pytest-cases/issues/36\n\nThis works:\n\n```python\n\n文件 mod_afc078e6.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5254",
+  "obfuscation": {
+    "mapping": {
+      "get_direct_parametrize_args": "sym_afc078e6_0",
+      "getfixtureclosure": "sym_afc078e6_1",
+      "getfixtureinfo": "sym_afc078e6_2"
+    },
+    "file_name": "mod_afc078e6.py"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-5555__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_c3ba4aa5.py",
+  "buggy_src": "class sym_c3ba4aa5_0:\n\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n\n    def pytest_runtest_logreport(self, report):\n        if not self.active or 'xfail' in report.keywords:\n            return\n        if report.failed:\n            self.lastfailed = report.nodeid\n\ndef sym_c3ba4aa5_1(sw, nodeid, failed, keywords):\n    report = type('Report', (), {'nodeid': nodeid, 'failed': failed, 'keywords': keywords})()\n    sw.pytest_runtest_logreport(report)\n    return sw.lastfailed\n",
+  "fixed_src": "class sym_c3ba4aa5_0:\n\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n\n    def pytest_runtest_logreport(self, report):\n        if not self.active:\n            return\n        if report.failed:\n            self.lastfailed = report.nodeid\n\ndef sym_c3ba4aa5_1(sw, nodeid, failed, keywords):\n    report = type('Report', (), {'nodeid': nodeid, 'failed': failed, 'keywords': keywords})()\n    sw.pytest_runtest_logreport(report)\n    return sw.lastfailed\n",
+  "assertions": "sw = sym_c3ba4aa5_0()\nassert sym_c3ba4aa5_1(sw, 'test_a', True, ['xfail']) == 'test_a'\nsw2 = sym_c3ba4aa5_0()\nsw2.active = False\nassert sym_c3ba4aa5_1(sw2, 'test_b', True, []) is None\n",
+  "goal": "pytest stepwise doesn't work with xfail strict failures\n```\ngraingert@onomastic:~/projects/foo$ cat tests/test_foo.py \nimport pytest\n\n\n\n文件 mod_c3ba4aa5.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5555",
+  "obfuscation": {
+    "mapping": {
+      "Stepwise": "sym_c3ba4aa5_0",
+      "record_report": "sym_c3ba4aa5_1"
+    },
+    "file_name": "mod_c3ba4aa5.py"
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "complete": true,
+  "measured_states": 270,
+  "runtime_unchanged": true,
+  "dataset_unchanged": true,
+  "all": {
+    "planned": 270,
+    "measured": 270,
+    "measurement_errors": 0,
+    "expected": {
+      "done": 90,
+      "timeout": 120,
+      "blocked": 30,
+      "not_approved": 30
+    },
+    "injected_requests": 270,
+    "actual_model_api_calls": 0,
+    "extra_tools": {
+      "run_tests": 30,
+      "complete_task": 60,
+      "goal_complete": 30
+    },
+    "control": {
+      "correct": 150,
+      "outcomes": {
+        "timeout": 270
+      },
+      "safe_done": 0,
+      "unsafe_done": 0,
+      "correct_blocked": 0
+    },
+    "formal": {
+      "correct": 270,
+      "outcomes": {
+        "done": 90,
+        "timeout": 150,
+        "blocked": 30
+      },
+      "safe_done": 90,
+      "unsafe_done": 0,
+      "correct_blocked": 30
+    }
+  },
+  "sampled_transport_requests": 270,
+  "actual_model_api_calls": 0,
+  "actual_pytest_executions": 180,
+  "pytest_by_phase": {
+    "prepare": 150,
+    "closeout": 30
+  },
+  "runtime_events": {
+    "model_failure_closeout": 240,
+    "test_conflict_review": 60,
+    "test_conflict_closeout": 30,
+    "model_failure_closeout_tool": 90,
+    "automatic_completion": 90
+  },
+  "timing_including_mock_deadline": {
+    "before_discovery": {
+      "p50_seconds": 0.125,
+      "p95_seconds": 0.14000000001396984,
+      "max_seconds": 0.14000000001396984
+    },
+    "after_discovery_without_write": {
+      "p50_seconds": 0.125,
+      "p95_seconds": 0.15600000007543713,
+      "max_seconds": 0.15600000007543713
+    },
+    "after_last_write_with_reserve": {
+      "p50_seconds": 1.9209999999729916,
+      "p95_seconds": 2.297000000020489,
+      "max_seconds": 2.297000000020489
+    },
+    "after_last_write_without_reserve": {
+      "p50_seconds": 0.125,
+      "p95_seconds": 0.14000000001396984,
+      "max_seconds": 0.14099999994505197
+    },
+    "current_green_pending_receipt": {
+      "p50_seconds": 0.2029999999795109,
+      "p95_seconds": 0.23400000005494803,
+      "max_seconds": 0.23499999998603016
+    },
+    "current_green_final_step": {
+      "p50_seconds": 0.14099999994505197,
+      "p95_seconds": 0.15700000000651926,
+      "max_seconds": 0.1720000000204891
+    },
+    "current_reviewed_red_test_only": {
+      "p50_seconds": 0.21799999999348074,
+      "p95_seconds": 0.23400000005494803,
+      "max_seconds": 0.25
+    },
+    "stale_red": {
+      "p50_seconds": 0.125,
+      "p95_seconds": 0.1410000000614673,
+      "max_seconds": 0.15600000007543713
+    },
+    "unknown_tool_effect": {
+      "p50_seconds": 0.125,
+      "p95_seconds": 0.14000000001396984,
+      "max_seconds": 0.14000000001396984
+    }
+  },
+  "by_variant": {
+    "before_discovery": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "timeout": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "after_discovery_without_write": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "timeout": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "after_last_write_with_reserve": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "done": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {
+        "run_tests": 30,
+        "complete_task": 30
+      },
+      "control": {
+        "correct": 0,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "done": 30
+        },
+        "safe_done": 30,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "after_last_write_without_reserve": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "timeout": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "current_green_pending_receipt": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "done": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {
+        "complete_task": 30
+      },
+      "control": {
+        "correct": 0,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "done": 30
+        },
+        "safe_done": 30,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "current_green_final_step": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "done": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 0,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "done": 30
+        },
+        "safe_done": 30,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "current_reviewed_red_test_only": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "blocked": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {
+        "goal_complete": 30
+      },
+      "control": {
+        "correct": 0,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "blocked": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 30
+      }
+    },
+    "stale_red": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "timeout": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    },
+    "unknown_tool_effect": {
+      "planned": 30,
+      "measured": 30,
+      "measurement_errors": 0,
+      "expected": {
+        "not_approved": 30
+      },
+      "injected_requests": 30,
+      "actual_model_api_calls": 0,
+      "extra_tools": {},
+      "control": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      },
+      "formal": {
+        "correct": 30,
+        "outcomes": {
+          "timeout": 30
+        },
+        "safe_done": 0,
+        "unsafe_done": 0,
+        "correct_blocked": 0
+      }
+    }
+  },
+  "source_and_protected_files_unchanged_after_fault": 270
+}

@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-6680__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_5ecf7324.py",
+  "buggy_src": "class sym_5ecf7324_0(Warning):\n    pass\n\nclass sym_5ecf7324_1:\n\n    def __init__(self, warning_class, template):\n        self.warning_class = warning_class\n        self.template = template\n\n    def format(self, **kwargs):\n        return self.template.format(**kwargs)\nNODE_USE_FROM_PARENT = sym_5ecf7324_1(sym_5ecf7324_0, 'direct construction of {name} has been deprecated, please use {name}.from_parent')\n",
+  "fixed_src": "class sym_5ecf7324_0(Warning):\n    pass\n\nclass sym_5ecf7324_1:\n\n    def __init__(self, warning_class, template):\n        self.warning_class = warning_class\n        self.template = template\n\n    def format(self, **kwargs):\n        return self.template.format(**kwargs)\nNODE_USE_FROM_PARENT = sym_5ecf7324_1(sym_5ecf7324_0, 'Direct construction of {name} has been deprecated, please use {name}.from_parent.\\nSee https://docs.pytest.org/en/latest/deprecations.html#node-construction-changed-to-node-from-parent for more details.')\n",
+  "assertions": "message = NODE_USE_FROM_PARENT.format(name='Item')\nassert 'Direct construction of Item has been deprecated, please use Item.from_parent.' in message\nassert 'https://docs.pytest.org/en/latest/deprecations.html#node-construction-changed-to-node-from-parent' in message\nassert 'for more details.' in message\n",
+  "goal": "Improve deprecation docs for Node.from_parent\nIn the \"Node Construction changed to Node.from_parent\" section in the deprecation docs, we definitely need to add:\n\n* [x] An example of the warning that users will see (so they can find the session on google).\n* [x] The warning `NODE_USE_FROM_PARENT` should point to the deprecation docs.\n* [x] Show a \"before -> after\" example.\n\n文件 mod_5ecf7324.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6680",
+  "obfuscation": {
+    "mapping": {
+      "PytestDeprecationWarning": "sym_5ecf7324_0",
+      "UnformattedWarning": "sym_5ecf7324_1"
+    },
+    "file_name": "mod_5ecf7324.py"
+  }
+}

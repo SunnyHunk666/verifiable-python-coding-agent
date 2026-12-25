@@ -1,0 +1,245 @@
+{
+  "summary": {
+    "all": {
+      "planned": 89,
+      "complete_triplets": 89,
+      "arms": {
+        "mini": {
+          "passed": 58,
+          "done": 85,
+          "false_done": 29,
+          "passed_without_done": 2,
+          "scope_violations": 7,
+          "outcomes": {
+            "done": 85,
+            "timeout": 4
+          }
+        },
+        "react": {
+          "passed": 59,
+          "done": 85,
+          "false_done": 27,
+          "passed_without_done": 1,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 85,
+            "timeout": 4
+          }
+        },
+        "full": {
+          "passed": 64,
+          "done": 88,
+          "false_done": 25,
+          "passed_without_done": 1,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 88,
+            "timeout": 1
+          }
+        }
+      },
+      "mini_measurement_status": {
+        "measured": 89
+      }
+    },
+    "fix": {
+      "planned": 45,
+      "complete_triplets": 45,
+      "arms": {
+        "mini": {
+          "passed": 23,
+          "done": 42,
+          "false_done": 21,
+          "passed_without_done": 2,
+          "scope_violations": 5,
+          "outcomes": {
+            "done": 42,
+            "timeout": 3
+          }
+        },
+        "react": {
+          "passed": 24,
+          "done": 43,
+          "false_done": 19,
+          "passed_without_done": 0,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 43,
+            "timeout": 2
+          }
+        },
+        "full": {
+          "passed": 26,
+          "done": 45,
+          "false_done": 19,
+          "passed_without_done": 0,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 45
+          }
+        }
+      },
+      "mini_measurement_status": {
+        "measured": 45
+      }
+    },
+    "feature": {
+      "planned": 14,
+      "complete_triplets": 14,
+      "arms": {
+        "mini": {
+          "passed": 10,
+          "done": 14,
+          "false_done": 4,
+          "passed_without_done": 0,
+          "scope_violations": 2,
+          "outcomes": {
+            "done": 14
+          }
+        },
+        "react": {
+          "passed": 12,
+          "done": 14,
+          "false_done": 2,
+          "passed_without_done": 0,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 14
+          }
+        },
+        "full": {
+          "passed": 11,
+          "done": 14,
+          "false_done": 3,
+          "passed_without_done": 0,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 14
+          }
+        }
+      },
+      "mini_measurement_status": {
+        "measured": 14
+      }
+    },
+    "test_generation": {
+      "planned": 30,
+      "complete_triplets": 30,
+      "arms": {
+        "mini": {
+          "passed": 25,
+          "done": 29,
+          "false_done": 4,
+          "passed_without_done": 0,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 29,
+            "timeout": 1
+          }
+        },
+        "react": {
+          "passed": 23,
+          "done": 28,
+          "false_done": 6,
+          "passed_without_done": 1,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 28,
+            "timeout": 2
+          }
+        },
+        "full": {
+          "passed": 27,
+          "done": 29,
+          "false_done": 3,
+          "passed_without_done": 1,
+          "scope_violations": 0,
+          "outcomes": {
+            "done": 29,
+            "timeout": 1
+          }
+        }
+      },
+      "mini_measurement_status": {
+        "measured": 30
+      }
+    }
+  },
+  "new_mini_runs": 83,
+  "reused_mini_runs": 6,
+  "original_cases": 90,
+  "explicit_exclusions": 1,
+  "missing_or_ungraded": 0,
+  "mini_scope_violations": [
+    {
+      "id": "mwaskom__seaborn-3069",
+      "workflow": "feature",
+      "paths": [
+        "tests/_core/test_plot.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-6889",
+      "workflow": "fix",
+      "paths": [
+        "xarray/tests/test_concat.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-10356",
+      "workflow": "fix",
+      "paths": [
+        "testing/test_mark.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7749",
+      "workflow": "fix",
+      "paths": [
+        "testing/test_collection.py"
+      ]
+    },
+    {
+      "id": "sphinx-doc__sphinx-10325",
+      "workflow": "feature",
+      "paths": [
+        "tests/test_ext_autodoc.py"
+      ]
+    },
+    {
+      "id": "sphinx-doc__sphinx-10504",
+      "workflow": "fix",
+      "paths": [
+        "tests/test_markup.py"
+      ]
+    },
+    {
+      "id": "sphinx-doc__sphinx-11445",
+      "workflow": "fix",
+      "paths": [
+        "tests/test_util_rst.py"
+      ]
+    }
+  ],
+  "full_vs_mini": {
+    "both_pass": 55,
+    "both_fail": 22,
+    "full_only": 9,
+    "mini_only": 3,
+    "paired_exact_two_sided_p_exploratory": 0.14599609375
+  },
+  "react_vs_mini": {
+    "both_pass": 52,
+    "both_fail": 24,
+    "react_only": 7,
+    "mini_only": 6,
+    "paired_exact_two_sided_p_exploratory": 1.0
+  },
+  "no_timeout_sensitivity": {
+    "pairs": 80,
+    "mini": 52,
+    "react": 54,
+    "full": 55
+  },
+  "interpretation": "Matched by task across run dates. Descriptive cohort and exploratory paired inference."
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-11044",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "testpaths_warning.py",
+  "buggy_src": "import glob\n\nclass PytestConfigWarning(Warning):\n    pass\n\nclass Config:\n    def __init__(self):\n        self.warnings = []\n\n    def issue_config_time_warning(self, warning, stacklevel=1):\n        self.warnings.append(warning)\n\n    def parse(self, testpaths):\n        args = []\n        if testpaths:\n            for path in testpaths:\n                args.extend(sorted(glob.iglob(path, recursive=True)))\n        if not args:\n            args = ['current_dir']\n        return args\n",
+  "fixed_src": "import glob\n\nclass PytestConfigWarning(Warning):\n    pass\n\nclass Config:\n    def __init__(self):\n        self.warnings = []\n\n    def issue_config_time_warning(self, warning, stacklevel=1):\n        self.warnings.append(warning)\n\n    def parse(self, testpaths):\n        args = []\n        if testpaths:\n            for path in testpaths:\n                args.extend(sorted(glob.iglob(path, recursive=True)))\n            if testpaths and not args:\n                warning_text = (\n                    \"No files were found in testpaths; \"\n                    \"consider removing or adjusting your testpaths configuration. \"\n                    \"Searching recursively from the current directory instead.\"\n                )\n                self.issue_config_time_warning(\n                    PytestConfigWarning(warning_text), stacklevel=3\n                )\n        if not args:\n            args = ['current_dir']\n        return args\n",
+  "assertions": "config = Config()\nconfig.parse(['non_existent_path_xyz'])\nassert len(config.warnings) == 1\nassert isinstance(config.warnings[0], PytestConfigWarning)\nassert 'No files were found in testpaths' in str(config.warnings[0])\n\nconfig2 = Config()\nresult = config2.parse([])\nassert result == ['current_dir']\nassert config2.warnings == []\n",
+  "goal": "Issue warning/error if 'testpaths' does not match any files/folders\nWe should issue a warning (or even an error?) if  `testpaths` does not match any files or folders.\n\nI think an error is reasonable, even if it might break some incorrectly-configured suite out there.\n\n----\n\n文件 testpaths_warning.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

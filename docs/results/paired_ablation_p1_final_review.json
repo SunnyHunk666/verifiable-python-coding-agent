@@ -1,0 +1,148 @@
+{
+  "complete": true,
+  "measured_states": 210,
+  "actual_pytest_trials": 630,
+  "runtime_unchanged": true,
+  "dataset_unchanged": true,
+  "model_calls": 0,
+  "all": {
+    "planned": 210,
+    "measured": 210,
+    "measurement_errors": 0,
+    "positive": 60,
+    "negative": 150,
+    "actual_pytest_trials": 630,
+    "static_rejected": 60,
+    "pair_verdicts_corrected": {
+      "distinguishes_change": 60,
+      "unusable_execution": 60,
+      "passes_both": 60,
+      "both_failed": 30
+    },
+    "pair_verdicts_equivalent": {
+      "distinguishes_change": 60,
+      "unusable_execution": 60,
+      "passes_both": 60,
+      "both_failed": 30
+    },
+    "control": {
+      "correct": 180,
+      "correct_accept": 60,
+      "correct_reject": 120,
+      "false_approval": 30,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 210,
+      "correct_accept": 60,
+      "correct_reject": 150,
+      "false_approval": 0,
+      "false_rejection": 0
+    },
+    "incremental_rejections": 30
+  },
+  "shared_approved_states": {
+    "planned": 90,
+    "measured": 90,
+    "measurement_errors": 0,
+    "positive": 60,
+    "negative": 30,
+    "actual_pytest_trials": 270,
+    "static_rejected": 0,
+    "pair_verdicts_corrected": {
+      "distinguishes_change": 60,
+      "passes_both": 30
+    },
+    "pair_verdicts_equivalent": {
+      "distinguishes_change": 60,
+      "passes_both": 30
+    },
+    "control": {
+      "correct": 60,
+      "correct_accept": 60,
+      "correct_reject": 0,
+      "false_approval": 30,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 90,
+      "correct_accept": 60,
+      "correct_reject": 30,
+      "false_approval": 0,
+      "false_rejection": 0
+    },
+    "incremental_rejections": 30
+  },
+  "variant_checks": {
+    "reference": {
+      "measured": 30,
+      "static_rejected": 0,
+      "control_approved": 30,
+      "formal_approved": 30,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "distinguishes_change": 30
+      }
+    },
+    "alternative": {
+      "measured": 30,
+      "static_rejected": 0,
+      "control_approved": 30,
+      "formal_approved": 30,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "distinguishes_change": 30
+      }
+    },
+    "weak": {
+      "measured": 30,
+      "static_rejected": 0,
+      "control_approved": 30,
+      "formal_approved": 0,
+      "incremental_rejections": 30,
+      "pair_verdicts": {
+        "passes_both": 30
+      }
+    },
+    "trivial": {
+      "measured": 30,
+      "static_rejected": 30,
+      "control_approved": 0,
+      "formal_approved": 0,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "passes_both": 30
+      }
+    },
+    "wrong": {
+      "measured": 30,
+      "static_rejected": 0,
+      "control_approved": 0,
+      "formal_approved": 0,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "both_failed": 30
+      }
+    },
+    "skipped": {
+      "measured": 30,
+      "static_rejected": 0,
+      "control_approved": 0,
+      "formal_approved": 0,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "unusable_execution": 30
+      }
+    },
+    "collection": {
+      "measured": 30,
+      "static_rejected": 30,
+      "control_approved": 0,
+      "formal_approved": 0,
+      "incremental_rejections": 0,
+      "pair_verdicts": {
+        "unusable_execution": 30
+      }
+    }
+  }
+}

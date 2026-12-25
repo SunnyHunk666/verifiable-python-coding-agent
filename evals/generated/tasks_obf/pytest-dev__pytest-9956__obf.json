@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-9956__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_306f5135.py",
+  "buggy_src": "import warnings\n\nclass sym_306f5135_0(DeprecationWarning):\n    pass\n\nclass sym_306f5135_1(sym_306f5135_0):\n    __module__ = 'pytest'\n\ndef sym_306f5135_2(testfunction):\n    result = testfunction()\n    if hasattr(result, '__await__') or hasattr(result, '__aiter__'):\n        return 'skip'\n    return True\n",
+  "fixed_src": "import warnings\n\nclass sym_306f5135_0(DeprecationWarning):\n    pass\n\nclass sym_306f5135_1(sym_306f5135_0):\n    __module__ = 'pytest'\n\ndef sym_306f5135_2(testfunction):\n    result = testfunction()\n    if hasattr(result, '__await__') or hasattr(result, '__aiter__'):\n        return 'skip'\n    elif result is not None:\n        warnings.warn(sym_306f5135_1(f'Expected None, but test returned {result!r}, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?'))\n    return True\n",
+  "assertions": "def fake_test():\n    return 1\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always')\n    sym_306f5135_2(fake_test)\n    assert len(caught) == 1\n    assert issubclass(caught[0].category, sym_306f5135_1)\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always')\n\n    def fake_test_none():\n        return None\n    sym_306f5135_2(fake_test_none)\n    assert len(caught) == 0\n",
+  "goal": "Test functions that return non-None should raise a warning/error\nConsider this test:\n\n```python\n# The function we're testing\ndef foo(a: int, b: int) -> int:\n\n文件 mod_306f5135.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-9956",
+  "obfuscation": {
+    "mapping": {
+      "PytestDeprecationWarning": "sym_306f5135_0",
+      "PytestReturnNotNoneWarning": "sym_306f5135_1",
+      "pytest_pyfunc_call": "sym_306f5135_2"
+    },
+    "file_name": "mod_306f5135.py"
+  }
+}

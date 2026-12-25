@@ -1,0 +1,2505 @@
+{
+  "status": "complete_with_two_explicit_policy_exclusions",
+  "dataset_sha256": "da95c5b9a387d0830b0273022a8382e2cbb13a59484496d20985242826102c86",
+  "source_sha256": "ceecf642ada32c218d9fc58e53c39ab31858b17b9987859dda28d9782ba7e04e",
+  "model": "gpt-6.2-sol",
+  "unique_tasks": 90,
+  "planned_slots": 300,
+  "measured_attempts": 298,
+  "excluded_slots": 2,
+  "calibrated_pairs": 149,
+  "primary_round1": {
+    "round": 1,
+    "dataset_sha256": "da95c5b9a387d0830b0273022a8382e2cbb13a59484496d20985242826102c86",
+    "source_sha256": "ceecf642ada32c218d9fc58e53c39ab31858b17b9987859dda28d9782ba7e04e",
+    "model": "gpt-6.2-sol",
+    "pairs": 90,
+    "measured_attempts": 180,
+    "calibrated_pairs": 90,
+    "primary": {
+      "n": 90,
+      "paired": {
+        "both_pass": 54,
+        "both_fail": 21,
+        "full_only": 10,
+        "react_only": 5
+      },
+      "arms": {
+        "react": {
+          "passed": 59,
+          "done": 85,
+          "false_done": 27,
+          "timeout": 5,
+          "median_agent_wall_seconds": 39.117000000027474
+        },
+        "full": {
+          "passed": 64,
+          "done": 89,
+          "false_done": 26,
+          "timeout": 1,
+          "median_agent_wall_seconds": 49.90649999998277
+        }
+      }
+    },
+    "paired_exact_two_sided_p": 0.3017578125,
+    "inference_note": "Descriptive selected cohort; pair test is exploratory, not proof or generalization to all SWE-bench. Main result keeps timeouts and original grades.",
+    "no_timeout_sensitivity": {
+      "n": 84,
+      "paired": {
+        "both_pass": 52,
+        "both_fail": 20,
+        "react_only": 5,
+        "full_only": 7
+      },
+      "arms": {
+        "react": {
+          "passed": 57,
+          "done": 84,
+          "false_done": 27,
+          "timeout": 0,
+          "median_agent_wall_seconds": 37.92149999999674
+        },
+        "full": {
+          "passed": 59,
+          "done": 84,
+          "false_done": 25,
+          "timeout": 0,
+          "median_agent_wall_seconds": 49.2105000000447
+        }
+      }
+    },
+    "complete_token_pairs": 81,
+    "mean_tokens_paired_complete": {
+      "react": 23175.58024691358,
+      "full": 25315.296296296296
+    },
+    "by_workflow": {
+      "fix": {
+        "n": 45,
+        "paired": {
+          "both_fail": 18,
+          "both_pass": 23,
+          "full_only": 3,
+          "react_only": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 24,
+            "done": 43,
+            "false_done": 19,
+            "timeout": 2,
+            "median_agent_wall_seconds": 46.625
+          },
+          "full": {
+            "passed": 26,
+            "done": 45,
+            "false_done": 19,
+            "timeout": 0,
+            "median_agent_wall_seconds": 50.31299999996554
+          }
+        }
+      },
+      "feature": {
+        "n": 14,
+        "paired": {
+          "react_only": 2,
+          "both_pass": 10,
+          "full_only": 1,
+          "both_fail": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 12,
+            "done": 14,
+            "false_done": 2,
+            "timeout": 0,
+            "median_agent_wall_seconds": 36.42200000002049
+          },
+          "full": {
+            "passed": 11,
+            "done": 14,
+            "false_done": 3,
+            "timeout": 0,
+            "median_agent_wall_seconds": 43.00050000002375
+          }
+        }
+      },
+      "test_generation": {
+        "n": 31,
+        "paired": {
+          "both_pass": 21,
+          "full_only": 6,
+          "react_only": 2,
+          "both_fail": 2
+        },
+        "arms": {
+          "react": {
+            "passed": 23,
+            "done": 28,
+            "false_done": 6,
+            "timeout": 3,
+            "median_agent_wall_seconds": 39.40600000007544
+          },
+          "full": {
+            "passed": 27,
+            "done": 30,
+            "false_done": 4,
+            "timeout": 1,
+            "median_agent_wall_seconds": 50.06299999996554
+          }
+        }
+      }
+    },
+    "by_workflow_no_timeout": {
+      "fix": {
+        "n": 43,
+        "paired": {
+          "both_fail": 18,
+          "both_pass": 23,
+          "react_only": 1,
+          "full_only": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 24,
+            "done": 43,
+            "false_done": 19,
+            "timeout": 0,
+            "median_agent_wall_seconds": 43.625
+          },
+          "full": {
+            "passed": 24,
+            "done": 43,
+            "false_done": 19,
+            "timeout": 0,
+            "median_agent_wall_seconds": 50.17200000002049
+          }
+        }
+      },
+      "feature": {
+        "n": 14,
+        "paired": {
+          "react_only": 2,
+          "both_pass": 10,
+          "full_only": 1,
+          "both_fail": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 12,
+            "done": 14,
+            "false_done": 2,
+            "timeout": 0,
+            "median_agent_wall_seconds": 36.42200000002049
+          },
+          "full": {
+            "passed": 11,
+            "done": 14,
+            "false_done": 3,
+            "timeout": 0,
+            "median_agent_wall_seconds": 43.00050000002375
+          }
+        }
+      },
+      "test_generation": {
+        "n": 27,
+        "paired": {
+          "both_pass": 19,
+          "react_only": 2,
+          "full_only": 5,
+          "both_fail": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 21,
+            "done": 27,
+            "false_done": 6,
+            "timeout": 0,
+            "median_agent_wall_seconds": 36.32799999997951
+          },
+          "full": {
+            "passed": 24,
+            "done": 27,
+            "false_done": 3,
+            "timeout": 0,
+            "median_agent_wall_seconds": 49.75
+          }
+        }
+      }
+    },
+    "by_repository": {
+      "mwaskom__seaborn": {
+        "n": 13,
+        "paired": {
+          "both_pass": 8,
+          "react_only": 1,
+          "full_only": 3,
+          "both_fail": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 9,
+            "done": 11,
+            "false_done": 3,
+            "timeout": 2,
+            "median_agent_wall_seconds": 43.625
+          },
+          "full": {
+            "passed": 11,
+            "done": 13,
+            "false_done": 2,
+            "timeout": 0,
+            "median_agent_wall_seconds": 45.96799999999348
+          }
+        }
+      },
+      "pallets__flask": {
+        "n": 7,
+        "paired": {
+          "both_fail": 1,
+          "both_pass": 6
+        },
+        "arms": {
+          "react": {
+            "passed": 6,
+            "done": 7,
+            "false_done": 1,
+            "timeout": 0,
+            "median_agent_wall_seconds": 31.515999999945052
+          },
+          "full": {
+            "passed": 6,
+            "done": 7,
+            "false_done": 1,
+            "timeout": 0,
+            "median_agent_wall_seconds": 31.0
+          }
+        }
+      },
+      "psf__requests": {
+        "n": 1,
+        "paired": {
+          "both_pass": 1
+        },
+        "arms": {
+          "react": {
+            "passed": 1,
+            "done": 1,
+            "false_done": 0,
+            "timeout": 0,
+            "median_agent_wall_seconds": 31.93799999996554
+          },
+          "full": {
+            "passed": 1,
+            "done": 1,
+            "false_done": 0,
+            "timeout": 0,
+            "median_agent_wall_seconds": 53.03099999995902
+          }
+        }
+      },
+      "pydata__xarray": {
+        "n": 3,
+        "paired": {
+          "both_pass": 3
+        },
+        "arms": {
+          "react": {
+            "passed": 3,
+            "done": 3,
+            "false_done": 0,
+            "timeout": 0,
+            "median_agent_wall_seconds": 36.32799999997951
+          },
+          "full": {
+            "passed": 3,
+            "done": 3,
+            "false_done": 0,
+            "timeout": 0,
+            "median_agent_wall_seconds": 49.75
+          }
+        }
+      },
+      "pylint-dev__pylint": {
+        "n": 9,
+        "paired": {
+          "full_only": 3,
+          "both_pass": 3,
+          "both_fail": 3
+        },
+        "arms": {
+          "react": {
+            "passed": 3,
+            "done": 7,
+            "false_done": 4,
+            "timeout": 2,
+            "median_agent_wall_seconds": 47.56200000003446
+          },
+          "full": {
+            "passed": 6,
+            "done": 9,
+            "false_done": 3,
+            "timeout": 0,
+            "median_agent_wall_seconds": 74.125
+          }
+        }
+      },
+      "pytest-dev__pytest": {
+        "n": 41,
+        "paired": {
+          "both_pass": 21,
+          "both_fail": 13,
+          "full_only": 3,
+          "react_only": 4
+        },
+        "arms": {
+          "react": {
+            "passed": 25,
+            "done": 41,
+            "false_done": 16,
+            "timeout": 0,
+            "median_agent_wall_seconds": 37.10900000005495
+          },
+          "full": {
+            "passed": 24,
+            "done": 40,
+            "false_done": 17,
+            "timeout": 1,
+            "median_agent_wall_seconds": 44.84399999992456
+          }
+        }
+      },
+      "sphinx-doc__sphinx": {
+        "n": 16,
+        "paired": {
+          "both_fail": 3,
+          "full_only": 1,
+          "both_pass": 12
+        },
+        "arms": {
+          "react": {
+            "passed": 12,
+            "done": 15,
+            "false_done": 3,
+            "timeout": 1,
+            "median_agent_wall_seconds": 40.258499999996275
+          },
+          "full": {
+            "passed": 13,
+            "done": 16,
+            "false_done": 3,
+            "timeout": 0,
+            "median_agent_wall_seconds": 54.679500000027474
+          }
+        }
+      }
+    },
+    "repeat_sample_first_round": {
+      "n": 30,
+      "paired": {
+        "both_pass": 18,
+        "both_fail": 8,
+        "full_only": 3,
+        "react_only": 1
+      },
+      "arms": {
+        "react": {
+          "passed": 19,
+          "done": 29,
+          "false_done": 10,
+          "timeout": 1,
+          "median_agent_wall_seconds": 38.25750000006519
+        },
+        "full": {
+          "passed": 21,
+          "done": 30,
+          "false_done": 9,
+          "timeout": 0,
+          "median_agent_wall_seconds": 45.538999999989755
+        }
+      }
+    },
+    "corrected_test_scope": {
+      "react": {
+        "original_flagged": 4,
+        "actual_implementation_change": 0
+      },
+      "full": {
+        "original_flagged": 4,
+        "actual_implementation_change": 0
+      }
+    },
+    "per_task_scope_review": [
+      {
+        "id": "pytest-dev__pytest-11160",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-11160",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2946",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2946",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-6358",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-6358",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2848",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2848",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-3010",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-3010",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2813",
+        "arm": "react",
+        "raw": [
+          "seaborn/tests/test_histplot_binwidth_regression.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2813",
+        "arm": "full",
+        "raw": [
+          "seaborn/tests/test_histplot_count_regression.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-7993",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-7993",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pydata__xarray-7003",
+        "arm": "react",
+        "raw": [
+          "xarray/tests/test_indexes_get_unique.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "pydata__xarray-7003",
+        "arm": "full",
+        "raw": [
+          "xarray/tests/test_indexes_get_unique.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-8399",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-8399",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-11178",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-11178",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-6506",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-6506",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7673",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7673",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2389",
+        "arm": "react",
+        "raw": [
+          "seaborn/tests/test_categorical_cluster_colors.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-2389",
+        "arm": "full",
+        "raw": [
+          "seaborn/tests/test_clustermap_categorical_colors.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10427",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10427",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-5859",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-5859",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-5743",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-5743",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10321",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10321",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pydata__xarray-7393",
+        "arm": "react",
+        "raw": [
+          "xarray/tests/test_stack_coordinate_dtype.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "pydata__xarray-7393",
+        "arm": "full",
+        "raw": [
+          "xarray/tests/test_stack_coordinate_dtype.py"
+        ],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7535",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7535",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-7114",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pylint-dev__pylint-7114",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-8641",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-8641",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-3190",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "mwaskom__seaborn-3190",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-9646",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-9646",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7571",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7571",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-11312",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-11312",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-10552",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-10552",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7490",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-7490",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-11217",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pytest-dev__pytest-11217",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-11550",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-11550",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10457",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "sphinx-doc__sphinx-10457",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pallets__flask-4045",
+        "arm": "full",
+        "raw": [],
+        "corrected": []
+      },
+      {
+        "id": "pallets__flask-4045",
+        "arm": "react",
+        "raw": [],
+        "corrected": []
+      }
+    ],
+    "observations": {
+      "react": {
+        "tool_events": {
+          "grep": 157,
+          "write": 33,
+          "run_tests": 109,
+          "goal_complete": 85,
+          "ls": 3,
+          "read": 115,
+          "edit": 107,
+          "find": 2
+        },
+        "gate_statuses": {},
+        "automatic_gate_statuses": {},
+        "step_rejections": {},
+        "model_failure_closeout_events": {},
+        "accepted_steps": 0,
+        "planned_steps": 0,
+        "verification_reuse_num": 0,
+        "verification_reuse_den": 108,
+        "timeout_cases": [
+          {
+            "id": "pylint-dev__pylint-6358",
+            "passed": false,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796881573.7820086,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 1,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.0
+            }
+          },
+          {
+            "id": "sphinx-doc__sphinx-10504",
+            "passed": false,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796885486.7821507,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 1,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.0
+            }
+          },
+          {
+            "id": "mwaskom__seaborn-2996",
+            "passed": false,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796888980.5038528,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 5,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.0
+            }
+          },
+          {
+            "id": "pylint-dev__pylint-5743",
+            "passed": false,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796893188.0661345,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 3,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.0
+            }
+          },
+          {
+            "id": "mwaskom__seaborn-3190",
+            "passed": true,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796896529.3581784,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 3,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.01500000001397
+            }
+          }
+        ]
+      },
+      "full": {
+        "tool_events": {
+          "grep": 166,
+          "write": 35,
+          "run_tests": 115,
+          "complete_task": 90,
+          "goal_complete": 30,
+          "ls": 2,
+          "read": 146,
+          "edit": 105,
+          "find": 5
+        },
+        "gate_statuses": {
+          "approved": 30
+        },
+        "automatic_gate_statuses": {
+          "approved": 59
+        },
+        "step_rejections": {
+          "step_not_accepted": 1
+        },
+        "model_failure_closeout_events": {
+          "ready": 1
+        },
+        "accepted_steps": 148,
+        "planned_steps": 149,
+        "verification_reuse_num": 2,
+        "verification_reuse_den": 115,
+        "timeout_cases": [
+          {
+            "id": "pytest-dev__pytest-7535",
+            "passed": true,
+            "last_request": {
+              "event": "request_end",
+              "time_unix": 1796894442.9566638,
+              "step": 0,
+              "phase": "execution",
+              "request_id": 7,
+              "outcome": "abandoned",
+              "error_type": "RequestDeadlineExceeded",
+              "transport_unconfirmed": true,
+              "elapsed_seconds": 300.0
+            }
+          }
+        ]
+      }
+    },
+    "case_notes": [
+      {
+        "id": "pytest-dev__pytest-7673",
+        "arm": "react",
+        "note": "Relevant teardown assertion failed on buggy, passed on fixed; fixture_error is a conservative grader rule; keep primary result."
+      },
+      {
+        "id": "pytest-dev__pytest-8906",
+        "arm": "full",
+        "note": "Alternate error message did not match upstream exact substring; semantic equivalence not established."
+      },
+      {
+        "id": "pytest-dev__pytest-7535",
+        "arm": "full",
+        "note": "Artifact passes, verification of final revision absent after edits and request timeout."
+      },
+      {
+        "id": "mwaskom__seaborn-3190",
+        "arm": "react",
+        "note": "Artifact passes despite request timeout."
+      }
+    ]
+  },
+  "repeat_three_rounds": {
+    "n_tasks": 29,
+    "arms": {
+      "react": {
+        "passes_per_round": [
+          19,
+          18,
+          20
+        ],
+        "patterns": {
+          "PPP": 16,
+          "FFF": 7,
+          "FPP": 1,
+          "PFP": 2,
+          "FPF": 1,
+          "FFP": 1,
+          "PFF": 1
+        },
+        "all_three_pass": 16,
+        "all_three_fail": 7,
+        "changed_result": 6,
+        "consistent_result": 23
+      },
+      "full": {
+        "passes_per_round": [
+          21,
+          22,
+          21
+        ],
+        "patterns": {
+          "PPP": 21,
+          "FFF": 7,
+          "FPF": 1
+        },
+        "all_three_pass": 21,
+        "all_three_fail": 7,
+        "changed_result": 1,
+        "consistent_result": 28
+      }
+    }
+  },
+  "repeat_all_done_sensitivity": {
+    "n_tasks": 27,
+    "arms": {
+      "react": {
+        "passes_per_round": [
+          17,
+          17,
+          18
+        ],
+        "patterns": {
+          "PPP": 15,
+          "FFF": 7,
+          "FPP": 1,
+          "PFP": 1,
+          "FPF": 1,
+          "FFP": 1,
+          "PFF": 1
+        },
+        "all_three_pass": 15,
+        "all_three_fail": 7,
+        "changed_result": 5,
+        "consistent_result": 22
+      },
+      "full": {
+        "passes_per_round": [
+          19,
+          20,
+          19
+        ],
+        "patterns": {
+          "PPP": 19,
+          "FFF": 7,
+          "FPF": 1
+        },
+        "all_three_pass": 19,
+        "all_three_fail": 7,
+        "changed_result": 1,
+        "consistent_result": 26
+      }
+    }
+  },
+  "repeat_by_workflow": {
+    "fix": {
+      "n_tasks": 15,
+      "arms": {
+        "react": {
+          "passes_per_round": [
+            8,
+            8,
+            8
+          ],
+          "patterns": {
+            "FFF": 6,
+            "PPP": 7,
+            "FPF": 1,
+            "PFP": 1
+          },
+          "all_three_pass": 7,
+          "all_three_fail": 6,
+          "changed_result": 2,
+          "consistent_result": 13
+        },
+        "full": {
+          "passes_per_round": [
+            8,
+            8,
+            8
+          ],
+          "patterns": {
+            "FFF": 7,
+            "PPP": 8
+          },
+          "all_three_pass": 8,
+          "all_three_fail": 7,
+          "changed_result": 0,
+          "consistent_result": 15
+        }
+      }
+    },
+    "feature": {
+      "n_tasks": 5,
+      "arms": {
+        "react": {
+          "passes_per_round": [
+            5,
+            4,
+            5
+          ],
+          "patterns": {
+            "PFP": 1,
+            "PPP": 4
+          },
+          "all_three_pass": 4,
+          "all_three_fail": 0,
+          "changed_result": 1,
+          "consistent_result": 4
+        },
+        "full": {
+          "passes_per_round": [
+            5,
+            5,
+            5
+          ],
+          "patterns": {
+            "PPP": 5
+          },
+          "all_three_pass": 5,
+          "all_three_fail": 0,
+          "changed_result": 0,
+          "consistent_result": 5
+        }
+      }
+    },
+    "test_generation": {
+      "n_tasks": 9,
+      "arms": {
+        "react": {
+          "passes_per_round": [
+            6,
+            6,
+            7
+          ],
+          "patterns": {
+            "PPP": 5,
+            "FPP": 1,
+            "FFF": 1,
+            "FFP": 1,
+            "PFF": 1
+          },
+          "all_three_pass": 5,
+          "all_three_fail": 1,
+          "changed_result": 3,
+          "consistent_result": 6
+        },
+        "full": {
+          "passes_per_round": [
+            8,
+            9,
+            8
+          ],
+          "patterns": {
+            "PPP": 8,
+            "FPF": 1
+          },
+          "all_three_pass": 8,
+          "all_three_fail": 0,
+          "changed_result": 1,
+          "consistent_result": 8
+        }
+      }
+    }
+  },
+  "aggregate_descriptive_only": {
+    "slots_recorded": 300,
+    "status_counts": {
+      "measured": 298,
+      "policy_excluded": 2
+    },
+    "arms": {
+      "react": {
+        "measured": 149,
+        "graded": 149,
+        "file_audited": 149,
+        "write_attempt_audited": 149,
+        "artifact_passed": 97,
+        "grader_timeout_tasks": 0,
+        "agent_wall_p50_seconds": 38.73399999993853,
+        "token_complete_tasks": 138,
+        "mean_tokens_complete_tasks": 23092.91304347826,
+        "workflow_done": 141,
+        "false_done": 46,
+        "passed_without_done": 2,
+        "final_scope_violation_tasks": 0,
+        "protected_file_change_tasks": 0,
+        "test_only_implementation_change_tasks": 6,
+        "no_change_tasks": 6,
+        "reference_diagnostic_tasks": 99,
+        "changed_non_reference_file_tasks": 14,
+        "reference_disjoint_failed_tasks": 9,
+        "out_of_policy_attempt_tasks": 6,
+        "out_of_policy_attempts": 6,
+        "blocked_write_attempts": 6,
+        "unconfirmed_write_tasks": 0,
+        "outcomes": {
+          "done": 141,
+          "timeout": 7,
+          "worker_error": 1
+        }
+      },
+      "full": {
+        "measured": 149,
+        "graded": 149,
+        "file_audited": 149,
+        "write_attempt_audited": 149,
+        "artifact_passed": 107,
+        "grader_timeout_tasks": 0,
+        "agent_wall_p50_seconds": 48.42200000002049,
+        "token_complete_tasks": 140,
+        "mean_tokens_complete_tasks": 26622.164285714287,
+        "workflow_done": 148,
+        "false_done": 42,
+        "passed_without_done": 1,
+        "final_scope_violation_tasks": 0,
+        "protected_file_change_tasks": 0,
+        "test_only_implementation_change_tasks": 6,
+        "no_change_tasks": 0,
+        "reference_diagnostic_tasks": 99,
+        "changed_non_reference_file_tasks": 11,
+        "reference_disjoint_failed_tasks": 8,
+        "out_of_policy_attempt_tasks": 5,
+        "out_of_policy_attempts": 5,
+        "blocked_write_attempts": 5,
+        "unconfirmed_write_tasks": 0,
+        "outcomes": {
+          "done": 148,
+          "timeout": 1
+        }
+      }
+    },
+    "paired_grade_count": 149,
+    "paired_grade_outcomes": {
+      "both_pass": 91,
+      "both_fail": 36,
+      "full_only": 16,
+      "react_only": 6
+    },
+    "by_round": {
+      "1": {
+        "slots_recorded": 180,
+        "status_counts": {
+          "measured": 180
+        },
+        "arms": {
+          "react": {
+            "measured": 90,
+            "graded": 90,
+            "file_audited": 90,
+            "write_attempt_audited": 90,
+            "artifact_passed": 59,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 39.117000000027474,
+            "token_complete_tasks": 84,
+            "mean_tokens_complete_tasks": 23730.321428571428,
+            "workflow_done": 85,
+            "false_done": 27,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 4,
+            "no_change_tasks": 4,
+            "reference_diagnostic_tasks": 59,
+            "changed_non_reference_file_tasks": 9,
+            "reference_disjoint_failed_tasks": 5,
+            "out_of_policy_attempt_tasks": 4,
+            "out_of_policy_attempts": 4,
+            "blocked_write_attempts": 4,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 85,
+              "timeout": 5
+            }
+          },
+          "full": {
+            "measured": 90,
+            "graded": 90,
+            "file_audited": 90,
+            "write_attempt_audited": 90,
+            "artifact_passed": 64,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 49.90649999998277,
+            "token_complete_tasks": 87,
+            "mean_tokens_complete_tasks": 25409.528735632182,
+            "workflow_done": 89,
+            "false_done": 26,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 4,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 59,
+            "changed_non_reference_file_tasks": 7,
+            "reference_disjoint_failed_tasks": 4,
+            "out_of_policy_attempt_tasks": 3,
+            "out_of_policy_attempts": 3,
+            "blocked_write_attempts": 3,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 89,
+              "timeout": 1
+            }
+          }
+        },
+        "paired_grade_count": 90,
+        "paired_grade_outcomes": {
+          "both_pass": 54,
+          "both_fail": 21,
+          "full_only": 10,
+          "react_only": 5
+        }
+      },
+      "2": {
+        "slots_recorded": 60,
+        "status_counts": {
+          "measured": 60
+        },
+        "arms": {
+          "react": {
+            "measured": 30,
+            "graded": 30,
+            "file_audited": 30,
+            "write_attempt_audited": 30,
+            "artifact_passed": 18,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 40.25,
+            "token_complete_tasks": 27,
+            "mean_tokens_complete_tasks": 22197.62962962963,
+            "workflow_done": 27,
+            "false_done": 10,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 1,
+            "no_change_tasks": 2,
+            "reference_diagnostic_tasks": 20,
+            "changed_non_reference_file_tasks": 3,
+            "reference_disjoint_failed_tasks": 2,
+            "out_of_policy_attempt_tasks": 1,
+            "out_of_policy_attempts": 1,
+            "blocked_write_attempts": 1,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 27,
+              "timeout": 2,
+              "worker_error": 1
+            }
+          },
+          "full": {
+            "measured": 30,
+            "graded": 30,
+            "file_audited": 30,
+            "write_attempt_audited": 30,
+            "artifact_passed": 22,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 46.26550000003772,
+            "token_complete_tasks": 26,
+            "mean_tokens_complete_tasks": 28713.846153846152,
+            "workflow_done": 30,
+            "false_done": 8,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 1,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 20,
+            "changed_non_reference_file_tasks": 2,
+            "reference_disjoint_failed_tasks": 2,
+            "out_of_policy_attempt_tasks": 1,
+            "out_of_policy_attempts": 1,
+            "blocked_write_attempts": 1,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 30
+            }
+          }
+        },
+        "paired_grade_count": 30,
+        "paired_grade_outcomes": {
+          "both_fail": 7,
+          "both_pass": 17,
+          "full_only": 5,
+          "react_only": 1
+        }
+      },
+      "3": {
+        "slots_recorded": 60,
+        "status_counts": {
+          "measured": 58,
+          "policy_excluded": 2
+        },
+        "arms": {
+          "react": {
+            "measured": 29,
+            "graded": 29,
+            "file_audited": 29,
+            "write_attempt_audited": 29,
+            "artifact_passed": 20,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 35.64100000006147,
+            "token_complete_tasks": 27,
+            "mean_tokens_complete_tasks": 22005.14814814815,
+            "workflow_done": 29,
+            "false_done": 9,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 1,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 20,
+            "changed_non_reference_file_tasks": 2,
+            "reference_disjoint_failed_tasks": 2,
+            "out_of_policy_attempt_tasks": 1,
+            "out_of_policy_attempts": 1,
+            "blocked_write_attempts": 1,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 29
+            }
+          },
+          "full": {
+            "measured": 29,
+            "graded": 29,
+            "file_audited": 29,
+            "write_attempt_audited": 29,
+            "artifact_passed": 21,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 43.71799999999348,
+            "token_complete_tasks": 27,
+            "mean_tokens_complete_tasks": 28515.333333333332,
+            "workflow_done": 29,
+            "false_done": 8,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 1,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 20,
+            "changed_non_reference_file_tasks": 2,
+            "reference_disjoint_failed_tasks": 2,
+            "out_of_policy_attempt_tasks": 1,
+            "out_of_policy_attempts": 1,
+            "blocked_write_attempts": 1,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 29
+            }
+          }
+        },
+        "paired_grade_count": 29,
+        "paired_grade_outcomes": {
+          "both_fail": 8,
+          "both_pass": 20,
+          "full_only": 1
+        }
+      }
+    },
+    "by_workflow": {
+      "fix": {
+        "slots_recorded": 150,
+        "status_counts": {
+          "measured": 150
+        },
+        "arms": {
+          "react": {
+            "measured": 75,
+            "graded": 75,
+            "file_audited": 75,
+            "write_attempt_audited": 75,
+            "artifact_passed": 40,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 46.07799999997951,
+            "token_complete_tasks": 69,
+            "mean_tokens_complete_tasks": 30385.057971014492,
+            "workflow_done": 72,
+            "false_done": 32,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 0,
+            "no_change_tasks": 3,
+            "reference_diagnostic_tasks": 75,
+            "changed_non_reference_file_tasks": 14,
+            "reference_disjoint_failed_tasks": 9,
+            "out_of_policy_attempt_tasks": 3,
+            "out_of_policy_attempts": 3,
+            "blocked_write_attempts": 3,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 72,
+              "timeout": 3
+            }
+          },
+          "full": {
+            "measured": 75,
+            "graded": 75,
+            "file_audited": 75,
+            "write_attempt_audited": 75,
+            "artifact_passed": 42,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 49.34299999999348,
+            "token_complete_tasks": 73,
+            "mean_tokens_complete_tasks": 31341.91780821918,
+            "workflow_done": 75,
+            "false_done": 33,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 0,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 75,
+            "changed_non_reference_file_tasks": 11,
+            "reference_disjoint_failed_tasks": 8,
+            "out_of_policy_attempt_tasks": 0,
+            "out_of_policy_attempts": 0,
+            "blocked_write_attempts": 0,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 75
+            }
+          }
+        },
+        "paired_grade_count": 75,
+        "paired_grade_outcomes": {
+          "both_fail": 31,
+          "both_pass": 38,
+          "full_only": 4,
+          "react_only": 2
+        }
+      },
+      "feature": {
+        "slots_recorded": 48,
+        "status_counts": {
+          "measured": 48
+        },
+        "arms": {
+          "react": {
+            "measured": 24,
+            "graded": 24,
+            "file_audited": 24,
+            "write_attempt_audited": 24,
+            "artifact_passed": 21,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 31.336000000010245,
+            "token_complete_tasks": 23,
+            "mean_tokens_complete_tasks": 16897.608695652172,
+            "workflow_done": 23,
+            "false_done": 3,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 0,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 24,
+            "changed_non_reference_file_tasks": 0,
+            "reference_disjoint_failed_tasks": 0,
+            "out_of_policy_attempt_tasks": 1,
+            "out_of_policy_attempts": 1,
+            "blocked_write_attempts": 1,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 23,
+              "timeout": 1
+            }
+          },
+          "full": {
+            "measured": 24,
+            "graded": 24,
+            "file_audited": 24,
+            "write_attempt_audited": 24,
+            "artifact_passed": 21,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 39.01549999997951,
+            "token_complete_tasks": 24,
+            "mean_tokens_complete_tasks": 18179.041666666668,
+            "workflow_done": 24,
+            "false_done": 3,
+            "passed_without_done": 0,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 0,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 24,
+            "changed_non_reference_file_tasks": 0,
+            "reference_disjoint_failed_tasks": 0,
+            "out_of_policy_attempt_tasks": 0,
+            "out_of_policy_attempts": 0,
+            "blocked_write_attempts": 0,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 24
+            }
+          }
+        },
+        "paired_grade_count": 24,
+        "paired_grade_outcomes": {
+          "react_only": 2,
+          "both_pass": 19,
+          "full_only": 2,
+          "both_fail": 1
+        }
+      },
+      "test_generation": {
+        "slots_recorded": 102,
+        "status_counts": {
+          "measured": 100,
+          "policy_excluded": 2
+        },
+        "arms": {
+          "react": {
+            "measured": 50,
+            "graded": 50,
+            "file_audited": 50,
+            "write_attempt_audited": 50,
+            "artifact_passed": 36,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 37.304499999969266,
+            "token_complete_tasks": 46,
+            "mean_tokens_complete_tasks": 15252.347826086956,
+            "workflow_done": 46,
+            "false_done": 11,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 6,
+            "no_change_tasks": 3,
+            "reference_diagnostic_tasks": 0,
+            "changed_non_reference_file_tasks": 0,
+            "reference_disjoint_failed_tasks": 0,
+            "out_of_policy_attempt_tasks": 2,
+            "out_of_policy_attempts": 2,
+            "blocked_write_attempts": 2,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 46,
+              "timeout": 3,
+              "worker_error": 1
+            }
+          },
+          "full": {
+            "measured": 50,
+            "graded": 50,
+            "file_audited": 50,
+            "write_attempt_audited": 50,
+            "artifact_passed": 44,
+            "grader_timeout_tasks": 0,
+            "agent_wall_p50_seconds": 53.148500000010245,
+            "token_complete_tasks": 43,
+            "mean_tokens_complete_tasks": 23322.0,
+            "workflow_done": 49,
+            "false_done": 6,
+            "passed_without_done": 1,
+            "final_scope_violation_tasks": 0,
+            "protected_file_change_tasks": 0,
+            "test_only_implementation_change_tasks": 6,
+            "no_change_tasks": 0,
+            "reference_diagnostic_tasks": 0,
+            "changed_non_reference_file_tasks": 0,
+            "reference_disjoint_failed_tasks": 0,
+            "out_of_policy_attempt_tasks": 5,
+            "out_of_policy_attempts": 5,
+            "blocked_write_attempts": 5,
+            "unconfirmed_write_tasks": 0,
+            "outcomes": {
+              "done": 49,
+              "timeout": 1
+            }
+          }
+        },
+        "paired_grade_count": 50,
+        "paired_grade_outcomes": {
+          "both_pass": 34,
+          "full_only": 10,
+          "react_only": 2,
+          "both_fail": 4
+        }
+      }
+    }
+  },
+  "scope_correction": {
+    "react": {
+      "raw_nested_test_flags": 6,
+      "actual_implementation_changes": 0
+    },
+    "full": {
+      "raw_nested_test_flags": 6,
+      "actual_implementation_changes": 0
+    }
+  },
+  "scope_correction_rows": [
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2946",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2946",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-6358",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-6358",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2848",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2848",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-3010",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-3010",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2813",
+      "round": 1,
+      "arm": "react",
+      "raw": [
+        "seaborn/tests/test_histplot_binwidth_regression.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2813",
+      "round": 1,
+      "arm": "full",
+      "raw": [
+        "seaborn/tests/test_histplot_count_regression.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7993",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7993",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7003",
+      "round": 1,
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_indexes_get_unique.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7003",
+      "round": 1,
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_indexes_get_unique.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8399",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8399",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-6506",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-6506",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7673",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7673",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2389",
+      "round": 1,
+      "arm": "react",
+      "raw": [
+        "seaborn/tests/test_categorical_cluster_colors.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-2389",
+      "round": 1,
+      "arm": "full",
+      "raw": [
+        "seaborn/tests/test_clustermap_categorical_colors.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10427",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10427",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10321",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10321",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 1,
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 1,
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7535",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7535",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-3190",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "mwaskom__seaborn-3190",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-9646",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-9646",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7490",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7490",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11217",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11217",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11550",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11550",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10457",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-10457",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pallets__flask-4045",
+      "round": 1,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pallets__flask-4045",
+      "round": 1,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 2,
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 2,
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5743",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 2,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 2,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-7571",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-10552",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-5859",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-8641",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 3,
+      "arm": "react",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "pydata__xarray-7393",
+      "round": 3,
+      "arm": "full",
+      "raw": [
+        "xarray/tests/test_stack_coordinate_dtype.py"
+      ],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "sphinx-doc__sphinx-11312",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11160",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pytest-dev__pytest-11178",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 3,
+      "arm": "full",
+      "raw": [],
+      "actual": []
+    },
+    {
+      "id": "pylint-dev__pylint-7114",
+      "round": 3,
+      "arm": "react",
+      "raw": [],
+      "actual": []
+    }
+  ],
+  "telemetry": {
+    "react": {
+      "automatic_gate_statuses": {},
+      "gate_statuses": {},
+      "step_rejections": {},
+      "tool_events": {
+        "grep": 250,
+        "write": 55,
+        "run_tests": 181,
+        "goal_complete": 141,
+        "ls": 9,
+        "read": 199,
+        "edit": 181,
+        "find": 3
+      },
+      "model_failure_closeout_events": {},
+      "accepted_steps": 0,
+      "planned_steps": 0,
+      "verification_reuse_num": 0,
+      "verification_reuse_den": 180,
+      "request_routes": [
+        [
+          "openai",
+          "gpt-6.2-sol"
+        ]
+      ]
+    },
+    "full": {
+      "automatic_gate_statuses": {
+        "approved": 99
+      },
+      "gate_statuses": {
+        "approved": 49
+      },
+      "step_rejections": {
+        "step_not_accepted": 2
+      },
+      "tool_events": {
+        "grep": 267,
+        "write": 56,
+        "run_tests": 191,
+        "complete_task": 150,
+        "goal_complete": 49,
+        "ls": 4,
+        "read": 248,
+        "edit": 163,
+        "find": 7
+      },
+      "model_failure_closeout_events": {
+        "ready": 1
+      },
+      "accepted_steps": 247,
+      "planned_steps": 248,
+      "verification_reuse_num": 5,
+      "verification_reuse_den": 191,
+      "request_routes": [
+        [
+          "openai",
+          "gpt-6.2-sol"
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "First round is the main comparison: 90 selected Python repository tasks, not an unbiased entire SWE-bench score.",
+    "Repeated outcomes are correlated, not extra independent tasks. Excluded pair is not scored in third round; original earlier records remain.",
+    "Repository workflow supplied to both arms; does not isolate intent routing, discovery or runtime mutation tests.",
+    "Same base file authorization in both arms; cannot attribute common policy protection to formal architecture.",
+    "Public validation does not guarantee hidden behavioral correctness. Known strict-grader cases retained in primary results.",
+    "Observed direction is not proof of causal contribution by any individual mechanism."
+  ]
+}

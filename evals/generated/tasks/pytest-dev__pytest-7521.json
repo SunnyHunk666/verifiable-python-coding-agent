@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "<15 min fix",
+  "file_name": "capfd_readouterr_demo.py",
+  "buggy_src": "import io\nimport os\nimport sys\nimport tempfile\n\n\ndef readouterr_simulate():\n    old = os.dup(1)\n    tmpfile = tempfile.TemporaryFile(buffering=0)\n    try:\n        os.dup2(tmpfile.fileno(), 1)\n        print('Greetings from DOS', end='\\r')\n        sys.stdout.flush()\n        os.dup2(old, 1)\n        tmpfile.seek(0)\n        reader = io.TextIOWrapper(tmpfile, encoding='utf-8', errors='replace')\n        return reader.read()\n    finally:\n        os.close(old)\n        tmpfile.close()\n",
+  "fixed_src": "import io\nimport os\nimport sys\nimport tempfile\n\n\ndef readouterr_simulate():\n    old = os.dup(1)\n    tmpfile = tempfile.TemporaryFile(buffering=0)\n    try:\n        os.dup2(tmpfile.fileno(), 1)\n        print('Greetings from DOS', end='\\r')\n        sys.stdout.flush()\n        os.dup2(old, 1)\n        tmpfile.seek(0)\n        reader = io.TextIOWrapper(\n            tmpfile,\n            encoding='utf-8',\n            errors='replace',\n            newline='',\n        )\n        return reader.read()\n    finally:\n        os.close(old)\n        tmpfile.close()\n",
+  "assertions": "assert readouterr_simulate().endswith('\\r')\nassert not readouterr_simulate().endswith('\\n')\n",
+  "goal": "pytest 6.0.0rc1: capfd.readouterr() converts \\r to \\n\nI am testing pytest 6.0.0rc1 with Fedora packages. This is the first failure I get, from borgbackup 1.1.13.\n\n```\n______________________ test_progress_percentage_sameline _______________________\n\n\n文件 capfd_readouterr_demo.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

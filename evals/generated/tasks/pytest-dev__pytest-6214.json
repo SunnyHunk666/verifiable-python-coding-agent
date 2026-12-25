@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-6214",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "setupplan.py",
+  "buggy_src": "def pytest_fixture_setup(fixturedef, request):\n    if request.config.option.setupplan:\n        fixturedef.cached_result = (None, None, None)\n        return fixturedef.cached_result\n",
+  "fixed_src": "def pytest_fixture_setup(fixturedef, request):\n    if request.config.option.setupplan:\n        my_cache_key = fixturedef.cache_key(request)\n        fixturedef.cached_result = (None, my_cache_key, None)\n        return fixturedef.cached_result\n",
+  "assertions": "class Request:\n    def __init__(self):\n        self.config = type('Config', (), {'option': type('Option', (), {'setupplan': True})()})()\n\nclass FixtureDef:\n    def cache_key(self, request):\n        return 'key_from_request'\n\nreq = Request()\nfix = FixtureDef()\nresult = pytest_fixture_setup(fix, req)\nassert result[1] == 'key_from_request'\n",
+  "goal": "--setup-plan and --setup-only seem to claim different things\nI have the following example:\n```python\nfrom pytest import fixture\n\n\n\n文件 setupplan.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

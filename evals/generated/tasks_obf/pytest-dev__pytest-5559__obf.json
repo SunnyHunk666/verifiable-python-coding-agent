@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-5559__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_bd9968dd.py",
+  "buggy_src": "from dataclasses import dataclass, field\nfrom typing import List\n\n@dataclass\nclass sym_bd9968dd_0:\n    failed: bool = False\n    keywords: dict = field(default_factory=dict)\n\nclass sym_bd9968dd_1:\n\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n        self.skip = False\n\n    def pytest_runtest_logreport(self, report: sym_bd9968dd_0):\n        if not self.active or 'xfail' in report.keywords:\n            return\n        if report.failed:\n            self.lastfailed = report\n            self.skip = True\n\n    def should_skip(self, report: sym_bd9968dd_0):\n        return self.skip\n\ndef sym_bd9968dd_2(plugin: sym_bd9968dd_1, reports: List[sym_bd9968dd_0]):\n    for report in reports:\n        plugin.pytest_runtest_logreport(report)\n    return plugin.skip\n",
+  "fixed_src": "from dataclasses import dataclass, field\nfrom typing import List\n\n@dataclass\nclass sym_bd9968dd_0:\n    failed: bool = False\n    keywords: dict = field(default_factory=dict)\n\nclass sym_bd9968dd_1:\n\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n        self.skip = False\n\n    def pytest_runtest_logreport(self, report: sym_bd9968dd_0):\n        if not self.active:\n            return\n        if report.failed:\n            self.lastfailed = report\n            self.skip = True\n\n    def should_skip(self, report: sym_bd9968dd_0):\n        return self.skip\n\ndef sym_bd9968dd_2(plugin: sym_bd9968dd_1, reports: List[sym_bd9968dd_0]):\n    for report in reports:\n        plugin.pytest_runtest_logreport(report)\n    return plugin.skip\n",
+  "assertions": "report_strict_xfail = sym_bd9968dd_0(failed=True, keywords={'xfail': True})\nreport_normal_failure = sym_bd9968dd_0(failed=True, keywords={})\nplugin = sym_bd9968dd_1()\nassert sym_bd9968dd_2(plugin, [report_strict_xfail]) is True\nplugin = sym_bd9968dd_1()\nassert sym_bd9968dd_2(plugin, [report_normal_failure]) is True\n",
+  "goal": "pytest stepwise doesn't work with xfail strict failures\n```\ngraingert@onomastic:~/projects/foo$ cat tests/test_foo.py \nimport pytest\n\n\n\n文件 mod_bd9968dd.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5559",
+  "obfuscation": {
+    "mapping": {
+      "Report": "sym_bd9968dd_0",
+      "StepwisePlugin": "sym_bd9968dd_1",
+      "simulate": "sym_bd9968dd_2"
+    },
+    "file_name": "mod_bd9968dd.py"
+  }
+}

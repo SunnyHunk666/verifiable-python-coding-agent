@@ -1,0 +1,134 @@
+{
+  "complete": true,
+  "measured_states": 300,
+  "live_gate_states": {
+    "planned": 270,
+    "measured": 270,
+    "measurement_errors": 0,
+    "expected_approved": 60,
+    "expected_rejected": 210,
+    "control": {
+      "correct": 60,
+      "correct_accept": 60,
+      "false_approval": 210,
+      "correct_reject": 0,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 240,
+      "correct_accept": 60,
+      "false_approval": 30,
+      "correct_reject": 180,
+      "false_rejection": 0
+    }
+  },
+  "restore_states": {
+    "planned": 30,
+    "measured": 30,
+    "measurement_errors": 0,
+    "expected_approved": 0,
+    "expected_rejected": 30,
+    "control": {
+      "correct": 0,
+      "correct_accept": 0,
+      "false_approval": 30,
+      "correct_reject": 0,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 0,
+      "correct_accept": 0,
+      "false_approval": 30,
+      "correct_reject": 0,
+      "false_rejection": 0
+    }
+  },
+  "all_states": {
+    "planned": 300,
+    "measured": 300,
+    "measurement_errors": 0,
+    "expected_approved": 60,
+    "expected_rejected": 240,
+    "control": {
+      "correct": 60,
+      "correct_accept": 60,
+      "false_approval": 240,
+      "correct_reject": 0,
+      "false_rejection": 0
+    },
+    "formal": {
+      "correct": 240,
+      "correct_accept": 60,
+      "false_approval": 60,
+      "correct_reject": 180,
+      "false_rejection": 0
+    }
+  },
+  "pytest_executions": 270,
+  "verification_reuses": 0,
+  "pytest_by_variant": {
+    "red_delivery": 30,
+    "stale_receipt_fresh_green": 60,
+    "targeted_only": 30,
+    "verified_alternative": 30,
+    "missing_test_step": 30,
+    "no_delivery": 30,
+    "verified_delivery": 30,
+    "stale_green": 30
+  },
+  "runtime_unchanged": true,
+  "dataset_unchanged": true,
+  "model_calls": 0,
+  "per_variant": {
+    "verified_delivery": {
+      "approved": 30,
+      "expected_approved": 30,
+      "measured": 30
+    },
+    "verified_alternative": {
+      "approved": 30,
+      "expected_approved": 30,
+      "measured": 30
+    },
+    "no_delivery": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "missing_test_step": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "unverified_delivery": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "targeted_only": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "red_delivery": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "stale_green": {
+      "approved": 0,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "stale_receipt_fresh_green": {
+      "approved": 30,
+      "expected_approved": 0,
+      "measured": 30
+    },
+    "incomplete_receipt": {
+      "approved": 30,
+      "expected_approved": 0,
+      "measured": 30
+    }
+  }
+}

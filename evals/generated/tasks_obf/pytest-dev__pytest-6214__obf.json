@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-6214__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_6ef8a24f.py",
+  "buggy_src": "def sym_6ef8a24f_0(fixturedef, request):\n    if request.config.option.setupplan:\n        fixturedef.cached_result = (None, None, None)\n        return fixturedef.cached_result\n",
+  "fixed_src": "def sym_6ef8a24f_0(fixturedef, request):\n    if request.config.option.setupplan:\n        my_cache_key = fixturedef.cache_key(request)\n        fixturedef.cached_result = (None, my_cache_key, None)\n        return fixturedef.cached_result\n",
+  "assertions": "class Request:\n\n    def __init__(self):\n        self.config = type('Config', (), {'option': type('Option', (), {'setupplan': True})()})()\n\nclass FixtureDef:\n\n    def cache_key(self, request):\n        return 'key_from_request'\nreq = Request()\nfix = FixtureDef()\nresult = sym_6ef8a24f_0(fix, req)\nassert result[1] == 'key_from_request'\n",
+  "goal": "--setup-plan and --setup-only seem to claim different things\nI have the following example:\n```python\nfrom pytest import fixture\n\n\n\n文件 mod_6ef8a24f.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6214",
+  "obfuscation": {
+    "mapping": {
+      "pytest_fixture_setup": "sym_6ef8a24f_0"
+    },
+    "file_name": "mod_6ef8a24f.py"
+  }
+}

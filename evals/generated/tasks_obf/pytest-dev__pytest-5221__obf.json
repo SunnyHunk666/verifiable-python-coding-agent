@@ -1,0 +1,23 @@
+{
+  "instance_id": "pytest-dev__pytest-5221__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_115ca8c0.py",
+  "buggy_src": "class sym_115ca8c0_0:\n\n    def __init__(self):\n        self.lines = []\n\n    def write(self, text, **kwargs):\n        self.lines.append(text)\n\n    def line(self, text='', **kwargs):\n        self.lines.append(text + '\\n')\n\ndef sym_115ca8c0_1(tw, argname, fixturedef, verbose, bestrel, curdir, getlocation, write_docstring):\n    currentmodule = None\n    module = None\n    if currentmodule != module:\n        currentmodule = module\n    if verbose <= 0 and argname[0] == '_':\n        return\n    if verbose > 0:\n        funcargspec = '%s -- %s' % (argname, bestrel)\n    else:\n        funcargspec = argname\n    tw.line(funcargspec, green=True)\n    loc = getlocation(fixturedef.func, curdir)\n    doc = fixturedef.func.__doc__ or ''\n    if doc:\n        write_docstring(tw, doc)\n    else:\n        tw.line('    %s: no docstring available' % (loc,), red=True)\n\nclass sym_115ca8c0_2:\n\n    def __init__(self, scope, func):\n        self.scope = scope\n        self.func = func\n\nclass sym_115ca8c0_3:\n    pass\n\nclass sym_115ca8c0_4:\n    pass\n",
+  "fixed_src": "class sym_115ca8c0_0:\n\n    def __init__(self):\n        self.lines = []\n\n    def write(self, text, **kwargs):\n        self.lines.append(text)\n\n    def line(self, text='', **kwargs):\n        self.lines.append(text + '\\n')\n\ndef sym_115ca8c0_1(tw, argname, fixturedef, verbose, bestrel, curdir, getlocation, write_docstring):\n    currentmodule = None\n    module = None\n    if currentmodule != module:\n        currentmodule = module\n    if verbose <= 0 and argname[0] == '_':\n        return\n    tw.write(argname, green=True)\n    if fixturedef.scope != 'function':\n        tw.write(' [%s scope]' % fixturedef.scope, cyan=True)\n    if verbose > 0:\n        tw.write(' -- %s' % bestrel, yellow=True)\n    tw.write('\\n')\n    loc = getlocation(fixturedef.func, curdir)\n    doc = fixturedef.func.__doc__ or ''\n    if doc:\n        write_docstring(tw, doc)\n    else:\n        tw.line('    %s: no docstring available' % (loc,), red=True)\n    tw.line()\n\nclass sym_115ca8c0_2:\n\n    def __init__(self, scope, func):\n        self.scope = scope\n        self.func = func\n\nclass sym_115ca8c0_3:\n    pass\n\nclass sym_115ca8c0_4:\n    pass\n",
+  "assertions": "tw = sym_115ca8c0_0()\nfixturedef = sym_115ca8c0_2('session', lambda: None)\nsym_115ca8c0_1(tw, 'my_fixture', fixturedef, verbose=0, bestrel='test_file.py:10', curdir='/tmp', getlocation=lambda func, curdir: 'test_file.py:42', write_docstring=lambda tw, doc: tw.line('    ' + doc))\noutput = ''.join(tw.lines)\nassert '[session scope]' in output\nassert output.startswith('my_fixture')\ntw = sym_115ca8c0_0()\nfixturedef = sym_115ca8c0_2('function', lambda: None)\nsym_115ca8c0_1(tw, 'my_fixture', fixturedef, verbose=0, bestrel='test_file.py:10', curdir='/tmp', getlocation=lambda func, curdir: 'test_file.py:42', write_docstring=lambda tw, doc: tw.line('    ' + doc))\noutput = ''.join(tw.lines)\nassert '[function scope]' not in output\nassert 'no docstring available' in output\n",
+  "goal": "Display fixture scope with `pytest --fixtures`\nIt would be useful to show fixture scopes with `pytest --fixtures`; currently the only way to learn the scope of a fixture is look at the docs (when that is documented) or at the source code.\n\n文件 mod_115ca8c0.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5221",
+  "obfuscation": {
+    "mapping": {
+      "FakeWriter": "sym_115ca8c0_0",
+      "_showfixtures_main": "sym_115ca8c0_1",
+      "FixtureDef": "sym_115ca8c0_2",
+      "Config": "sym_115ca8c0_3",
+      "Session": "sym_115ca8c0_4"
+    },
+    "file_name": "mod_115ca8c0.py"
+  }
+}

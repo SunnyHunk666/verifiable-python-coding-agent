@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-7673__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_2da6bbda.py",
+  "buggy_src": "class sym_2da6bbda_0:\n\n    def __init__(self, level=0):\n        self.level = level\n\n    def setLevel(self, level):\n        self.level = level\n\nclass sym_2da6bbda_1:\n\n    def __init__(self, handler_level=10):\n        self.handler = sym_2da6bbda_0(handler_level)\n        self._initial_handler_level = None\n        self._initial_logger_levels = {}\n\n    def set_level(self, level, logger=None):\n        logger_obj = logger\n        if logger_obj is None:\n            logger_obj = sym_2da6bbda_0(self.handler.level)\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\n        logger_obj.setLevel(level)\n        self._initial_handler_level = self.handler.level\n        self.handler.setLevel(level)\n\n    def teardown(self):\n        if self._initial_handler_level is not None:\n            self.handler.setLevel(self._initial_handler_level)\n",
+  "fixed_src": "class sym_2da6bbda_0:\n\n    def __init__(self, level=0):\n        self.level = level\n\n    def setLevel(self, level):\n        self.level = level\n\nclass sym_2da6bbda_1:\n\n    def __init__(self, handler_level=10):\n        self.handler = sym_2da6bbda_0(handler_level)\n        self._initial_handler_level = None\n        self._initial_logger_levels = {}\n\n    def set_level(self, level, logger=None):\n        logger_obj = logger\n        if logger_obj is None:\n            logger_obj = sym_2da6bbda_0(self.handler.level)\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\n        logger_obj.setLevel(level)\n        if self._initial_handler_level is None:\n            self._initial_handler_level = self.handler.level\n        self.handler.setLevel(level)\n\n    def teardown(self):\n        if self._initial_handler_level is not None:\n            self.handler.setLevel(self._initial_handler_level)\n",
+  "assertions": "plugin = sym_2da6bbda_1(handler_level=10)\nplugin.set_level(20)\nplugin.set_level(30)\nplugin.teardown()\nassert plugin.handler.level == 10\nplugin2 = sym_2da6bbda_1(handler_level=5)\nplugin2.set_level(15)\nplugin2.teardown()\nassert plugin2.handler.level == 5\ntry:\n    plugin3 = sym_2da6bbda_1(handler_level=10)\n    plugin3.set_level(20)\n    plugin3.set_level(30)\n    plugin3.teardown()\n    assert plugin3.handler.level == 20\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError('buggy teardown did not restore to one-before-last level')\n",
+  "goal": "logging: handler level restored incorrectly if caplog.set_level is called more than once\npytest version: 6.0.1\n\nThe fix in #7571 (backported to 6.0.1) has a bug where it does a \"set\" instead of \"setdefault\" to the `_initial_handler_level`. So if there are multiple calls to `caplog.set_level`, the level will be restored to that of the one-before-last call, instead of the value before the test.\n\nWill submit a fix for this shortly.\n\n文件 mod_2da6bbda.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7673",
+  "obfuscation": {
+    "mapping": {
+      "Handler": "sym_2da6bbda_0",
+      "LoggingPlugin": "sym_2da6bbda_1"
+    },
+    "file_name": "mod_2da6bbda.py"
+  }
+}

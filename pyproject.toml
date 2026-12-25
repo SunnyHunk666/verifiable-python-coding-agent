@@ -1,0 +1,24 @@
+[project]
+name = "verifiable-coding-agent"
+version = "0.1.0"
+description = "Python coding agent with task contracts, scoped tools and verification"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ddgs>=9.10.0",
+    "fastmcp>=3.0.1",
+    "openai>=2.16.0",
+    "pyyaml>=6.0.3",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.60.0"]
+# 意图调试台（web/）。不装也不影响 CLI 与评测。
+web = [
+    "fastapi>=0.112.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "pyarrow>=18.0"]

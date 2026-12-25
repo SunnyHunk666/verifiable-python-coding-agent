@@ -1,0 +1,17 @@
+{
+  "dataset": "swe_test",
+  "repo": "pytest-dev/pytest",
+  "total": 119,
+  "ok": 52,
+  "failed": 61,
+  "skipped": 6,
+  "yield_rate": 0.4874,
+  "fail_reasons": {
+    "buggy 上断言应失败，实际 pas": 13,
+    "buggy 状态异常": 30,
+    "fixed 上断言应通过，实际 error": 19,
+    "fixed 上断言应通过，实际 assert_fail": 21,
+    "buggy 与 fixed 内容完全相": 4,
+    "llm_parse_fai": 1
+  }
+}

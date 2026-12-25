@@ -1,0 +1,22 @@
+{
+  "instance_id": "pytest-dev__pytest-8399__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "15 min - 1 hour",
+  "file_name": "mod_1a1d8178.py",
+  "buggy_src": "def sym_1a1d8178_0(class_name):\n    setup_names = ['setUpClass', 'setUp', 'tearDown', 'tearDownClass']\n    names = []\n    for setup_name in setup_names:\n        scope = 'class' if 'Class' in setup_name else 'function'\n        names.append((f'unittest_{setup_name}_fixture_{class_name}', scope))\n    return names\n\ndef sym_1a1d8178_1(class_name):\n    return [f'xunit_setup_module_fixture_{class_name}', f'xunit_setup_function_fixture_{class_name}', f'xunit_setup_class_fixture_{class_name}', f'xunit_setup_method_fixture_{class_name}']\n\ndef sym_1a1d8178_2(name):\n    return not name.startswith('_')\n\ndef sym_1a1d8178_3(class_name):\n    return [name for name, _ in sym_1a1d8178_0(class_name) if sym_1a1d8178_2(name)]\n",
+  "fixed_src": "def sym_1a1d8178_0(class_name):\n    setup_names = ['setUpClass', 'setUp', 'tearDown', 'tearDownClass']\n    names = []\n    for setup_name in setup_names:\n        scope = 'class' if 'Class' in setup_name else 'function'\n        names.append((f'_unittest_{setup_name}_fixture_{class_name}', scope))\n    return names\n\ndef sym_1a1d8178_1(class_name):\n    return [f'_xunit_setup_module_fixture_{class_name}', f'_xunit_setup_function_fixture_{class_name}', f'_xunit_setup_class_fixture_{class_name}', f'_xunit_setup_method_fixture_{class_name}']\n\ndef sym_1a1d8178_2(name):\n    return not name.startswith('_')\n\ndef sym_1a1d8178_3(class_name):\n    return [name for name, _ in sym_1a1d8178_0(class_name) if sym_1a1d8178_2(name)]\n",
+  "assertions": "assert sym_1a1d8178_3('Tests') == []\nassert all((name.startswith('_') for name in sym_1a1d8178_1('Tests')))\nassert sym_1a1d8178_0('Tests')[0] == ('_unittest_setUpClass_fixture_Tests', 'class')\nassert sym_1a1d8178_0('Tests')[1] == ('_unittest_setUp_fixture_Tests', 'function')\nassert sym_1a1d8178_0('Tests')[2] == ('_unittest_tearDown_fixture_Tests', 'function')\nassert sym_1a1d8178_0('Tests')[3] == ('_unittest_tearDownClass_fixture_Tests', 'class')\n",
+  "goal": "Starting v6.2.0, unittest setUpClass fixtures are no longer \"private\"\n<!--\nThanks for submitting an issue!\n\nQuick check-list while reporting bugs:\n-->\n\n文件 mod_1a1d8178.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8399",
+  "obfuscation": {
+    "mapping": {
+      "get_fixture_names": "sym_1a1d8178_0",
+      "get_xunit_fixture_names": "sym_1a1d8178_1",
+      "is_public_fixture": "sym_1a1d8178_2",
+      "public_unittest_fixtures": "sym_1a1d8178_3"
+    },
+    "file_name": "mod_1a1d8178.py"
+  }
+}

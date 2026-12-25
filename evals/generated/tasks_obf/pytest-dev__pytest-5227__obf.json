@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-5227__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_cb97d26e.py",
+  "buggy_src": "DEFAULT_LOG_FORMAT = '%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s'\nDEFAULT_LOG_DATE_FORMAT = '%H:%M:%S'\n\ndef sym_cb97d26e_0(record):\n    return DEFAULT_LOG_FORMAT % {'filename': record['filename'], 'lineno': record['lineno'], 'levelname': record['levelname'], 'message': record['message'], 'name': record['name']}\n",
+  "fixed_src": "DEFAULT_LOG_FORMAT = '%(levelname)-8s %(name)s:%(filename)s:%(lineno)d %(message)s'\nDEFAULT_LOG_DATE_FORMAT = '%H:%M:%S'\n\ndef sym_cb97d26e_0(record):\n    return DEFAULT_LOG_FORMAT % {'filename': record['filename'], 'lineno': record['lineno'], 'levelname': record['levelname'], 'message': record['message'], 'name': record['name']}\n",
+  "assertions": "record = {'filename': 'utils.py', 'lineno': 114, 'levelname': 'DEBUG', 'message': 'SELECT 1', 'name': 'django.db.backends'}\nassert sym_cb97d26e_0(record) == 'DEBUG    django.db.backends:utils.py:114 SELECT 1'\n",
+  "goal": "Improve default logging format\nCurrently it is:\n\n> DEFAULT_LOG_FORMAT = \"%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s\"\n\nI think `name` (module name) would be very useful here, instead of just the base filename.\n\n文件 mod_cb97d26e.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5227",
+  "obfuscation": {
+    "mapping": {
+      "render_log_record": "sym_cb97d26e_0"
+    },
+    "file_name": "mod_cb97d26e.py"
+  }
+}

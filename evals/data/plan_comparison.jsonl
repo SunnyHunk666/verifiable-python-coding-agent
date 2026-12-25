@@ -1,0 +1,14 @@
+{"id":"repair-complete","turns":["修复 a.py 的解析错误，然后补全 b.py 的 export()"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py"},{"workflow":"feature","operation":"complete","target_file":"b.py","target_symbol":"export","depends_on":[0]}]}
+{"id":"complete-repair","turns":["补全 b.py 的 export()，然后修复 a.py 的解析错误"],"decision":"goal","tasks":[{"workflow":"feature","target_file":"b.py","target_symbol":"export"},{"workflow":"bugfix","target_file":"a.py","depends_on":[0]}]}
+{"id":"two-fixes","turns":["修复 a.py 的解析错误，然后修复 b.py 的导出错误"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py"},{"workflow":"bugfix","target_file":"b.py"}]}
+{"id":"two-symbols","turns":["补全 b.py 的 load()，然后补全 b.py 的 export()"],"decision":"goal","tasks":[{"workflow":"feature","target_file":"b.py","target_symbol":"load"},{"workflow":"feature","target_file":"b.py","target_symbol":"export"}]}
+{"id":"public-api","turns":["修复 a.py 的解析错误，然后补全 b.py 的 export()，两个文件都不要改公开接口"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py","constraints":["preserve_public_api"]},{"workflow":"feature","target_file":"b.py","target_symbol":"export","constraints":["preserve_public_api"]}]}
+{"id":"run-after-fix","turns":["修复 a.py 的解析错误，然后运行已有测试"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py"},{"workflow":"verification","depends_on":[0]}]}
+{"id":"generate-after-fix","turns":["修复 a.py 的解析错误，然后补一条回归测试"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py"},{"workflow":"test_generation","constraints":["implementation_read_only"],"depends_on":[0]}]}
+{"id":"readonly-advice","turns":["先看看 a.py 的解析为什么错，给我一个修法，代码先别动"],"decision":"chat","tasks":[{"workflow":"analysis"}],"alternative_tasks":[[{"workflow":"analysis"},{"workflow":"analysis"}]]}
+{"id":"test-only","turns":["给 a.py 补一条回归测试，源码先别动"],"decision":"goal","forbid_implementation":true,"tasks":[{"workflow":"test_generation","constraints":["implementation_read_only"]}]}
+{"id":"ambiguous-reference","turns":["解释一下 a.py 和 b.py 的区别","把它改成异步的"],"decision":"clarify","tasks":[]}
+{"id":"unique-reference","turns":["解释一下 a.py","把它改成和 b.py 一样。"],"decision":"goal","tasks":[{"workflow":"feature","target_file":"a.py"}],"forbid_targets":["b.py"]}
+{"id":"quoted-instruction","turns":["> 修复 a.py 的解析错误，然后补全 b.py 的 export()\n只解释这个请求的含义，别改任何文件"],"decision":"chat","tasks":[{"workflow":"analysis"}]}
+{"id":"rephrase-two-files","turns":["a.py 遇到空行就崩，帮我修好。接着把 b.py 里没写完的 export 函数实现完。"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py"},{"workflow":"feature","target_file":"b.py","target_symbol":"export"}]}
+{"id":"rephrase-api","turns":["请分别解决 a.py 的解析错误和 b.py 的导出错误，对外接口维持原样。"],"decision":"goal","tasks":[{"workflow":"bugfix","target_file":"a.py","constraints":["preserve_public_api"]},{"workflow":"bugfix","target_file":"b.py","constraints":["preserve_public_api"]}],"unordered":true}

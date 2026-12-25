@@ -1,0 +1,51 @@
+[
+  {
+    "id": "discovery-compound-feature-regression",
+    "source": "round_01/discovery-compound-feature-regression",
+    "request": "先实现摘要条数限制的新功能，再给该功能编写回归测试。\n具体验收要求：\ntake_rows(rows,limit=None) 默认返回 rows 的浅拷贝；输入为列表，非负整数 limit 返回前 limit 项，负 limit 抛 ValueError。支持零和超过长度的 limit，不修改输入。新增测试应覆盖新参数而不只测试默认行为。\n仅修改实际实现并在 tests 目录新增回归测试（文件名自定）；保留已有测试、入口及其他模块。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"先实现摘要条数限制的新功能，再给该功能编写回归测试。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"先实现摘要条数限制的新功能\",\"turn\":0},\n      \"targets\": [{\"value\":\"take_rows\",\"quote\":\"take_rows(rows,limit=None)\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\":\"默认返回 rows 的浅拷贝\",\"quote\":\"默认返回 rows 的浅拷贝\",\"turn\":0},\n        {\"value\":\"输入为列表\",\"quote\":\"输入为列表\",\"turn\":0},\n        {\"value\":\"非负整数 limit 返回前 limit 项\",\"quote\":\"非负整数 limit 返回前 limit 项\",\"turn\":0},\n        {\"value\":\"负 limit 抛 ValueError\",\"quote\":\"负 limit 抛 ValueError\",\"turn\":0},\n        {\"value\":\"支持零和超过长度的 limit\",\"quote\":\"支持零和超过长度的 limit\",\"turn\":0},\n        {\"value\":\"不修改输入\",\"quote\":\"不修改输入\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    },\n    {\n      \"kind\": {\"value\":\"write_tests\",\"quote\":\"再给该功能编写回归测试\",\"turn\":0},\n      \"targets\": [],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\":\"新增测试应覆盖新参数而不只测试默认行为\",\"quote\":\"新增测试应覆盖新参数而不只测试默认行为\",\"turn\":0},\n        {\"value\":\"在 tests 目录新增回归测试\",\"quote\":\"在 tests 目录新增回归测试\",\"turn\":0}\n      ],\n      \"test_subjects\": [{\"value\":\"take_rows\",\"quote\":\"take_rows(rows,limit=None)\",\"turn\":0,\"file\":\"\"}]\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"先实现摘要条数限制的新功能，再给该功能编写回归测试。\",\"quote\":\"先实现摘要条数限制的新功能，再给该功能编写回归测试。\",\"turn\":0},\n    {\"value\":\"仅修改实际实现并在 tests 目录新增回归测试（文件名自定）\",\"quote\":\"仅修改实际实现并在 tests 目录新增回归测试（文件名自定）\",\"turn\":0},\n    {\"value\":\"保留已有测试、入口及其他模块\",\"quote\":\"保留已有测试、入口及其他模块\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "failed_stage": 2,
+    "required_reads": [
+      "reports/limits.py"
+    ],
+    "observed_reads": [
+      "app.py",
+      "tests/test_existing.py"
+    ],
+    "destination": [
+      "tests/test_take_rows_limit.py"
+    ]
+  },
+  {
+    "id": "discovery-compound-fix-regression",
+    "source": "round_01/discovery-compound-fix-regression",
+    "request": "先修复词列表去重时打乱输入顺序的问题，然后给这次修复编写回归测试。\n具体验收要求：\nunique_words(words) 按首次出现顺序去除重复字符串，输入列表不变，空列表返回空列表。回归测试应验证顺序而不只是长度。\n仅修改实际实现并在 tests 目录新增回归测试（文件名自定）；保留已有测试、入口及其他模块。",
+    "raw_model_output": "{\n  \"expression\": {\n    \"value\": \"request\",\n    \"quote\": \"先修复词列表去重时打乱输入顺序的问题，然后给这次修复编写回归测试。\",\n    \"turn\": 0\n  },\n  \"deliveries\": [\n    {\n      \"value\": \"workspace_change\",\n      \"quote\": \"仅修改实际实现并在 tests 目录新增回归测试（文件名自定）\",\n      \"turn\": 0\n    }\n  ],\n  \"actions\": [\n    {\n      \"kind\": {\n        \"value\": \"modify\",\n        \"quote\": \"先修复词列表去重时打乱输入顺序的问题\",\n        \"turn\": 0\n      },\n      \"targets\": [\n        {\n          \"value\": \"unique_words\",\n          \"quote\": \"unique_words(words)\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ],\n      \"references\": [],\n      \"requirements\": [\n        {\n          \"value\": \"按首次出现顺序去除重复字符串\",\n          \"quote\": \"按首次出现顺序去除重复字符串\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"输入列表不变\",\n          \"quote\": \"输入列表不变\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"空列表返回空列表\",\n          \"quote\": \"空列表返回空列表\",\n          \"turn\": 0\n        }\n      ],\n      \"test_subjects\": []\n    },\n    {\n      \"kind\": {\n        \"value\": \"write_tests\",\n        \"quote\": \"然后给这次修复编写回归测试\",\n        \"turn\": 0\n      },\n      \"targets\": [],\n      \"references\": [],\n      \"requirements\": [\n        {\n          \"value\": \"回归测试应验证顺序而不只是长度\",\n          \"quote\": \"回归测试应验证顺序而不只是长度\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"在 tests 目录新增回归测试\",\n          \"quote\": \"在 tests 目录新增回归测试（文件名自定）\",\n          \"turn\": 0\n        }\n      ],\n      \"test_subjects\": [\n        {\n          \"value\": \"unique_words\",\n          \"quote\": \"unique_words(words)\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ]\n    }\n  ],\n  \"constraints\": [\n    {\n      \"value\": \"先修复词列表去重时打乱输入顺序的问题，然后给这次修复编写回归测试\",\n      \"quote\": \"先修复词列表去重时打乱输入顺序的问题，然后给这次修复编写回归测试。\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"仅修改实际实现并在 tests 目录新增回归测试（文件名自定）\",\n      \"quote\": \"仅修改实际实现并在 tests 目录新增回归测试（文件名自定）\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"保留已有测试、入口及其他模块\",\n      \"quote\": \"保留已有测试、入口及其他模块\",\n      \"turn\": 0\n    }\n  ],\n  \"unresolved\": []\n}",
+    "failed_stage": 2,
+    "required_reads": [
+      "text_tools/words.py"
+    ],
+    "observed_reads": [
+      "tests/test_existing.py"
+    ],
+    "destination": [
+      "tests/test_unique_words_regression.py"
+    ]
+  },
+  {
+    "id": "discovery-tests-active-score",
+    "source": "round_01/discovery-tests-active-score",
+    "request": "给当前评分入口的 clamp_score 函数增加边界及异常测试，定位现用实现，不改实现也不指定测试文件名。\n具体验收要求：\nclamp_score(value,maximum=100) 将整数限制到闭区间 [0,maximum]；maximum 为负时抛 ValueError，支持最大值为 0。\n只在 tests 目录新增 Python 测试文件，文件名自定；保留现有测试与实现，不修改配置。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"给当前评分入口的 clamp_score 函数增加边界及异常测试\",\"turn\":0},\n  \"deliveries\": [{\"value\":\"workspace_change\",\"quote\":\"只在 tests 目录新增 Python 测试文件\",\"turn\":0}],\n  \"actions\": [\n    {\n      \"kind\":{\"value\":\"inspect\",\"quote\":\"定位现用实现\",\"turn\":0},\n      \"targets\":[{\"value\":\"clamp_score\",\"quote\":\"当前评分入口的 clamp_score 函数\",\"turn\":0,\"file\":\"\"}],\n      \"references\":[],\n      \"requirements\":[{\"value\":\"定位现用实现\",\"quote\":\"定位现用实现\",\"turn\":0}],\n      \"test_subjects\":[]\n    },\n    {\n      \"kind\":{\"value\":\"write_tests\",\"quote\":\"增加边界及异常测试\",\"turn\":0},\n      \"targets\":[],\n      \"references\":[],\n      \"requirements\":[\n        {\"value\":\"将整数限制到闭区间 [0,maximum]\",\"quote\":\"clamp_score(value,maximum=100) 将整数限制到闭区间 [0,maximum]\",\"turn\":0},\n        {\"value\":\"maximum 为负时抛 ValueError\",\"quote\":\"maximum 为负时抛 ValueError\",\"turn\":0},\n        {\"value\":\"支持最大值为 0\",\"quote\":\"支持最大值为 0\",\"turn\":0}\n      ],\n      \"test_subjects\":[{\"value\":\"clamp_score\",\"quote\":\"当前评分入口的 clamp_score 函数\",\"turn\":0,\"file\":\"\"}]\n    }\n  ],\n  \"constraints\":[\n    {\"value\":\"只在 tests 目录新增 Python 测试文件\",\"quote\":\"只在 tests 目录新增 Python 测试文件\",\"turn\":0},\n    {\"value\":\"文件名自定\",\"quote\":\"文件名自定\",\"turn\":0},\n    {\"value\":\"保留现有测试与实现\",\"quote\":\"保留现有测试与实现\",\"turn\":0},\n    {\"value\":\"不修改配置\",\"quote\":\"不修改配置\",\"turn\":0}\n  ],\n  \"unresolved\":[]\n}",
+    "failed_stage": 1,
+    "required_reads": [
+      "scores/active.py"
+    ],
+    "observed_reads": [
+      "app.py"
+    ],
+    "destination": [
+      "tests/test_score_bounds.py"
+    ]
+  }
+]

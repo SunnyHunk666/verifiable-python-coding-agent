@@ -1,0 +1,22 @@
+{
+  "instance_id": "pytest-dev__pytest-11217__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_d7d5161b.py",
+  "buggy_src": "class sym_d7d5161b_0(Exception):\n\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self._use_item_location = False\n\nclass sym_d7d5161b_1:\n\n    def __init__(self, name):\n        self.__name__ = name\n\ndef sym_d7d5161b_2(fixturefunc):\n    try:\n        raise sym_d7d5161b_0('skip from fixture')\n    except sym_d7d5161b_0 as e:\n        if isinstance(e, sym_d7d5161b_0) and (not fixturefunc.__name__.startswith('xunit_setup')):\n            e._use_item_location = True\n        raise\n\ndef sym_d7d5161b_3():\n    fixturefunc = sym_d7d5161b_1('xunit_setup_something')\n    try:\n        sym_d7d5161b_2(fixturefunc)\n    except sym_d7d5161b_0 as e:\n        return e._use_item_location\n",
+  "fixed_src": "class sym_d7d5161b_0(Exception):\n\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        self._use_item_location = False\n\nclass sym_d7d5161b_1:\n\n    def __init__(self, name):\n        self.__name__ = name\n\ndef sym_d7d5161b_2(fixturefunc):\n    try:\n        raise sym_d7d5161b_0('skip from fixture')\n    except sym_d7d5161b_0 as e:\n        if isinstance(e, sym_d7d5161b_0):\n            e._use_item_location = True\n        raise\n\ndef sym_d7d5161b_3():\n    fixturefunc = sym_d7d5161b_1('xunit_setup_something')\n    try:\n        sym_d7d5161b_2(fixturefunc)\n    except sym_d7d5161b_0 as e:\n        return e._use_item_location\n",
+  "assertions": "assert sym_d7d5161b_3() is True\n",
+  "goal": "fixtures: show test as skip location if skipped from an xunit setup function\nPR #10482 made it so that if a fixture calls `skip()`, the skip location is shown as the test function, not the fixture. But it excluded xunit setup fixtures from this.\n    \nI suspect this was done to make a pre-existing test pass, however I think that the same reason for fixtures applies to xunit fixtures just as well, so we shouldn't exclude it.\n    \nWould also remove a string-hack that was used to implement this exclusion...\n\n文件 mod_d7d5161b.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-11217",
+  "obfuscation": {
+    "mapping": {
+      "SkipException": "sym_d7d5161b_0",
+      "FixtureFunc": "sym_d7d5161b_1",
+      "pytest_fixture_setup": "sym_d7d5161b_2",
+      "setup_function": "sym_d7d5161b_3"
+    },
+    "file_name": "mod_d7d5161b.py"
+  }
+}

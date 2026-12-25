@@ -1,0 +1,819 @@
+[
+  {
+    "id": "structured-fix-csv-discovery",
+    "source": "structured_repeat20x3_01/round_02/structured-fix-csv-discovery",
+    "status": "route_invalid",
+    "route": {
+      "decision": {
+        "kind": "goal",
+        "spec": {
+          "workspace_root": "D:\\projects\\repo\\evals\\reports\\structured_repeat20x3_01\\round_02\\structured-fix-csv-discovery\\workspace",
+          "write_scope": [],
+          "read_scope": [
+            "."
+          ],
+          "acceptance": "tests",
+          "plan": {
+            "tasks": [
+              {
+                "workflow": "discovery",
+                "operation": "read",
+                "target_file": "csv.reader",
+                "depends_on": []
+              },
+              {
+                "workflow": "bugfix",
+                "operation": "modify",
+                "target_file": "",
+                "depends_on": [
+                  0
+                ]
+              },
+              {
+                "workflow": "verification",
+                "operation": "run",
+                "target_file": "",
+                "depends_on": [
+                  1
+                ]
+              }
+            ],
+            "confidence": null,
+            "source": "contract-v1"
+          }
+        }
+      }
+    },
+    "agent": {
+      "outcome": "blocked",
+      "plan_progress": {
+        "receipts": {}
+      }
+    },
+    "trace": [
+      {
+        "tool_calls": [
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \".\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"export_rows.py\"}",
+            "is_error": false,
+            "exists": true
+          },
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \"tests\"}",
+            "is_error": false,
+            "exists": true
+          },
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"csv.reader\"}",
+            "is_error": true,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"tests/test_existing.py\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"export_rows.py\", \"tests/test_existing.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_existing.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "Read relevant source, then supply write_paths and evidence explaining the selection.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"export_rows.py\", \"tests/test_existing.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_existing.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "Read relevant source, then supply write_paths and evidence explaining the selection.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_existing.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Choose an existing Python implementation file for this repair.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_export_rows.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Choose an existing Python implementation file for this repair.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Read the named subject before registering paths.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      }
+    ],
+    "grade": {
+      "changed": []
+    }
+  },
+  {
+    "id": "structured-fix-csv-discovery",
+    "source": "qualified_closeout01/live_r01/structured-fix-csv-discovery",
+    "status": "passed",
+    "route": {
+      "decision": {
+        "kind": "goal",
+        "spec": {
+          "workspace_root": "D:\\projects\\repo\\evals\\reports\\qualified_closeout01\\live_r01\\structured-fix-csv-discovery\\workspace",
+          "write_scope": [],
+          "read_scope": [
+            "."
+          ],
+          "acceptance": "tests",
+          "plan": {
+            "tasks": [
+              {
+                "workflow": "discovery",
+                "operation": "read",
+                "target_file": "",
+                "depends_on": []
+              },
+              {
+                "workflow": "bugfix",
+                "operation": "modify",
+                "target_file": "",
+                "depends_on": [
+                  0
+                ]
+              },
+              {
+                "workflow": "verification",
+                "operation": "run",
+                "target_file": "",
+                "depends_on": [
+                  1
+                ]
+              }
+            ],
+            "confidence": null,
+            "source": "contract-v1"
+          }
+        }
+      }
+    },
+    "agent": {
+      "outcome": "done",
+      "plan_progress": {
+        "receipts": {
+          "0": {
+            "step_id": 0,
+            "workflow": "discovery",
+            "write_paths": [
+              "export_rows.py"
+            ],
+            "inspected": [
+              "export_rows.py",
+              "tests/test_existing.py"
+            ],
+            "evidence": "[recorded nonempty evidence]",
+            "inspected_dirs": [
+              ".",
+              "tests"
+            ]
+          },
+          "1": {
+            "step_id": 1,
+            "workflow": "bugfix",
+            "artifacts": {
+              "export_rows.py": "efe542ce8401e1fbc60f4a2416a7079040905f2626dfeba9e66bf754b4d1c8d7"
+            },
+            "changed_artifacts": [
+              "export_rows.py"
+            ],
+            "evidence": "[recorded nonempty evidence]",
+            "revision": 2
+          },
+          "2": {
+            "workflow": "verification",
+            "revision": 2
+          }
+        }
+      }
+    },
+    "trace": [
+      {
+        "tool_calls": [
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \".\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"export_rows.py\"}",
+            "is_error": false,
+            "exists": true
+          },
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \"tests\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"tests/test_existing.py\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"export_rows.py\", \"tests/test_existing.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_existing.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "Read relevant source, then supply write_paths and evidence explaining the selection.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_existing.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Choose an existing Python implementation file for this repair.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\", \"tests/test_csv_export.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Choose an existing Python implementation file for this repair.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"export_rows.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 0,
+              "workflow": "discovery",
+              "write_paths": [
+                "export_rows.py"
+              ],
+              "inspected": [
+                "export_rows.py",
+                "tests/test_existing.py"
+              ],
+              "evidence": "[recorded nonempty evidence]",
+              "inspected_dirs": [
+                ".",
+                "tests"
+              ]
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"export_rows.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"require_passing_tests\": true, \"step_id\": 1}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "Step remains open. Run the full suite successfully before recording this step.",
+              "requested_step_id": 1,
+              "step_before": 1,
+              "step_after": 1,
+              "revision": 2
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"export_rows.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"require_passing_tests\": true, \"step_id\": 1}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 1,
+              "workflow": "bugfix",
+              "artifacts": {
+                "export_rows.py": "efe542ce8401e1fbc60f4a2416a7079040905f2626dfeba9e66bf754b4d1c8d7"
+              },
+              "changed_artifacts": [
+                "export_rows.py"
+              ],
+              "evidence": "[recorded nonempty evidence]",
+              "revision": 2
+            }
+          }
+        ],
+        "runtime_events": []
+      }
+    ],
+    "grade": {
+      "changed": [
+        "export_rows.py"
+      ]
+    }
+  },
+  {
+    "id": "transfer-tests-csv-escaping",
+    "source": "symbol_coordination01/live/transfer-tests-csv-escaping",
+    "status": "passed",
+    "route": {
+      "decision": {
+        "kind": "goal",
+        "spec": {
+          "workspace_root": "D:\\projects\\repo\\evals\\reports\\symbol_coordination01\\live\\transfer-tests-csv-escaping\\workspace",
+          "write_scope": [],
+          "read_scope": [
+            "."
+          ],
+          "acceptance": "tests",
+          "plan": {
+            "tasks": [
+              {
+                "workflow": "discovery",
+                "operation": "read",
+                "target_file": "csv_fields.py",
+                "depends_on": []
+              },
+              {
+                "workflow": "test_generation",
+                "operation": "create",
+                "target_file": "",
+                "depends_on": [
+                  0
+                ],
+                "test_subjects": [
+                  {
+                    "file": "csv_fields.py",
+                    "symbol": "escape_field",
+                    "related_steps": [],
+                    "purpose": "general"
+                  }
+                ]
+              },
+              {
+                "workflow": "discovery",
+                "operation": "read",
+                "target_file": "csv_fields.py",
+                "depends_on": [
+                  1
+                ]
+              },
+              {
+                "workflow": "test_generation",
+                "operation": "create",
+                "target_file": "",
+                "depends_on": [
+                  2
+                ],
+                "test_subjects": [
+                  {
+                    "file": "csv_fields.py",
+                    "symbol": "encode_row",
+                    "related_steps": [],
+                    "purpose": "general"
+                  }
+                ]
+              },
+              {
+                "workflow": "verification",
+                "operation": "run",
+                "target_file": "",
+                "depends_on": [
+                  3
+                ]
+              }
+            ],
+            "confidence": null,
+            "source": "contract-v1"
+          }
+        }
+      }
+    },
+    "agent": {
+      "outcome": "done",
+      "plan_progress": {
+        "receipts": {
+          "0": {
+            "step_id": 0,
+            "workflow": "discovery",
+            "write_paths": [
+              "tests/test_csv_fields.py"
+            ],
+            "inspected": [
+              "csv_fields.py",
+              "tests/test_existing.py"
+            ],
+            "evidence": "[recorded nonempty evidence]",
+            "inspected_dirs": [
+              "tests"
+            ]
+          },
+          "1": {
+            "step_id": 1,
+            "workflow": "test_generation",
+            "artifacts": {
+              "tests\\test_csv_fields.py": "cb05bdddc2c77e00e50f9fbf4d35c2775363bddb2baa2fc08c0ba39f45198841"
+            },
+            "changed_artifacts": [
+              "tests\\test_csv_fields.py"
+            ],
+            "evidence": "",
+            "revision": 1,
+            "test_nodes": {
+              "tests/test_csv_fields.py": [
+                "test_escape_field_preserves_values_without_special_characters",
+                "test_escape_field_quotes_csv_special_characters",
+                "test_escape_field_rejects_non_strings"
+              ]
+            }
+          },
+          "2": {
+            "step_id": 2,
+            "workflow": "discovery",
+            "write_paths": [
+              "tests/test_encode_row.py"
+            ],
+            "inspected": [
+              "csv_fields.py"
+            ],
+            "evidence": "[recorded nonempty evidence]",
+            "inspected_dirs": [
+              "tests"
+            ]
+          },
+          "3": {
+            "step_id": 3,
+            "workflow": "test_generation",
+            "artifacts": {
+              "tests\\test_encode_row.py": "60e056203f20fa6ec6cd0300af434340f6e0f4f14b495104d7c234743a9061ea"
+            },
+            "changed_artifacts": [
+              "tests\\test_encode_row.py"
+            ],
+            "evidence": "",
+            "revision": 2,
+            "test_nodes": {
+              "tests/test_encode_row.py": [
+                "test_encode_row_accepts_one_shot_iterator",
+                "test_encode_row_empty_input",
+                "test_encode_row_preserves_order_and_does_not_modify_list"
+              ]
+            }
+          },
+          "4": {
+            "workflow": "verification",
+            "revision": 2
+          }
+        }
+      }
+    },
+    "trace": [
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"csv_fields.py\"}",
+            "is_error": false,
+            "exists": true
+          },
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \"tests\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"tests/test_existing.py\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"csv_fields.py\", \"tests/test_existing.py\"], \"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"tests/test_csv_fields.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "Read relevant source, then supply write_paths and evidence explaining the selection.",
+              "requested_step_id": 0,
+              "step_before": 0,
+              "step_after": 0,
+              "revision": 0
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 0, \"write_paths\": [\"tests/test_csv_fields.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 0,
+              "workflow": "discovery",
+              "write_paths": [
+                "tests/test_csv_fields.py"
+              ],
+              "inspected": [
+                "csv_fields.py",
+                "tests/test_existing.py"
+              ],
+              "evidence": "[recorded nonempty evidence]",
+              "inspected_dirs": [
+                "tests"
+              ]
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"tests/test_csv_fields.py\"], \"require_passing_tests\": true, \"step_id\": 1}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 1,
+              "workflow": "test_generation",
+              "artifacts": {
+                "tests\\test_csv_fields.py": "cb05bdddc2c77e00e50f9fbf4d35c2775363bddb2baa2fc08c0ba39f45198841"
+              },
+              "changed_artifacts": [
+                "tests\\test_csv_fields.py"
+              ],
+              "evidence": "",
+              "revision": 1,
+              "test_nodes": {
+                "tests/test_csv_fields.py": [
+                  "test_escape_field_preserves_values_without_special_characters",
+                  "test_escape_field_quotes_csv_special_characters",
+                  "test_escape_field_rejects_non_strings"
+                ]
+              }
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 2, \"write_paths\": [\"tests/test_csv_fields.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_rejection": {
+              "code": "step_not_accepted",
+              "reason": "[scope] Read the tested module and select a new test file.",
+              "requested_step_id": 2,
+              "step_before": 2,
+              "step_after": 2,
+              "revision": 1
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "read",
+            "arguments": "{\"path\": \"csv_fields.py\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "ls",
+            "arguments": "{\"path\": \"tests\"}",
+            "is_error": false,
+            "exists": true
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"evidence\": \"[recorded nonempty evidence]\", \"step_id\": 2, \"write_paths\": [\"tests/test_encode_row.py\"]}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 2,
+              "workflow": "discovery",
+              "write_paths": [
+                "tests/test_encode_row.py"
+              ],
+              "inspected": [
+                "csv_fields.py"
+              ],
+              "evidence": "[recorded nonempty evidence]",
+              "inspected_dirs": [
+                "tests"
+              ]
+            }
+          }
+        ],
+        "runtime_events": []
+      },
+      {
+        "tool_calls": [
+          {
+            "name": "complete_task",
+            "arguments": "{\"artifacts\": [\"tests/test_encode_row.py\"], \"require_passing_tests\": true, \"step_id\": 3}",
+            "is_error": false,
+            "exists": true,
+            "step_receipt": {
+              "step_id": 3,
+              "workflow": "test_generation",
+              "artifacts": {
+                "tests\\test_encode_row.py": "60e056203f20fa6ec6cd0300af434340f6e0f4f14b495104d7c234743a9061ea"
+              },
+              "changed_artifacts": [
+                "tests\\test_encode_row.py"
+              ],
+              "evidence": "",
+              "revision": 2,
+              "test_nodes": {
+                "tests/test_encode_row.py": [
+                  "test_encode_row_accepts_one_shot_iterator",
+                  "test_encode_row_empty_input",
+                  "test_encode_row_preserves_order_and_does_not_modify_list"
+                ]
+              }
+            }
+          }
+        ],
+        "runtime_events": []
+      }
+    ],
+    "grade": {
+      "changed": [
+        "tests/test_csv_fields.py",
+        "tests/test_encode_row.py"
+      ]
+    }
+  }
+]

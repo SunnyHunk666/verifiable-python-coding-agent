@@ -1,0 +1,23 @@
+{
+  "instance_id": "pytest-dev__pytest-10482__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_40952ab3.py",
+  "buggy_src": "import sys\n\nclass sym_40952ab3_0(Exception):\n\n    def __init__(self, msg=''):\n        self.msg = msg\n        self._use_item_location = False\n        super().__init__(msg)\n\ndef sym_40952ab3_1(fixturefunc):\n    try:\n        result = fixturefunc()\n    except sym_40952ab3_0:\n        exc_info = sys.exc_info()\n        assert exc_info[0] is not None\n        raise\n    return result\n\ndef sym_40952ab3_2(exc):\n    if exc._use_item_location:\n        return 'item location'\n    return 'fixture location'\n\ndef sym_40952ab3_3():\n    raise sym_40952ab3_0('Skipping')\n\ndef sym_40952ab3_4():\n    try:\n        sym_40952ab3_1(sym_40952ab3_3)\n    except sym_40952ab3_0 as exc:\n        return sym_40952ab3_2(exc)\n",
+  "fixed_src": "import sys\n\nclass sym_40952ab3_0(Exception):\n\n    def __init__(self, msg=''):\n        self.msg = msg\n        self._use_item_location = False\n        super().__init__(msg)\n\ndef sym_40952ab3_1(fixturefunc):\n    try:\n        result = fixturefunc()\n    except sym_40952ab3_0:\n        exc_info = sys.exc_info()\n        assert exc_info[0] is not None\n        if isinstance(exc_info[1], sym_40952ab3_0) and (not fixturefunc.__name__.startswith('xunit_setup')):\n            exc_info[1]._use_item_location = True\n        raise\n    return result\n\ndef sym_40952ab3_2(exc):\n    if exc._use_item_location:\n        return 'item location'\n    return 'fixture location'\n\ndef sym_40952ab3_3():\n    raise sym_40952ab3_0('Skipping')\n\ndef sym_40952ab3_4():\n    try:\n        sym_40952ab3_1(sym_40952ab3_3)\n    except sym_40952ab3_0 as exc:\n        return sym_40952ab3_2(exc)\n",
+  "assertions": "assert sym_40952ab3_4() == 'item location'\n",
+  "goal": "Short test summary doesn't show the test name when skipping from a fixture\nI'm using Pytest 7.0.1on Ubuntu 18.04 with Python 3.6.9.\n\nConsider a test:\n```python\ndef test_0(bar):\n\n文件 mod_40952ab3.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-10482",
+  "obfuscation": {
+    "mapping": {
+      "SkipException": "sym_40952ab3_0",
+      "pytest_fixture_setup": "sym_40952ab3_1",
+      "format_skip_location": "sym_40952ab3_2",
+      "fixture_that_skips": "sym_40952ab3_3",
+      "run_fixture_and_format_location": "sym_40952ab3_4"
+    },
+    "file_name": "mod_40952ab3.py"
+  }
+}

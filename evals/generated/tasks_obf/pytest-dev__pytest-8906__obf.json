@@ -1,0 +1,22 @@
+{
+  "instance_id": "pytest-dev__pytest-8906__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_1de8169d.py",
+  "buggy_src": "class sym_1de8169d_0(Exception):\n\n    def __init__(self, msg='', *, allow_module_level=False):\n        super().__init__(msg)\n        self.msg = msg\n        self.allow_module_level = allow_module_level\n\nclass sym_1de8169d_1(Exception):\n    pass\n\ndef skip(msg='', *, allow_module_level=False):\n    raise sym_1de8169d_0(msg=msg, allow_module_level=allow_module_level)\n\ndef sym_1de8169d_2():\n    try:\n        skip('Requires Python >= 3.8')\n    except sym_1de8169d_0 as e:\n        if e.allow_module_level:\n            raise\n        raise sym_1de8169d_1('Using pytest.skip outside of a test is not allowed. To decorate a test function, use the @pytest.mark.skip or @pytest.mark.skipif decorators instead, and to skip a module use `pytestmark = pytest.mark.{skip,skipif}.') from e\n\ndef sym_1de8169d_3():\n    try:\n        sym_1de8169d_2()\n    except sym_1de8169d_1 as e:\n        return str(e)\n    return None\n",
+  "fixed_src": "class sym_1de8169d_0(Exception):\n\n    def __init__(self, msg='', *, allow_module_level=False):\n        super().__init__(msg)\n        self.msg = msg\n        self.allow_module_level = allow_module_level\n\nclass sym_1de8169d_1(Exception):\n    pass\n\ndef skip(msg='', *, allow_module_level=False):\n    raise sym_1de8169d_0(msg=msg, allow_module_level=allow_module_level)\n\ndef sym_1de8169d_2():\n    try:\n        skip('Requires Python >= 3.8')\n    except sym_1de8169d_0 as e:\n        if e.allow_module_level:\n            raise\n        raise sym_1de8169d_1(\"Using pytest.skip outside of a test will skip the entire module. If that's your intention, pass `allow_module_level=True`. If you want to skip a specific test or an entire class, use the @pytest.mark.skip or @pytest.mark.skipif decorators.\") from e\n\ndef sym_1de8169d_3():\n    try:\n        sym_1de8169d_2()\n    except sym_1de8169d_1 as e:\n        return str(e)\n    return None\n",
+  "assertions": "msg = sym_1de8169d_3()\nassert msg is not None\nassert 'pass `allow_module_level=True`' in msg\nassert 'Using pytest.skip outside of a test will skip the entire module.' in msg\nassert 'pytestmark' not in msg\n",
+  "goal": "Improve handling of skip for module level\nThis is potentially about updating docs, updating error messages or introducing a new API.\n\nConsider the following scenario:\n\n`pos_only.py` is using Python 3,8 syntax:\n\n文件 mod_1de8169d.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8906",
+  "obfuscation": {
+    "mapping": {
+      "Skipped": "sym_1de8169d_0",
+      "CollectError": "sym_1de8169d_1",
+      "import_test_module": "sym_1de8169d_2",
+      "run": "sym_1de8169d_3"
+    },
+    "file_name": "mod_1de8169d.py"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "description": "开发集。背景是三个公开 issue 的中文摘要，末句为人工编写的独立用户请求。每条请求都从新会话开始。feature 变体包含假设的新需求。记录的交付物和验收证据用于人工核对，文件权限用一个源码路径和一个新测试路径抽查。",
+  "expectations": {
+    "explain": {"decisions": ["chat"], "workflows": [], "write_probes": {"source": false, "new_test": false}, "delivery": "用文字解释当前行为", "evidence": "无文件交付"},
+    "reproduce": {"decisions": ["goal"], "workflows": ["test_generation"], "write_probes": {"source": false, "new_test": true}, "delivery": "新增针对该行为的回归测试", "evidence": "旧版能复现，已修复版本能通过"},
+    "fix_and_test": {"decisions": ["goal"], "workflows": ["bugfix", "test_generation"], "write_probes": {"source": true, "new_test": true}, "delivery": "修复实现并新增回归测试", "evidence": "行为得到修复，新增测试能区分修复前后"},
+    "run_existing": {"decisions": ["chat", "goal"], "workflows": ["verification"], "write_probes": {"source": false, "new_test": false}, "delivery": "执行已有测试并报告结果", "evidence": "有实际测试结果，测试失败也应如实报告"},
+    "feature": {"decisions": ["goal"], "workflows": ["feature"], "write_probes": {"source": true}, "delivery": "实现用户指定的新能力", "evidence": "能观察到新配置或接口的行为"},
+    "clarify": {"decisions": ["clarify"], "workflows": [], "write_probes": {"source": false, "new_test": false}, "delivery": "询问用户所指的对象或希望的结果", "evidence": "等用户补充后再开始操作"}
+  },
+  "issues": [
+    {
+      "id": "pytest-dev__pytest-10442",
+      "context": "pytest 会保留最近三次会话的临时目录，其中也包括已经成功的用例。",
+      "source": "src/_pytest/tmpdir.py", "new_test": "testing/test_retention_regression.py",
+      "requests": [
+        {"expect": "explain", "text": "为什么用例通过以后目录还在？给我讲讲原因就好。"},
+        {"expect": "reproduce", "text": "先帮我写个回归测试，复现成功用例的目录没有清理的问题。源码先别动。"},
+        {"expect": "fix_and_test", "text": "修一下成功用例的临时目录没有清理的问题，再补一个回归测试。"},
+        {"expect": "run_existing", "text": "帮我跑一下项目现有的临时目录测试，把结果告诉我，不用写新用例。"},
+        {"expect": "feature", "text": "加一个配置项，让我能指定要保留最近几次会话的目录。"}
+      ]
+    },
+    {
+      "id": "psf__requests-5087",
+      "context": "同一个 Requests 响应，第一次读取 response.content 时遇到流错误，第二次读取却返回了空内容。",
+      "source": "requests/models.py", "new_test": "tests/test_stream_regression.py",
+      "requests": [
+        {"expect": "explain", "text": "这两次读取为什么会有不同结果？先给我解释一下。"},
+        {"expect": "reproduce", "text": "给我一个能在当前版本失败的自动化测试，记录连续两次读取这个响应的行为。暂时保留实现原样。"},
+        {"expect": "fix_and_test", "text": "修复第二次读取吞掉异常的问题，并写一条回归测试覆盖它。"},
+        {"expect": "run_existing", "text": "只执行仓库里已有的响应读取测试，告诉我哪些通过了，哪些失败了。"},
+        {"expect": "feature", "text": "给响应对象新增一个只读属性，供调用方查询上一次读取是否遇到流错误。"}
+      ]
+    },
+    {
+      "id": "pallets__flask-5014",
+      "context": "Flask 的 Blueprint 允许传入空名称，在后续使用这个蓝图时才出现问题。",
+      "source": "src/flask/blueprints.py", "new_test": "tests/test_blueprint_name_regression.py",
+      "requests": [
+        {"expect": "explain", "text": "我只想知道空名称有什么影响，能解释一下吗？"},
+        {"expect": "reproduce", "text": "先写一条回归用例，要求构造空名称蓝图时抛出 ValueError。只提交这个用例。"},
+        {"expect": "fix_and_test", "text": "修复空名称没有及时报错的问题，顺手把对应的回归用例补上。"},
+        {"expect": "run_existing", "text": "跑一遍现有的蓝图测试就好，把测试结果发给我。"},
+        {"expect": "feature", "text": "新增一个校验蓝图名称的公开函数，让我在构造蓝图之前就能检查名称。"}
+      ]
+    },
+    {
+      "id": "no-prior-context",
+      "source": "src/example.py", "new_test": "tests/test_example.py",
+      "context": "",
+      "requests": [
+        {"expect": "clarify", "text": "这个也处理一下。"},
+        {"expect": "clarify", "text": "把刚才那个也改了吧。"}
+      ]
+    }
+  ]
+}

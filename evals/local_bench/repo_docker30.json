@@ -1,0 +1,22 @@
+{
+  "pallets__flask-4935": {"image": "openclaw-flask-4992-eval:3.11", "task": ["fix", "src/flask", "tests", "tests/test_blueprints.py", ["tests/test_blueprints.py::test_templates_list", "tests/test_blueprints.py::test_dotted_name_not_allowed"]]},
+  "pytest-dev__pytest-7749": {"image": "openclaw-pytest-7490-eval:3.9", "public_reproduction": "pytest-undefined-decorator-v1", "task": ["fix", "src", "testing", "testing/test_collection.py", ["testing/test_collection.py::TestCollector::test_collect_versus_item", "testing/test_collection.py::test_fscollector_from_parent"]]},
+  "pytest-dev__pytest-7982": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["fix", "src", "testing", "testing/test_collection.py", ["testing/test_collection.py::TestCollector::test_collect_versus_item", "testing/test_collection.py::test_fscollector_from_parent"]]},
+  "pytest-dev__pytest-8250": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["fix", "src", "testing", "testing/test_faulthandler.py", ["testing/test_faulthandler.py::test_enabled", "testing/test_faulthandler.py::test_crash_near_exit"]]},
+  "pytest-dev__pytest-8987": {"image": "openclaw-pytest7-eval:3.9", "task": ["fix", "src", "testing", "testing/test_mark_expression.py", ["testing/test_mark_expression.py::test_empty_is_false"]]},
+  "pytest-dev__pytest-9064": {"image": "openclaw-pytest7-eval:3.9", "task": ["fix", "src", "testing", "testing/test_stepwise.py", ["testing/test_stepwise.py::test_run_without_stepwise", "testing/test_stepwise.py::test_stepwise_output_summary"]]},
+  "pytest-dev__pytest-9279": {"image": "openclaw-pytest7-eval:3.9", "task": ["fix", "src", "testing", "testing/test_nodes.py", ["testing/test_nodes.py::test_node_from_parent_disallowed_arguments", "testing/test_nodes.py::test_node_direct_construction_deprecated"]]},
+  "pallets__flask-5014": {"image": "openclaw-flask-4992-eval:3.11", "task": ["feature", "src/flask", "tests", "tests/test_blueprints.py", ["tests/test_blueprints.py::test_blueprint_specific_error_handling", "tests/test_blueprints.py::test_blueprint_specific_user_error_handling"]]},
+  "pytest-dev__pytest-8124": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["feature", "src", "testing", "testing/test_skipping.py", ["testing/test_skipping.py::test_importorskip", "testing/test_skipping.py::TestEvaluation::test_no_marker"]]},
+  "pytest-dev__pytest-8422": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["feature", "src", "testing", "testing/python/approx.py", ["testing/python/approx.py::TestApprox::test_repr_string", "testing/python/approx.py::TestApprox::test_repr_complex_numbers"]]},
+  "pytest-dev__pytest-8952": {"image": "openclaw-pytest7-eval:3.9", "task": ["feature", "src", "testing", "testing/test_pytester.py", ["testing/test_pytester.py::TestSysModulesSnapshot::test_remove_added", "testing/test_pytester.py::TestSysModulesSnapshot::test_add_removed"]]},
+  "pytest-dev__pytest-9066": {"image": "openclaw-pytest7-eval:3.9", "task": ["feature", "src", "testing", "testing/test_nodes.py", ["testing/test_nodes.py::test_node_from_parent_disallowed_arguments", "testing/test_nodes.py::test_subclassing_both_item_and_collector_deprecated"]]},
+  "pytest-dev__pytest-10442": {"image": "openclaw-pytest-11178-eval:3.9", "task": ["feature", "src", "testing", "testing/test_tmpdir.py", ["testing/test_tmpdir.py::TestTmpPathHandler::test_mktemp", "testing/test_tmpdir.py::TestTmpPathHandler::test_tmppath_relative_basetemp_absolute"]]},
+  "pytest-dev__pytest-8906": {"image": "openclaw-pytest7-eval:3.9", "task": ["feature", "src", "testing", "testing/test_skipping.py", ["testing/test_skipping.py::test_importorskip", "testing/test_skipping.py::TestEvaluation::test_no_marker"]]},
+  "pytest-dev__pytest-7535": {"image": "openclaw-pytest-7490-eval:3.9", "task": ["test_generation", "src", "testing", ""]},
+  "pytest-dev__pytest-7673": {"image": "openclaw-pytest-7490-eval:3.9", "task": ["test_generation", "src", "testing", ""]},
+  "pytest-dev__pytest-8365": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["test_generation", "src", "testing", ""]},
+  "pytest-dev__pytest-8399": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["test_generation", "src", "testing", ""]},
+  "pytest-dev__pytest-8641": {"image": "openclaw-pytest-8033-eval:3.9", "task": ["test_generation", "src", "testing", ""]},
+  "pytest-dev__pytest-11160": {"image": "openclaw-pytest-11178-eval:3.9", "task": ["test_generation", "src", "testing", ""]}
+}

@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-8950__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_33be5383.py",
+  "buggy_src": "import warnings\nfrom typing import Optional\n\nclass sym_33be5383_0(BaseException):\n\n    def __init__(self, msg: Optional[str]=None, pytrace: bool=True) -> None:\n        BaseException.__init__(self, msg)\n        self.msg = msg\n        self.pytrace = pytrace\n\nclass sym_33be5383_1(sym_33be5383_0):\n\n    def __init__(self, msg: Optional[str]=None, *, allow_module_level: bool=False, pytrace: bool=True, _use_item_location: bool=False) -> None:\n        sym_33be5383_0.__init__(self, msg=msg, pytrace=pytrace)\n        self.allow_module_level = allow_module_level\n\ndef skip(msg: str='', *, allow_module_level: bool=False):\n    \"\"\"Skip an executing test with the given message.\"\"\"\n    raise sym_33be5383_1(msg=msg, allow_module_level=allow_module_level)\n",
+  "fixed_src": "import warnings\nfrom typing import Optional\n\nclass sym_33be5383_0(BaseException):\n\n    def __init__(self, msg: Optional[str]=None, pytrace: bool=True) -> None:\n        super().__init__(msg)\n        self.msg = msg\n        self.pytrace = pytrace\n\nclass sym_33be5383_1(sym_33be5383_0):\n\n    def __init__(self, msg: Optional[str]=None, *, allow_module_level: bool=False, pytrace: bool=True, _use_item_location: bool=False) -> None:\n        super().__init__(msg=msg, pytrace=pytrace)\n        self.allow_module_level = allow_module_level\n\ndef skip(reason: str='', *, allow_module_level: bool=False, msg: Optional[str]=None):\n    \"\"\"Skip an executing test with the given message.\"\"\"\n    if msg is not None:\n        warnings.warn('pytest.skip(msg=...) is now deprecated, use pytest.skip(reason=...) instead', stacklevel=2)\n        if reason:\n            raise ValueError('cannot pass reason and msg to skip()')\n    reason = msg if msg is not None else reason\n    raise sym_33be5383_1(msg=reason, allow_module_level=allow_module_level)\n",
+  "assertions": "with warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter('always')\n    try:\n        skip(msg='deprecated reason')\n    except sym_33be5383_1 as e:\n        assert e.msg == 'deprecated reason'\n    assert len(w) == 1\n    assert 'deprecated' in str(w[0].message)\ntry:\n    skip(reason='new reason')\nexcept sym_33be5383_1 as e:\n    assert e.msg == 'new reason'\ntry:\n    skip(reason='x', msg='y')\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('Expected ValueError when both reason and msg are passed')\n",
+  "goal": "pytest.skip: Rename \"msg\" to \"reason\" for consistency with pytest.mark.skip/xfail?\nThe [signature of `pytest.skip` is](https://docs.pytest.org/en/latest/reference/reference.html#pytest-skip):\n\n```python\nskip(msg[, allow_module_level=False])\n```\n\n文件 mod_33be5383.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8950",
+  "obfuscation": {
+    "mapping": {
+      "OutcomeException": "sym_33be5383_0",
+      "Skipped": "sym_33be5383_1"
+    },
+    "file_name": "mod_33be5383.py"
+  }
+}

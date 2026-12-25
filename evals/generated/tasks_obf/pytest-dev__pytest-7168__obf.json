@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7168__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_474b0290.py",
+  "buggy_src": "def sym_474b0290_0(exc, obj):\n    exc_info = 'unpresentable exception ({})'.format(exc)\n    return '<[{} raised in repr()] {} object at 0x{:x}>'.format(exc_info, obj.__class__.__name__, id(obj))\n",
+  "fixed_src": "def sym_474b0290_0(exc, obj):\n    exc_info = 'unpresentable exception ({})'.format(exc)\n    return '<[{} raised in repr()] {} object at 0x{:x}>'.format(exc_info, type(obj).__name__, id(obj))\n",
+  "assertions": "class BadGetattribute:\n\n    def __getattribute__(self, attr):\n        raise RuntimeError('boom')\nobj = BadGetattribute()\ntry:\n    result = sym_474b0290_0(RuntimeError('inner'), obj)\n    assert 'unpresentable exception' in result\n    assert 'BadGetattribute' in result\n    assert '0x' in result\nexcept RuntimeError:\n    assert False, 'using obj.__class__ triggered __getattribute__; type() should be used instead'\n",
+  "goal": "INTERNALERROR when exception in __repr__\nMinimal code to reproduce the issue: \n```python\nclass SomeClass:\n    def __getattribute__(self, attr):\n        raise\n\n文件 mod_474b0290.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7168",
+  "obfuscation": {
+    "mapping": {
+      "_format_repr_exception": "sym_474b0290_0"
+    },
+    "file_name": "mod_474b0290.py"
+  }
+}

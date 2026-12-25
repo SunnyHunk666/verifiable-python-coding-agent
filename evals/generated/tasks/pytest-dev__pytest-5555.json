@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-5555",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "stepwise_repro.py",
+  "buggy_src": "class Stepwise:\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n\n    def pytest_runtest_logreport(self, report):\n        # Skip this hook if plugin is not active or the test is xfailed.\n        if not self.active or \"xfail\" in report.keywords:\n            return\n\n        if report.failed:\n            self.lastfailed = report.nodeid\n\n\ndef record_report(sw, nodeid, failed, keywords):\n    report = type(\"Report\", (), {\"nodeid\": nodeid, \"failed\": failed, \"keywords\": keywords})()\n    sw.pytest_runtest_logreport(report)\n    return sw.lastfailed\n",
+  "fixed_src": "class Stepwise:\n    def __init__(self):\n        self.active = True\n        self.lastfailed = None\n\n    def pytest_runtest_logreport(self, report):\n        # Skip this hook if plugin is not active.\n        if not self.active:\n            return\n\n        if report.failed:\n            self.lastfailed = report.nodeid\n\n\ndef record_report(sw, nodeid, failed, keywords):\n    report = type(\"Report\", (), {\"nodeid\": nodeid, \"failed\": failed, \"keywords\": keywords})()\n    sw.pytest_runtest_logreport(report)\n    return sw.lastfailed\n",
+  "assertions": "sw = Stepwise()\nassert record_report(sw, \"test_a\", True, [\"xfail\"]) == \"test_a\"\nsw2 = Stepwise()\nsw2.active = False\nassert record_report(sw2, \"test_b\", True, []) is None\n",
+  "goal": "pytest stepwise doesn't work with xfail strict failures\n```\ngraingert@onomastic:~/projects/foo$ cat tests/test_foo.py \nimport pytest\n\n\n\n文件 stepwise_repro.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

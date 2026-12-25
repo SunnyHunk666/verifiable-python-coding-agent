@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenClaw · 意图调试台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M8 22V10h3l5 7 5-7h3v12h-3v-7l-5 7-5-7v7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">OC</span>
+      <div>
+        <h1>意图调试台</h1>
+        <p>输入 → 意图分析 → Chat / Clarify / Goal</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill" id="health">连接中…</span>
+      <span class="pill mono" id="session-label">session ······</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>输入</h2>
+        <span class="muted">支持多行粘贴 · Ctrl+Enter 分析</span>
+      </div>
+
+      <label class="field">
+        <span class="field-label">工作目录</span>
+        <input id="cwd" type="text" spellcheck="false" autocomplete="off"
+               placeholder="留空使用项目根目录">
+        <span class="field-hint" id="cwd-hint"></span>
+      </label>
+
+      <label class="field grow">
+        <span class="field-label">用户消息</span>
+        <textarea id="input" spellcheck="false"
+                  placeholder="粘贴一段代码，或输入一句话。&#10;&#10;例如：&#10;这段代码报错了，帮我修一下：&#10;```python&#10;print(1 / 0)&#10;```"></textarea>
+      </label>
+
+      <div class="examples" id="examples" aria-label="示例"></div>
+
+      <div class="actions">
+        <button id="analyze" class="primary" type="button">分析</button>
+        <button id="reset" class="ghost" type="button">清空会话</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <h2>判定结果</h2>
+        <span class="muted" id="timing"></span>
+      </div>
+
+      <div id="empty" class="empty">
+        <p>左侧输入后点「分析」。</p>
+        <p class="muted">这一页不会执行 agent，也不会改文件 —— 只回答「这句话被理解成了什么，为什么」。</p>
+      </div>
+
+      <div id="result" class="result" hidden></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

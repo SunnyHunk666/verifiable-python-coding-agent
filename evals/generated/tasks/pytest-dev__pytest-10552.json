@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-10552",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "pytest_static_class_method_collection.py",
+  "buggy_src": "import types\n\n\ndef istestfunction(obj, name):\n    \"\"\"Reduced version of pytest's Python.Class.istestfunction.\"\"\"\n    if name.startswith(\"test\"):\n        if isinstance(obj, staticmethod):\n            # staticmethods need to be unwrapped.\n            obj = getattr(obj, \"__func__\", False)\n        return callable(obj)\n    return False\n\n\nclass TestFoo:\n    @classmethod\n    def test_classmethod(cls):\n        return True\n\n    @staticmethod\n    def test_staticmethod():\n        return True\n\n\ndef collect_methods(cls):\n    collected = []\n    for name in vars(cls):\n        obj = vars(cls)[name]\n        if isinstance(obj, (staticmethod, classmethod)):\n            if istestfunction(obj, name):\n                collected.append(name)\n    return collected\n",
+  "fixed_src": "import types\n\n\ndef istestfunction(obj, name):\n    \"\"\"Reduced version of pytest's Python.Class.istestfunction.\"\"\"\n    if name.startswith(\"test\"):\n        if isinstance(obj, (staticmethod, classmethod)):\n            # staticmethods and classmethods need to be unwrapped.\n            obj = getattr(obj, \"__func__\", False)\n        return callable(obj)\n    return False\n\n\nclass TestFoo:\n    @classmethod\n    def test_classmethod(cls):\n        return True\n\n    @staticmethod\n    def test_staticmethod():\n        return True\n\n\ndef collect_methods(cls):\n    collected = []\n    for name in vars(cls):\n        obj = vars(cls)[name]\n        if isinstance(obj, (staticmethod, classmethod)):\n            if istestfunction(obj, name):\n                collected.append(name)\n    return collected\n",
+  "assertions": "collected = collect_methods(TestFoo)\nassert \"test_staticmethod\" in collected\nassert \"test_classmethod\" in collected\n",
+  "goal": "Inconsistent support for staticmethod/classmethod\nPytest discovery & running of staticmethods/classmethods is inconsistent. Here's an example:\n```python\nimport pytest\n\nclass TestFoo:\n\n文件 pytest_static_class_method_collection.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto"
+}

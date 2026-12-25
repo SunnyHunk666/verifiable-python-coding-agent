@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-5404__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_b5d8be65.py",
+  "buggy_src": "import inspect\n\ndef sym_b5d8be65_0(obj):\n    return hasattr(obj, '__wrapped__') and getattr(obj, '__wrapped__') is not obj\nreal_unwrap = inspect.unwrap\n\ndef sym_b5d8be65_1(obj, stop=None):\n    if stop is None:\n        return real_unwrap(obj, stop=sym_b5d8be65_0)\n    else:\n        return real_unwrap(obj, stop=lambda obj: sym_b5d8be65_0(obj) or stop(obj))\n\nclass sym_b5d8be65_2:\n\n    @property\n    def __wrapped__(self):\n        raise KeyError('__wrapped__')\n",
+  "fixed_src": "import inspect\nimport warnings\n\ndef sym_b5d8be65_0(obj):\n    return hasattr(obj, '__wrapped__') and getattr(obj, '__wrapped__') is not obj\nreal_unwrap = inspect.unwrap\n\ndef sym_b5d8be65_1(obj, stop=None):\n    try:\n        if stop is None or stop is sym_b5d8be65_0:\n            return real_unwrap(obj, stop=sym_b5d8be65_0)\n        return real_unwrap(obj, stop=lambda obj: sym_b5d8be65_0(obj) or stop(obj))\n    except Exception as e:\n        warnings.warn(\"Got %r when unwrapping %r.  This is usually caused by a violation of Python's object protocol; see e.g. https://github.com/pytest-dev/pytest/issues/5080\" % (e, obj), UserWarning)\n        raise\n\nclass sym_b5d8be65_2:\n\n    @property\n    def __wrapped__(self):\n        raise KeyError('__wrapped__')\n",
+  "assertions": "bad = sym_b5d8be65_2()\ntry:\n    sym_b5d8be65_1(bad)\n    raised = False\nexcept KeyError:\n    raised = True\nassert raised\nimport warnings\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter('always')\n    try:\n        sym_b5d8be65_1(bad)\n    except KeyError:\n        pass\n    assert len(w) == 1\n    assert 'Got KeyError' in str(w[0].message)\n",
+  "goal": "KeyError: '__wrapped__' with from xxx import yyy\n# Checklist\n\n- [X] Include a detailed description of the bug or suggestion\n- [ ] `pip list` of the virtual environment you are using\n- [X] pytest and operating system versions\n\n文件 mod_b5d8be65.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-5404",
+  "obfuscation": {
+    "mapping": {
+      "_is_mocked": "sym_b5d8be65_0",
+      "_mock_aware_unwrap": "sym_b5d8be65_1",
+      "BadObject": "sym_b5d8be65_2"
+    },
+    "file_name": "mod_b5d8be65.py"
+  }
+}

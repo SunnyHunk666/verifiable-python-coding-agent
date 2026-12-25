@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7749__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_7e91e45d.py",
+  "buggy_src": "import ast\n\ndef sym_7e91e45d_0(mod):\n    \"\"\"Find the first non-future import or other statement and return its line.\"\"\"\n    item = None\n    for item in mod.body:\n        if isinstance(item, ast.Expr) and isinstance(item.value, ast.Str):\n            continue\n        if item.__class__.__name__ == 'Import':\n            continue\n        if not isinstance(item, ast.ImportFrom) or item.level > 0 or item.module != '__future__':\n            lineno = item.lineno\n            break\n        pos = 0\n    else:\n        lineno = item.lineno if item is not None else 1\n    return lineno\nsource = '\\n@deco\\ndef test():\\n    pass\\n'\nmod = ast.parse(source)\n",
+  "fixed_src": "import ast\n\ndef sym_7e91e45d_0(mod):\n    \"\"\"Find the first non-future import or other statement and return its line.\"\"\"\n    item = None\n    for item in mod.body:\n        if isinstance(item, ast.Expr) and isinstance(item.value, ast.Str):\n            continue\n        if item.__class__.__name__ == 'Import':\n            continue\n        if isinstance(item, ast.ImportFrom) and item.level == 0 and (item.module == '__future__'):\n            pass\n        else:\n            break\n        pos = 0\n    else:\n        lineno = item.lineno if item is not None else 1\n        return lineno\n    if isinstance(item, ast.FunctionDef) and item.decorator_list:\n        lineno = item.decorator_list[0].lineno\n    else:\n        lineno = item.lineno\n    return lineno\nsource = '\\n@deco\\ndef test():\\n    pass\\n'\nmod = ast.parse(source)\n",
+  "assertions": "assert sym_7e91e45d_0(mod) == 2\n",
+  "goal": "Crash with NameError through decorator during collection\npytest crashes when trying to collect the following file:\n\n```python\n@deco\ndef test():\n\n文件 mod_7e91e45d.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7749",
+  "obfuscation": {
+    "mapping": {
+      "adjust_lineno": "sym_7e91e45d_0"
+    },
+    "file_name": "mod_7e91e45d.py"
+  }
+}

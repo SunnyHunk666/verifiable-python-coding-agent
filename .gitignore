@@ -1,0 +1,73 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env-deepseek
+*.egg
+
+# TypeScript
+typescript/node_modules
+
+# Local dependencies
+node_modules/
+note_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Memory system — runtime state (high-churn, not versioned)
+memory/history/
+memory/short_term/
+
+# 本地评测运行产物（沙盒 + 指标 + 轨迹，几十 MB，不入库）
+_eval_sandboxes/
+evals/local_run/runs/
+evals/local_run/batch_results.json
+
+# 本地真仓库评测的工作区：clone、venv、工作树、grader 素材
+# （每个仓库 clone + 每个环境 venv，几百 MB~GB 级，不入库）
+evals/local_bench/_work/
+
+# 决策日志与前端反馈（运行时产物，可能含用户输入预览）
+.openclaw/
+
+# Local credentials, connectivity probes and user-specific settings
+/.env
+/.env.*
+!/.env.example
+/test.py
+/.claude/settings.local.json
+
+# Downloaded benchmarks, generated workspaces and run output
+/dataset/export/
+/dataset/swebench/
+/dataset/swebenchall/
+/evals/reports/*
+!/evals/reports/requests5087_timeout_validation_replay01/
+/evals/reports/requests5087_timeout_validation_replay01/*
+!/evals/reports/requests5087_timeout_validation_replay01/replay.json
+!/evals/reports/requests5087_timeout_validation_replay01/grade.json
+/evals/evals/reports/
+/evals/local_bench/out/
+/evals/local_bench/_scratch/
+*.log
+/.pytest_cache/
+/upper_case_temp.txt
+
+# Local agent memory
+/memory/MEMORY.md
+/memory/topics/
+
+/dataset/
+/.claude/

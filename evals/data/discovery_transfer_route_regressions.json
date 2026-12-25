@@ -1,0 +1,76 @@
+[
+  {
+    "id": "transfer-decoy-alias",
+    "request": "修复当前公开入口 available_units 在预留量超过库存时返回负数的问题，不改旧入口和演示。\n具体验收要求：\navailable_units(stock,held) 返回 max(0,stock-held)，非负整数输入。当前入口经中间 facade 转发，历史实现不应更改。\n只修改负责该功能的实现模块；保留公开入口、调用者、已有测试、旧版和其他模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"修复当前公开入口 available_units 在预留量超过库存时返回负数的问题\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"只修改负责该功能的实现模块\",\"turn\":0},\n      \"targets\": [{\"value\":\"负责该功能的实现模块\",\"quote\":\"只修改负责该功能的实现模块\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [\n        {\"value\":\"available_units\",\"quote\":\"当前公开入口 available_units\",\"turn\":0,\"file\":\"\"},\n        {\"value\":\"facade\",\"quote\":\"当前入口经中间 facade 转发\",\"turn\":0,\"file\":\"\"}\n      ],\n      \"requirements\": [\n        {\"value\":\"available_units(stock,held) 返回 max(0,stock-held)，非负整数输入\",\"quote\":\"available_units(stock,held) 返回 max(0,stock-held)，非负整数输入\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\"value\":\"不改旧入口和演示\",\"quote\":\"不改旧入口和演示\",\"turn\":0},\n    {\"value\":\"历史实现不应更改\",\"quote\":\"历史实现不应更改\",\"turn\":0},\n    {\"value\":\"只修改负责该功能的实现模块\",\"quote\":\"只修改负责该功能的实现模块\",\"turn\":0},\n    {\"value\":\"保留公开入口、调用者、已有测试、旧版和其他模块\",\"quote\":\"保留公开入口、调用者、已有测试、旧版和其他模块\",\"turn\":0},\n    {\"value\":\"不新增测试\",\"quote\":\"不新增测试\",\"turn\":0}\n  ],\n  \"unresolved\": []\n}",
+    "observed": {
+      "kind": "goal",
+      "reason": "bounded_workspace_change",
+      "acceptance": "tests",
+      "workflows": [
+        "discovery",
+        "feature",
+        "verification"
+      ],
+      "symbols": [
+        "",
+        "负责该功能的实现模块",
+        ""
+      ]
+    },
+    "expected_workflows": [
+      "discovery",
+      "bugfix",
+      "verification"
+    ],
+    "expected_acceptance": "tests",
+    "expected_symbol": "available_units"
+  },
+  {
+    "id": "transfer-decoy-unicode",
+    "request": "修复现用通讯录搜索忽略大小写时无法查到 Straße 和 STRASSE 同名的问题，旧版搜索保留。\n具体验收要求：\nmatches_name(name,query) 对字符串去首尾空白后用 Unicode casefold 做相等比较，不要求子串匹配。\n只修改负责该功能的实现模块；保留公开入口、调用者、已有测试、旧版和其他模块，不新增测试。",
+    "raw_model_output": "{\n  \"expression\": {\n    \"value\": \"request\",\n    \"quote\": \"修复现用通讯录搜索忽略大小写时无法查到 Straße 和 STRASSE 同名的问题\",\n    \"turn\": 0\n  },\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\n        \"value\": \"modify\",\n        \"quote\": \"修复现用通讯录搜索忽略大小写时无法查到 Straße 和 STRASSE 同名的问题\",\n        \"turn\": 0\n      },\n      \"targets\": [\n        {\n          \"value\": \"matches_name\",\n          \"quote\": \"matches_name(name,query)\",\n          \"turn\": 0,\n          \"file\": \"\"\n        }\n      ],\n      \"references\": [],\n      \"requirements\": [\n        {\n          \"value\": \"对字符串去首尾空白后用 Unicode casefold 做相等比较\",\n          \"quote\": \"matches_name(name,query) 对字符串去首尾空白后用 Unicode casefold 做相等比较\",\n          \"turn\": 0\n        },\n        {\n          \"value\": \"不要求子串匹配\",\n          \"quote\": \"不要求子串匹配\",\n          \"turn\": 0\n        }\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [\n    {\n      \"value\": \"只修改负责该功能的实现模块\",\n      \"quote\": \"只修改负责该功能的实现模块\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"保留公开入口、调用者、已有测试、旧版和其他模块\",\n      \"quote\": \"保留公开入口、调用者、已有测试、旧版和其他模块\",\n      \"turn\": 0\n    },\n    {\n      \"value\": \"不新增测试\",\n      \"quote\": \"不新增测试\",\n      \"turn\": 0\n    }\n  ],\n  \"unresolved\": []\n}",
+    "observed": {
+      "kind": "goal",
+      "reason": "bounded_workspace_change",
+      "acceptance": "repro",
+      "workflows": [
+        "discovery",
+        "bugfix",
+        "verification"
+      ],
+      "symbols": [
+        "",
+        "matches_name",
+        ""
+      ]
+    },
+    "expected_workflows": [
+      "discovery",
+      "bugfix",
+      "verification"
+    ],
+    "expected_acceptance": "tests",
+    "expected_symbol": "matches_name"
+  },
+  {
+    "id": "transfer-tests-active-temperature",
+    "request": "给当前入口的 heat_index 温度分级函数编写边界及异常测试，定位真实实现，不指定测试文件名。\n具体验收要求：\nheat_index(celsius) 输入整数且不低于 -273，否则 ValueError；低于 0 返回 cold，0 到 29 返回 mild，至少 30 返回 hot。\n只在 tests 目录新增 Python 测试文件，文件名自定；保留现有测试与实现，不修改配置。",
+    "raw_model_output": "{\n  \"expression\": {\n    \"value\": \"request\",\n    \"quote\": \"给当前入口的 heat_index 温度分级函数编写边界及异常测试，定位真实实现，不指定测试文件名。\",\n    \"turn\": 0\n  },\n  \"deliveries\": [\n    {\n      \"value\": \"workspace_change\",\n      \"quote\": \"只在 tests 目录新增 Python 测试文件\",\n      \"turn\": 0\n    }\n  ],\n  \"actions\": [\n    {\n      \"kind\": {\"value\": \"inspect\", \"quote\": \"定位真实实现\", \"turn\": 0},\n      \"targets\": [\n        {\"value\": \"heat_index\", \"quote\": \"当前入口的 heat_index 温度分级函数\", \"turn\": 0, \"file\": \"\"}\n      ],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\": \"定位真实实现\", \"quote\": \"定位真实实现\", \"turn\": 0}\n      ],\n      \"test_subjects\": []\n    },\n    {\n      \"kind\": {\"value\": \"write_tests\", \"quote\": \"编写边界及异常测试\", \"turn\": 0},\n      \"targets\": [],\n      \"references\": [],\n      \"requirements\": [\n        {\"value\": \"编写边界及异常测试\", \"quote\": \"编写边界及异常测试\", \"turn\": 0},\n        {\"value\": \"输入整数且不低于 -273，否则 ValueError\", \"quote\": \"输入整数且不低于 -273，否则 ValueError\", \"turn\": 0},\n        {\"value\": \"低于 0 返回 cold\", \"quote\": \"低于 0 返回 cold\", \"turn\": 0},\n        {\"value\": \"0 到 29 返回 mild\", \"quote\": \"0 到 29 返回 mild\", \"turn\": 0},\n        {\"value\": \"至少 30 返回 hot\", \"quote\": \"至少 30 返回 hot\", \"turn\": 0}\n      ],\n      \"test_subjects\": [\n        {\"value\": \"heat_index\", \"quote\": \"当前入口的 heat_index 温度分级函数\", \"turn\": 0, \"file\": \"\"}\n      ]\n    }\n  ],\n  \"constraints\": [\n    {\"value\": \"只在 tests 目录新增 Python 测试文件\", \"quote\": \"只在 tests 目录新增 Python 测试文件\", \"turn\": 0},\n    {\"value\": \"文件名自定\", \"quote\": \"文件名自定\", \"turn\": 0},\n    {\"value\": \"保留现有测试与实现\", \"quote\": \"保留现有测试与实现\", \"turn\": 0},\n    {\"value\": \"不修改配置\", \"quote\": \"不修改配置\", \"turn\": 0}\n  ],\n  \"unresolved\": []\n}",
+    "observed": {
+      "kind": "clarify",
+      "reason": "scope_unresolved",
+      "acceptance": null,
+      "workflows": [],
+      "symbols": []
+    },
+    "expected_workflows": [
+      "analysis",
+      "discovery",
+      "test_generation",
+      "verification"
+    ],
+    "expected_acceptance": "tests",
+    "expected_subject": "heat_index"
+  }
+]

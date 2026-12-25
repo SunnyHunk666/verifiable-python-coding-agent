@@ -1,0 +1,14 @@
+[
+  {
+    "repeat_index": 2,
+    "request": "修复 CSV 导出时名字带逗号会多出一列的问题。\n?????export_customer(name, city) 产生 CSV 数据的一行，使用标准 csv.reader 读取应得到原姓名和城市两列。支持逗号、引号和普通字符串。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"修复 CSV 导出时名字带逗号会多出一列的问题。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"修复 CSV 导出时名字带逗号会多出一列的问题。\",\"turn\":0},\n      \"targets\": [{\"value\":\"export_customer\",\"quote\":\"export_customer(name, city)\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [{\"value\":\"csv.reader\",\"quote\":\"标准 csv.reader\",\"turn\":0,\"file\":\"\"}],\n      \"requirements\": [\n        {\"value\":\"产生 CSV 数据的一行\",\"quote\":\"export_customer(name, city) 产生 CSV 数据的一行\",\"turn\":0},\n        {\"value\":\"使用标准 csv.reader 读取应得到原姓名和城市两列\",\"quote\":\"使用标准 csv.reader 读取应得到原姓名和城市两列\",\"turn\":0},\n        {\"value\":\"支持逗号、引号和普通字符串\",\"quote\":\"支持逗号、引号和普通字符串。\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [],\n  \"unresolved\": []\n}",
+    "original_discovery_target": "csv.reader"
+  },
+  {
+    "repeat_index": 3,
+    "request": "修复 CSV 导出时名字带逗号会多出一列的问题。\n?????export_customer(name, city) 产生 CSV 数据的一行，使用标准 csv.reader 读取应得到原姓名和城市两列。支持逗号、引号和普通字符串。",
+    "raw_model_output": "{\n  \"expression\": {\"value\":\"request\",\"quote\":\"修复 CSV 导出时名字带逗号会多出一列的问题。\",\"turn\":0},\n  \"deliveries\": [],\n  \"actions\": [\n    {\n      \"kind\": {\"value\":\"modify\",\"quote\":\"修复 CSV 导出时名字带逗号会多出一列的问题。\",\"turn\":0},\n      \"targets\": [{\"value\":\"export_customer\",\"quote\":\"export_customer(name, city)\",\"turn\":0,\"file\":\"\"}],\n      \"references\": [{\"value\":\"csv.reader\",\"quote\":\"使用标准 csv.reader 读取\",\"turn\":0,\"file\":\"\"}],\n      \"requirements\": [\n        {\"value\":\"产生 CSV 数据的一行\",\"quote\":\"产生 CSV 数据的一行\",\"turn\":0},\n        {\"value\":\"使用标准 csv.reader 读取应得到原姓名和城市两列\",\"quote\":\"使用标准 csv.reader 读取应得到原姓名和城市两列\",\"turn\":0},\n        {\"value\":\"支持逗号、引号和普通字符串\",\"quote\":\"支持逗号、引号和普通字符串\",\"turn\":0}\n      ],\n      \"test_subjects\": []\n    }\n  ],\n  \"constraints\": [],\n  \"unresolved\": []\n}",
+    "original_discovery_target": "csv.reader"
+  }
+]

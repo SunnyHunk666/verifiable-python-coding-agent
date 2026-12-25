@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-10624__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_24aa18e6.py",
+  "buggy_src": "import math\n\nclass sym_24aa18e6_0:\n\n    def __init__(self, mapping):\n        self.mapping = mapping\n\n    def _repr_compare(self, other_side):\n        different_ids = []\n        max_abs_diff = 0.0\n        max_rel_diff = 0.0\n        for key, approx_value in self.mapping.items():\n            other_value = other_side[key]\n            if approx_value != other_value:\n                max_abs_diff = max(max_abs_diff, abs(approx_value - other_value))\n                max_rel_diff = max(max_rel_diff, abs((approx_value - other_value) / approx_value))\n                different_ids.append(key)\n        return (different_ids, max_abs_diff, max_rel_diff)\n",
+  "fixed_src": "import math\n\nclass sym_24aa18e6_0:\n\n    def __init__(self, mapping):\n        self.mapping = mapping\n\n    def _repr_compare(self, other_side):\n        different_ids = []\n        max_abs_diff = 0.0\n        max_rel_diff = 0.0\n        for key, approx_value in self.mapping.items():\n            other_value = other_side[key]\n            if approx_value != other_value:\n                max_abs_diff = max(max_abs_diff, abs(approx_value - other_value))\n                if approx_value == 0.0:\n                    max_rel_diff = math.inf\n                else:\n                    max_rel_diff = max(max_rel_diff, abs((approx_value - other_value) / approx_value))\n                different_ids.append(key)\n        return (different_ids, max_abs_diff, max_rel_diff)\n",
+  "assertions": "approx = sym_24aa18e6_0({'foo': 0.0})\nother = {'foo': 42.0}\ntry:\n    approx._repr_compare(other)\nexcept ZeroDivisionError:\n    raise AssertionError('ZeroDivisionError raised for zero expected value')\nelse:\n    ids, abs_diff, rel_diff = approx._repr_compare(other)\n    assert ids == ['foo']\n    assert abs_diff == 42.0\n    assert rel_diff == math.inf\n",
+  "goal": "`assert a == approx(b)` when `b` is dict containing zero value results in ZeroDivisionError\nPytest behaves differently when comparing dictionaries containing zero values compared to lists containing same values\n\npytest==7.2.0\nUbuntu 22.04\n\n\n文件 mod_24aa18e6.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-10624",
+  "obfuscation": {
+    "mapping": {
+      "ApproxMapping": "sym_24aa18e6_0"
+    },
+    "file_name": "mod_24aa18e6.py"
+  }
+}

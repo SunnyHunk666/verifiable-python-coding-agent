@@ -1,0 +1,20 @@
+{
+  "instance_id": "pytest-dev__pytest-7939__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_ed0c3590.py",
+  "buggy_src": "from typing import List\nfrom typing import Optional\n\nclass sym_ed0c3590_0:\n\n    def __init__(self):\n        self.options = {}\n\n    def addoption(self, *names, action=None, dest=None, default=None, help=None):\n        for name in names:\n            self.options[name] = {'action': action, 'dest': dest, 'default': default, 'help': help}\n\ndef sym_ed0c3590_1(parser: sym_ed0c3590_0) -> None:\n    parser.addoption('--sw', '--stepwise', action='store_true', dest='stepwise', help='exit on test failure and continue from last failing test next time')\n    parser.addoption('--stepwise-skip', action='store_true', dest='stepwise_skip', help='ignore the first failing test but stop on the next failing test')\n",
+  "fixed_src": "from typing import List\nfrom typing import Optional\n\nclass sym_ed0c3590_0:\n\n    def __init__(self):\n        self.options = {}\n\n    def addoption(self, *names, action=None, dest=None, default=None, help=None):\n        for name in names:\n            self.options[name] = {'action': action, 'dest': dest, 'default': default, 'help': help}\n\ndef sym_ed0c3590_1(parser: sym_ed0c3590_0) -> None:\n    parser.addoption('--sw', '--stepwise', action='store_true', default=False, dest='stepwise', help='exit on test failure and continue from last failing test next time')\n    parser.addoption('--sw-skip', '--stepwise-skip', action='store_true', default=False, dest='stepwise_skip', help='ignore the first failing test but stop on the next failing test')\n",
+  "assertions": "parser = sym_ed0c3590_0()\nsym_ed0c3590_1(parser)\nassert '--sw' in parser.options\nassert '--sw-skip' in parser.options\n",
+  "goal": "[Feature] Allow a --sw-skip shorthand cli arg like --sw itself permits\nThe stepwise plugin exposes a shorthand option for the stepwise itself, however it requires a longer arg only for skip, I think these should be consistent and should offer shorthand versions for both.\n\n```python\ndef sym_ed0c3590_1(parser: sym_ed0c3590_0) -> None:\n    group = parser.getgroup(\"general\")\n\n文件 mod_ed0c3590.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7939",
+  "obfuscation": {
+    "mapping": {
+      "Parser": "sym_ed0c3590_0",
+      "pytest_addoption": "sym_ed0c3590_1"
+    },
+    "file_name": "mod_ed0c3590.py"
+  }
+}

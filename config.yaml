@@ -1,0 +1,106 @@
+# =============================================================================
+# Coding Agent LLM 多供应商配置
+# =============================================================================
+# 使用方式：
+#   1. 在项目根目录 .env 中填写 OPENAI_OFFICIAL_API_KEY
+#   2. 切换实验模型时同步检查 default 与 tiers 的路由
+#   3. 所有供应商的 API Key 均通过环境变量引用，不直接写在配置文件中
+#
+# 支持的供应商类型：
+#   openai-responses  — OpenAI Responses API（GPT-6.2 Sol 工具调用）
+#   openai-compatible — DeepSeek / Kimi / 智谱 / OpenAI / 等 OpenAI 兼容 API
+#   anthropic         — Anthropic Claude 系列（需要 pip install anthropic）
+# =============================================================================
+
+llm:
+  # ---- 默认使用的供应商和模型 ----
+  default:
+    provider: openai
+    model: gpt-6.2-sol
+
+  # ---- 分级模型路由 ----
+  # primary: 主对话 — 需要最强模型
+  # utility: 记忆提取/压缩/规则解析 — 便宜模型即可
+  # 未指定的 tier 回退到 default.provider + default.model
+  tiers:
+    primary:
+      provider: openai
+      model: gpt-6.2-sol
+    utility:
+      provider: openai
+      model: gpt-6.2-sol
+
+  # ---- 供应商列表 ----
+  providers:
+    # ---------------------------------------------------------------------------
+    # DeepSeek — https://platform.deepseek.com/
+    #   获取 Key：https://platform.deepseek.com/api_keys
+    #   设置环境变量：export DEEPSEEK_API_KEY=sk-xxxx
+    # ---------------------------------------------------------------------------
+    deepseek:
+      kind: openai-compatible
+#      base_url: https://api.deepseek.com
+      base_url: "${DEEPSEEK_BASE_URL:https://api.deepseek.com}"
+      api_key_env: DEEPSEEK_API_KEY
+      models:
+        - deepseek-flash           # 主模型（默认使用）
+        - deepseek-v4-flash-ascend   # 备选1 — 主模型宕机时自动降级
+      # 可选：价格（每百万 token USD），用于成本估算
+      # input_price_per_1m: 0.28       # DeepSeek-V3 定价，可按实际调整
+      # output_price_per_1m: 0.56
+      # 可选：容错配置
+      # max_retries: 3          # 单个模型最大重试次数，默认 3
+      # retry_wait: 1.0         # 重试间隔基数（秒），默认 1.0
+      # 模型降级链：单模型重试耗尽后，自动按 models 列表顺序切换下一个模型
+      # 例如 v4-pro 挂了 → 自动切 v4-flash-ascend
+
+    # ---------------------------------------------------------------------------
+    # Kimi (Moonshot) — https://platform.moonshot.cn/
+    #   获取 Key：https://platform.moonshot.cn/console/api-keys
+    #   设置环境变量：export MOONSHOT_API_KEY=sk-xxxx
+    # ---------------------------------------------------------------------------
+    kimi:
+      kind: openai-compatible
+      base_url: https://api.moonshot.cn/v1
+      api_key_env: MOONSHOT_API_KEY
+      models:
+        - kimi-k2.5
+
+    # ---------------------------------------------------------------------------
+    # 智谱 (GLM) — https://open.bigmodel.cn/
+    #   获取 Key：https://open.bigmodel.cn/usercenter/apikeys
+    # ---------------------------------------------------------------------------
+    zhipu:
+      kind: openai-compatible
+      base_url: https://open.bigmodel.cn/api/paas/v4
+      api_key_env: ZHIPU_API_KEY
+      models:
+        - glm-4-plus
+        - glm-4-flash
+
+    # ---------------------------------------------------------------------------
+    # OpenAI — https://platform.openai.com/
+    # ---------------------------------------------------------------------------
+    openai:
+      kind: openai-responses
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_OFFICIAL_API_KEY
+      allow_legacy_api_key: false
+      models:
+        - gpt-6.2-sol
+      reasoning_effort: low
+      input_price_per_1m: 2
+      output_price_per_1m: 10
+
+    # ---------------------------------------------------------------------------
+    # Anthropic Claude — https://console.anthropic.com/
+    #   注意：需要 pip install anthropic
+    # ---------------------------------------------------------------------------
+    anthropic:
+      kind: anthropic
+      base_url: https://api.anthropic.com
+      api_key_env: ANTHROPIC_API_KEY
+      models:
+        - claude-sonnet-4-5
+        - claude-opus-4-5
+        - claude-haiku-4-5

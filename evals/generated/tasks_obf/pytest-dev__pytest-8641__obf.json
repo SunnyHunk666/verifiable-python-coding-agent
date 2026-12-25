@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-8641__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_b94eceac.py",
+  "buggy_src": "import re\nLEVELNAME_PATTERN = re.compile('%\\\\(levelname\\\\)([+-.]?\\\\d*s)')\n\ndef sym_b94eceac_0(fmt: str):\n    match = LEVELNAME_PATTERN.search(fmt)\n    if match is None:\n        return None\n    return match.group(1)\n",
+  "fixed_src": "import re\nLEVELNAME_PATTERN = re.compile('%\\\\(levelname\\\\)([+-.]?\\\\d*(?:\\\\.\\\\d+)?s)')\n\ndef sym_b94eceac_0(fmt: str):\n    match = LEVELNAME_PATTERN.search(fmt)\n    if match is None:\n        return None\n    return match.group(1)\n",
+  "assertions": "assert sym_b94eceac_0('%(levelname)-5.5s| %(message)s') == '-5.5s'\nassert sym_b94eceac_0('%(levelname)-8s') == '-8s'\n",
+  "goal": "No color output when specifying log format string with precision-formatted levelname\n<!--\nThanks for submitting an issue!\n\nQuick check-list while reporting bugs:\n-->\n\n文件 mod_b94eceac.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8641",
+  "obfuscation": {
+    "mapping": {
+      "find_levelname_format_spec": "sym_b94eceac_0"
+    },
+    "file_name": "mod_b94eceac.py"
+  }
+}

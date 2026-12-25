@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-10356__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "1-4 hours",
+  "file_name": "mod_765b0125.py",
+  "buggy_src": "from typing import Iterable, List, Union\n\nclass Mark:\n\n    def __init__(self, name):\n        self.name = name\n\n    def __repr__(self):\n        return f'Mark({self.name!r})'\n\n    def __eq__(self, other):\n        return isinstance(other, Mark) and self.name == other.name\n\n    def __hash__(self):\n        return hash(self.name)\n\ndef sym_765b0125_0(mark_list: Iterable[Mark]) -> Iterable[Mark]:\n    return list(mark_list)\n\ndef sym_765b0125_1(obj: object) -> Iterable[Mark]:\n    \"\"\"Obtain the unpacked marks that are stored on an object.\"\"\"\n    mark_list = getattr(obj, 'pytestmark', [])\n    if not isinstance(mark_list, list):\n        mark_list = [mark_list]\n    return sym_765b0125_0(mark_list)\n\ndef sym_765b0125_2(obj, mark: Mark) -> None:\n    assert isinstance(mark, Mark), mark\n    obj.pytestmark = [*sym_765b0125_1(obj), mark]\n",
+  "fixed_src": "from typing import Iterable, List, Union\n\nclass Mark:\n\n    def __init__(self, name):\n        self.name = name\n\n    def __repr__(self):\n        return f'Mark({self.name!r})'\n\n    def __eq__(self, other):\n        return isinstance(other, Mark) and self.name == other.name\n\n    def __hash__(self):\n        return hash(self.name)\n\ndef sym_765b0125_0(mark_list: Iterable[Mark]) -> Iterable[Mark]:\n    return list(mark_list)\n\ndef sym_765b0125_1(obj: Union[object, type], *, consider_mro: bool=True) -> List[Mark]:\n    \"\"\"Obtain the unpacked marks that are stored on an object.\n\n    If obj is a class and consider_mro is true, return marks applied to\n    this class and all of its super-classes in MRO order. If consider_mro\n    is false, only return marks applied directly to this class.\n    \"\"\"\n    if isinstance(obj, type):\n        if not consider_mro:\n            mark_lists = [obj.__dict__.get('pytestmark', [])]\n        else:\n            mark_lists = [x.__dict__.get('pytestmark', []) for x in obj.__mro__]\n        mark_list = []\n        for item in mark_lists:\n            if isinstance(item, list):\n                mark_list.extend(item)\n            else:\n                mark_list.append(item)\n    else:\n        mark_attribute = getattr(obj, 'pytestmark', [])\n        if isinstance(mark_attribute, list):\n            mark_list = mark_attribute\n        else:\n            mark_list = [mark_attribute]\n    return list(sym_765b0125_0(mark_list))\n\ndef sym_765b0125_2(obj, mark: Mark) -> None:\n    assert isinstance(mark, Mark), mark\n    obj.pytestmark = [*sym_765b0125_1(obj, consider_mro=False), mark]\n",
+  "assertions": "class Foo:\n    pytestmark = [Mark('foo')]\n\nclass Bar:\n    pytestmark = [Mark('bar')]\n\nclass TestDings(Foo, Bar):\n    pass\nmarks = sym_765b0125_1(TestDings)\nassert Mark('foo') in marks\nassert Mark('bar') in marks\nsym_765b0125_2(TestDings, Mark('baz'))\ndirect_marks = sym_765b0125_1(TestDings, consider_mro=False)\nassert direct_marks == [Mark('baz')]\n",
+  "goal": "Consider MRO when obtaining marks for classes\nWhen using pytest markers in two baseclasses `Foo` and `Bar`, inheriting from both of those baseclasses will lose the markers of one of those classes. This behavior is present in pytest 3-6, and I think it may as well have been intended. I am still filing it as a bug because I am not sure if this edge case was ever explicitly considered.\n\nIf it is widely understood that all markers are part of a single attribute, I guess you could say that this is just expected behavior as per MRO. However, I'd argue that it would be more intuitive to attempt to merge marker values into one, possibly deduplicating marker names by MRO.\n\n```python\n\n文件 mod_765b0125.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-10356",
+  "obfuscation": {
+    "mapping": {
+      "normalize_mark_list": "sym_765b0125_0",
+      "get_unpacked_marks": "sym_765b0125_1",
+      "store_mark": "sym_765b0125_2"
+    },
+    "file_name": "mod_765b0125.py"
+  }
+}

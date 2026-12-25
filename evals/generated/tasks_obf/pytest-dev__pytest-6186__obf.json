@@ -1,0 +1,22 @@
+{
+  "instance_id": "pytest-dev__pytest-6186__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_b1ac87b9.py",
+  "buggy_src": "class sym_b1ac87b9_0(Warning):\n    \"\"\"Base class for deprecation warnings in pytest.\"\"\"\n    pass\n\ndef sym_b1ac87b9_1(warning, hook, stacklevel):\n    \"\"\"Simplified warning hook that records warnings in a list.\"\"\"\n    recorded_warnings.append(warning)\nrecorded_warnings = []\n\nclass sym_b1ac87b9_2:\n\n    def __init__(self, ini_values):\n        self._ini_values = ini_values\n\n    def getini(self, name):\n        return self._ini_values.get(name)\n\ndef sym_b1ac87b9_3(config, has_slaveinput=False):\n    xmlpath = config.getini('xmlpath')\n    if xmlpath and (not has_slaveinput):\n        junit_family = config.getini('junit_family')\n        if not junit_family:\n            junit_family = 'xunit1'\n        config._xml = ('configured', junit_family)\n",
+  "fixed_src": "class sym_b1ac87b9_0(Warning):\n    \"\"\"Base class for deprecation warnings in pytest.\"\"\"\n    pass\nJUNIT_XML_DEFAULT_FAMILY = sym_b1ac87b9_0(\"The 'junit_family' default value will change to 'xunit2' in pytest 6.0.\\nAdd 'junit_family=legacy' to your pytest.ini file to silence this warning and make your suite compatible.\")\n\ndef sym_b1ac87b9_1(warning, hook, stacklevel):\n    \"\"\"Simplified warning hook that records warnings in a list.\"\"\"\n    recorded_warnings.append(warning)\nrecorded_warnings = []\n\nclass sym_b1ac87b9_2:\n\n    def __init__(self, ini_values):\n        self._ini_values = ini_values\n\n    def getini(self, name):\n        return self._ini_values.get(name)\n\ndef sym_b1ac87b9_3(config, has_slaveinput=False):\n    xmlpath = config.getini('xmlpath')\n    if xmlpath and (not has_slaveinput):\n        junit_family = config.getini('junit_family')\n        if not junit_family:\n            sym_b1ac87b9_1(JUNIT_XML_DEFAULT_FAMILY, None, 2)\n            junit_family = 'xunit1'\n        config._xml = ('configured', junit_family)\n",
+  "assertions": "config = sym_b1ac87b9_2({'xmlpath': 'report.xml', 'junit_family': None})\nsym_b1ac87b9_3(config)\nassert config._xml == ('configured', 'xunit1')\nassert len(recorded_warnings) == 1\nassert isinstance(recorded_warnings[0], sym_b1ac87b9_0)\nrecorded_warnings.clear()\nconfig = sym_b1ac87b9_2({'xmlpath': 'report.xml', 'junit_family': 'xunit2'})\nsym_b1ac87b9_3(config)\nassert config._xml == ('configured', 'xunit2')\nassert recorded_warnings == []\nrecorded_warnings.clear()\nconfig = sym_b1ac87b9_2({'xmlpath': None, 'junit_family': None})\nsym_b1ac87b9_3(config)\nassert not hasattr(config, '_xml')\nassert recorded_warnings == []\n",
+  "goal": "Show deprecation warning if junit_family is not set\nShow a deprecation warning if the user has not configured `junit_family` (#6178)\n\n文件 mod_b1ac87b9.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-6186",
+  "obfuscation": {
+    "mapping": {
+      "PytestDeprecationWarning": "sym_b1ac87b9_0",
+      "_issue_warning_captured": "sym_b1ac87b9_1",
+      "Config": "sym_b1ac87b9_2",
+      "pytest_configure": "sym_b1ac87b9_3"
+    },
+    "file_name": "mod_b1ac87b9.py"
+  }
+}

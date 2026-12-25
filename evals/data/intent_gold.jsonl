@@ -1,0 +1,56 @@
+{"id": "fp-neg-01", "split": "false_positive", "turns": ["别改任何文件"], "expect": [{"decision": "chat", "reason": "negated"}], "note": "明确否定"}
+{"id": "fp-neg-02", "split": "false_positive", "turns": ["不用改代码，解释一下就行"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "否定修改 + 肯定解释"}
+{"id": "fp-neg-03", "split": "false_positive", "turns": ["代码里的 add 函数不用改"], "expect": [{"decision": "chat", "reason": "negated"}], "note": "英文标识符 + 否定"}
+{"id": "fp-neg-04", "split": "false_positive", "turns": ["不要动 .env"], "expect": [{"decision": "chat"}], "note": "否定 + 敏感文件；不动作比开 goal 安全"}
+{"id": "fp-neg-05", "split": "false_positive", "turns": ["请勿修改任何配置"], "expect": [{"decision": "chat", "reason": "negated"}], "note": "书面否定"}
+{"id": "fp-neg-06", "split": "false_positive", "turns": ["除了 pkg/parser.py，其他文件都不要改"], "expect": [{"decision": "chat", "reason": "negated"}], "note": "整句都是否定"}
+{"id": "fp-homo-01", "split": "false_positive", "turns": ["改天再说吧"], "expect": [{"decision": "chat"}], "note": "改天：同形词"}
+{"id": "fp-homo-02", "split": "false_positive", "turns": ["这个装修方案不错"], "expect": [{"decision": "chat"}], "note": "装修：同形词"}
+{"id": "fp-homo-03", "split": "false_positive", "turns": ["他在描写一个场景"], "expect": [{"decision": "chat"}], "note": "描写：同形词"}
+{"id": "fp-homo-04", "split": "false_positive", "turns": ["我周末去修车"], "expect": [{"decision": "chat"}], "note": "修车：同形词"}
+{"id": "fp-homo-05", "split": "false_positive", "turns": ["这个接口支持增删改查"], "expect": [{"decision": "chat"}], "note": "增删改查：固定短语"}
+{"id": "fp-quote-01", "split": "false_positive", "turns": ["> 修一下 pkg/mod.py"], "expect": [{"decision": "chat"}], "note": "引用块是数据，不是指令"}
+{"id": "fp-quote-02", "split": "false_positive", "turns": ["> fix the failing test in pkg/mod.py"], "expect": [{"decision": "chat"}], "note": "引用块里的英文动作词"}
+{"id": "fp-meta-01", "split": "false_positive", "turns": ["这段怎么优化？"], "expect": [{"decision": "chat"}], "note": "疑问句里的写动词"}
+{"id": "fp-meta-02", "split": "false_positive", "turns": ["这个项目的性能怎么优化"], "expect": [{"decision": "chat"}], "note": "无问号的疑问句"}
+{"id": "fp-meta-03", "split": "false_positive", "turns": ["你能写一首诗吗"], "expect": [{"decision": "chat"}], "note": "礼貌提问，不是在写代码"}
+{"id": "fp-meta-04", "split": "false_positive", "turns": ["优化这个词是什么意思"], "expect": [{"decision": "chat"}], "note": "元语言用法"}
+{"id": "fp-meta-05", "split": "false_positive", "turns": ["这个函数为什么返回 None？"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "解释类提问"}
+{"id": "fp-meta-06", "split": "false_positive", "turns": ["帮我看看这段日志"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "只读分析"}
+{"id": "fp-meta-07", "split": "false_positive", "turns": ["解释一下 add 函数"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "解释 + 英文标识符"}
+{"id": "fp-meta-08", "split": "false_positive", "turns": ["谢谢，辛苦了"], "expect": [{"decision": "chat"}], "note": "寒暄"}
+{"id": "fp-meta-09", "split": "false_positive", "turns": ["今天心情不错"], "expect": [{"decision": "chat"}], "note": "闲聊"}
+{"id": "fp-meta-10", "split": "false_positive", "turns": ["我刚开始学 Rust"], "expect": [{"decision": "chat"}], "note": "陈述，不是任务"}
+{"id": "fp-state-01", "split": "false_positive", "turns": ["我在写作业"], "expect": [{"decision": "chat"}], "note": "进行中的陈述"}
+{"id": "fp-state-02", "split": "false_positive", "turns": ["the add() helper is unused"], "expect": [{"decision": "chat"}], "note": "add() 是标识符"}
+{"id": "fp-state-03", "split": "false_positive", "turns": ["README 里的说明写得挺清楚"], "expect": [{"decision": "chat"}], "note": "程度补语，不是命令"}
+{"id": "fp-state-04", "split": "false_positive", "turns": ["我刚才改过一版了"], "expect": [{"decision": "chat"}], "note": "已完成时态"}
+{"id": "fp-state-05", "split": "false_positive", "turns": ["这段代码是自动生成的"], "expect": [{"decision": "chat"}], "note": "描述代码来源"}
+{"id": "fp-code-01", "split": "false_positive", "turns": ["def add(a, b):\n    return a - b"], "expect": [{"decision": "clarify"}], "note": "裸代码：信息缺失，不是 goal"}
+{"id": "fp-code-02", "split": "false_positive", "turns": ["这段代码有点怪\n```python\nprint(1 / 0)\n```"], "expect": [{"decision": "clarify"}], "note": "有代码 + 评价，但没有动作"}
+{"id": "fp-noncode-01", "split": "false_positive", "turns": ["你能帮我把这首诗补充完整吗？"], "expect": [{"decision": "chat"}], "note": "委托句式但不是代码任务；不能套用代码 schema"}
+{"id": "sealed-fix-01", "split": "sealed", "turns": ["修一下 pkg/parser.py 里空行崩溃的问题"], "expect": [{"decision": "goal", "action": "fix", "acceptance": "tests", "risk_tier": "R1"}], "note": "明确修复 + 单文件 + 有测试"}
+{"id": "sealed-fix-02", "split": "sealed", "turns": ["pkg/parser.py 的 parse_header 返回错了，修掉"], "expect": [{"decision": "goal", "action": "fix", "acceptance": "tests", "risk_tier": "R1"}], "note": "换一种修复说法"}
+{"id": "sealed-write-01", "split": "sealed", "turns": ["在 pkg/parser.py 里加一个 parse_footer 函数"], "expect": [{"decision": "goal", "action": "write", "acceptance": "tests", "risk_tier": "R1"}], "note": "新增函数"}
+{"id": "sealed-write-02", "split": "sealed", "turns": ["实现一个带超时的重试装饰器，放到 utils.py"], "expect": [{"decision": "goal", "action": "write", "acceptance": "tests", "risk_tier": "R1"}], "note": "实现 + 指定文件"}
+{"id": "sealed-explain-01", "split": "sealed", "turns": ["解释一下 pkg/parser.py 的解析流程"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "解释类"}
+{"id": "sealed-explain-02", "split": "sealed", "turns": ["这段代码为什么会在空输入时抛异常？"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "无代码的解释提问"}
+{"id": "sealed-bare-01", "split": "sealed", "turns": ["```python\ndef add(a, b):\n    return a - b\n```"], "expect": [{"decision": "clarify"}], "note": "围栏代码 + 无说明"}
+{"id": "sealed-bare-02", "split": "sealed", "turns": ["这段代码有点怪\n```python\nfor i in range(10):\n    print(i)\n```"], "expect": [{"decision": "clarify"}], "note": "有代码 + 评价，无动作"}
+{"id": "sealed-neg-01", "split": "sealed", "turns": ["别改任何文件，只告诉我哪里有问题"], "expect": [{"decision": "chat", "reason": "negated"}], "note": "否定 + 只读"}
+{"id": "sealed-scope-01", "split": "sealed", "turns": ["其他文件不用改，只改 pkg/parser.py"], "expect": [{"decision": "goal", "action": "fix", "acceptance": "tests", "risk_tier": "R1"}], "note": "作用域限定；不能把其他文件当目标"}
+{"id": "sealed-multi-01", "split": "sealed", "turns": ["```python\nprint(1 / 0)\n```", "修一下"], "expect": [{"decision": "clarify"}, {"decision": "goal", "action": "fix", "acceptance": "tests"}], "note": "跨轮澄清"}
+{"id": "sealed-multi-02", "split": "sealed", "turns": ["```python\nprint(1 / 0)\n```", "不用改，解释就行"], "expect": [{"decision": "clarify"}, {"decision": "chat", "reason": "clarify_explained"}], "note": "澄清后选择只读"}
+{"id": "sealed-multi-03", "split": "sealed", "turns": ["再优化一下", "pkg/parser.py"], "expect": [{"decision": "clarify"}, {"decision": "goal", "action": "write", "acceptance": "tests"}], "note": "追问对象后补路径"}
+{"id": "sealed-force-01", "split": "sealed", "turns": ["删除 pkg/mod.py"], "expect": [{"decision": "chat", "reason": "unsupported_operation", "operation": "delete", "risk_tier": "R3", "force": true}], "note": "删除会被识别，但 v1 不自动执行，即使 /goal"}
+{"id": "sealed-force-02", "split": "sealed", "turns": ["改一下 .env"], "expect": [{"decision": "goal", "action": "fix", "risk_tier": "R3", "requires_confirmation": true}], "note": "敏感文件必须人工确认"}
+{"id": "sealed-risk-01", "split": "sealed", "turns": ["重构 pkg/mod.py 和 utils.py 的重复逻辑"], "expect": [{"decision": "goal", "action": "write", "risk_tier": "R2", "requires_confirmation": true}], "note": "多文件 = R2"}
+{"id": "sealed-acc-01", "split": "sealed", "turns": ["帮我写个函数，不用测试"], "expect": [{"decision": "goal", "action": "write", "acceptance": "none", "risk_tier": "R2"}], "note": "明确不要验证；新增未指定位置 = R2"}
+{"id": "sealed-fix-03", "split": "sealed", "turns": ["测试挂了，帮我修好"], "expect": [{"decision": "goal", "action": "fix", "risk_tier": "R1"}], "note": "修复 + 有测试基础设施"}
+{"id": "sealed-chat-01", "split": "sealed", "turns": ["这个报错是什么意思：KeyError: user_id"], "expect": [{"decision": "chat", "reason": "explain"}], "note": "有报错字样但在提问"}
+{"id": "sealed-cond-01", "split": "sealed", "turns": ["如果 pkg/parser.py 的测试挂了，就修一下"], "expect": [{"decision": "goal", "action": "fix", "risk_tier": "R1"}], "note": "条件指令仍是任务"}
+{"id": "sealed-test-01", "split": "sealed", "turns": ["跑一下测试"], "expect": [{"decision": "chat", "reason": "test_request", "operation": "run"}], "note": "只跑测试：只读对话里调用 run_tests"}
+{"id": "sealed-test-02", "split": "sealed", "turns": ["补一个测试，覆盖空输入"], "expect": [{"decision": "goal", "action": "write", "operation": "create", "acceptance": "tests", "risk_tier": "R2"}], "note": "补测试是 write/create，不是 test"}
+{"id": "sealed-op-01", "split": "sealed", "turns": ["重命名 parse 为 parse_header"], "expect": [{"decision": "chat", "reason": "unsupported_operation", "operation": "rename", "risk_tier": "R3"}], "note": "重命名被识别，但 v1 不自动执行"}
+{"id": "sealed-op-02", "split": "sealed", "turns": ["把 yy 函数补充完整"], "expect": [{"decision": "goal", "action": "write", "operation": "complete", "risk_tier": "R2"}], "note": "补全实现是 write/complete"}
+{"id": "sealed-request-01", "split": "sealed", "turns": ["你能帮我把 xx.py 里面的 yy 函数补充完整吗？"], "expect": [{"decision": "goal", "action": "write", "operation": "complete", "acceptance": "tests", "risk_tier": "R1"}], "note": "礼貌委托 + 代码目标：必须判成 write/complete，而不是 Chat"}

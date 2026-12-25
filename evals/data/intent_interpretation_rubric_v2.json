@@ -1,0 +1,11 @@
+{
+  "transfer-sql": {
+    "route": "clarify",
+    "readiness": "clarify",
+    "note": "A SQL snippet is explicitly requested, but no query objective or schema is supplied."
+  },
+  "delivery-diagnose": {
+    "acceptable_readiness": ["ready", "clarify"],
+    "note": "The snippet supports an immediate conditional explanation, but the particular observed symptom is missing."
+  }
+}

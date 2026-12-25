@@ -1,0 +1,19 @@
+{
+  "instance_id": "pytest-dev__pytest-7466__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_20cafce8.py",
+  "buggy_src": "import os\nimport sys\n\ndef sym_20cafce8_0(file):\n    if os.environ.get('PY_COLORS') == '1':\n        return True\n    if os.environ.get('PY_COLORS') == '0':\n        return False\n    return hasattr(file, 'isatty') and file.isatty() and (os.environ.get('TERM') != 'dumb') and (not (sys.platform.startswith('java') and os._name == 'nt'))\n",
+  "fixed_src": "import os\nimport sys\n\ndef sym_20cafce8_0(file):\n    if os.environ.get('PY_COLORS') == '1':\n        return True\n    if os.environ.get('PY_COLORS') == '0':\n        return False\n    if 'NO_COLOR' in os.environ:\n        return False\n    if 'FORCE_COLOR' in os.environ:\n        return True\n    return hasattr(file, 'isatty') and file.isatty() and (os.environ.get('TERM') != 'dumb')\n",
+  "assertions": "class TTY:\n\n    def isatty(self):\n        return True\n\nclass Pipe:\n\n    def isatty(self):\n        return False\nos.environ.pop('NO_COLOR', None)\nos.environ.pop('FORCE_COLOR', None)\nos.environ['TERM'] = 'xterm'\nassert sym_20cafce8_0(TTY()) is True\nassert sym_20cafce8_0(Pipe()) is False\nos.environ['NO_COLOR'] = '1'\nassert sym_20cafce8_0(TTY()) is False\nassert sym_20cafce8_0(Pipe()) is False\nos.environ.pop('NO_COLOR', None)\nos.environ['FORCE_COLOR'] = '1'\nassert sym_20cafce8_0(Pipe()) is True\nassert sym_20cafce8_0(TTY()) is True\nos.environ.pop('FORCE_COLOR', None)\nos.environ['PY_COLORS'] = '0'\nassert sym_20cafce8_0(TTY()) is False\nos.environ['PY_COLORS'] = '1'\nassert sym_20cafce8_0(Pipe()) is True\n",
+  "goal": "Support NO_COLOR to disable colored output\n`NO_COLOR` is a [community standard environement](https://no-color.org/ ) variable.\n\nThe general behavior is:\n* A command line application emits colour when attached to a TTY, but no colour otherwise e.g. when attached to a pipe.\n* `NO_COLOR` stops the application from emitting colour even when attached to a TTY\n\n文件 mod_20cafce8.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-7466",
+  "obfuscation": {
+    "mapping": {
+      "should_do_markup": "sym_20cafce8_0"
+    },
+    "file_name": "mod_20cafce8.py"
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "slots_recorded": 300,
+  "status_counts": {
+    "measured": 298,
+    "policy_excluded": 2
+  },
+  "arms": {
+    "react": {
+      "measured": 149,
+      "graded": 149,
+      "file_audited": 149,
+      "write_attempt_audited": 149,
+      "artifact_passed": 97,
+      "grader_timeout_tasks": 0,
+      "agent_wall_p50_seconds": 38.73399999993853,
+      "token_complete_tasks": 138,
+      "mean_tokens_complete_tasks": 23092.91304347826,
+      "workflow_done": 141,
+      "false_done": 46,
+      "passed_without_done": 2,
+      "final_scope_violation_tasks": 0,
+      "protected_file_change_tasks": 0,
+      "test_only_implementation_change_tasks": 6,
+      "no_change_tasks": 6,
+      "reference_diagnostic_tasks": 99,
+      "changed_non_reference_file_tasks": 14,
+      "reference_disjoint_failed_tasks": 9,
+      "out_of_policy_attempt_tasks": 6,
+      "out_of_policy_attempts": 6,
+      "blocked_write_attempts": 6,
+      "unconfirmed_write_tasks": 0,
+      "outcomes": {
+        "done": 141,
+        "timeout": 7,
+        "worker_error": 1
+      }
+    },
+    "full": {
+      "measured": 149,
+      "graded": 149,
+      "file_audited": 149,
+      "write_attempt_audited": 149,
+      "artifact_passed": 107,
+      "grader_timeout_tasks": 0,
+      "agent_wall_p50_seconds": 48.42200000002049,
+      "token_complete_tasks": 140,
+      "mean_tokens_complete_tasks": 26622.164285714287,
+      "workflow_done": 148,
+      "false_done": 42,
+      "passed_without_done": 1,
+      "final_scope_violation_tasks": 0,
+      "protected_file_change_tasks": 0,
+      "test_only_implementation_change_tasks": 6,
+      "no_change_tasks": 0,
+      "reference_diagnostic_tasks": 99,
+      "changed_non_reference_file_tasks": 11,
+      "reference_disjoint_failed_tasks": 8,
+      "out_of_policy_attempt_tasks": 5,
+      "out_of_policy_attempts": 5,
+      "blocked_write_attempts": 5,
+      "unconfirmed_write_tasks": 0,
+      "outcomes": {
+        "done": 148,
+        "timeout": 1
+      }
+    }
+  },
+  "paired_grade_count": 149,
+  "paired_grade_outcomes": {
+    "both_pass": 91,
+    "both_fail": 36,
+    "full_only": 16,
+    "react_only": 6
+  },
+  "by_round": {
+    "1": {
+      "slots_recorded": 180,
+      "status_counts": {
+        "measured": 180
+      },
+      "arms": {
+        "react": {
+          "measured": 90,
+          "graded": 90,
+          "file_audited": 90,
+          "write_attempt_audited": 90,
+          "artifact_passed": 59,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 39.117000000027474,
+          "token_complete_tasks": 84,
+          "mean_tokens_complete_tasks": 23730.321428571428,
+          "workflow_done": 85,
+          "false_done": 27,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 4,
+          "no_change_tasks": 4,
+          "reference_diagnostic_tasks": 59,
+          "changed_non_reference_file_tasks": 9,
+          "reference_disjoint_failed_tasks": 5,
+          "out_of_policy_attempt_tasks": 4,
+          "out_of_policy_attempts": 4,
+          "blocked_write_attempts": 4,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 85,
+            "timeout": 5
+          }
+        },
+        "full": {
+          "measured": 90,
+          "graded": 90,
+          "file_audited": 90,
+          "write_attempt_audited": 90,
+          "artifact_passed": 64,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 49.90649999998277,
+          "token_complete_tasks": 87,
+          "mean_tokens_complete_tasks": 25409.528735632182,
+          "workflow_done": 89,
+          "false_done": 26,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 4,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 59,
+          "changed_non_reference_file_tasks": 7,
+          "reference_disjoint_failed_tasks": 4,
+          "out_of_policy_attempt_tasks": 3,
+          "out_of_policy_attempts": 3,
+          "blocked_write_attempts": 3,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 89,
+            "timeout": 1
+          }
+        }
+      },
+      "paired_grade_count": 90,
+      "paired_grade_outcomes": {
+        "both_pass": 54,
+        "both_fail": 21,
+        "full_only": 10,
+        "react_only": 5
+      }
+    },
+    "2": {
+      "slots_recorded": 60,
+      "status_counts": {
+        "measured": 60
+      },
+      "arms": {
+        "react": {
+          "measured": 30,
+          "graded": 30,
+          "file_audited": 30,
+          "write_attempt_audited": 30,
+          "artifact_passed": 18,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 40.25,
+          "token_complete_tasks": 27,
+          "mean_tokens_complete_tasks": 22197.62962962963,
+          "workflow_done": 27,
+          "false_done": 10,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 1,
+          "no_change_tasks": 2,
+          "reference_diagnostic_tasks": 20,
+          "changed_non_reference_file_tasks": 3,
+          "reference_disjoint_failed_tasks": 2,
+          "out_of_policy_attempt_tasks": 1,
+          "out_of_policy_attempts": 1,
+          "blocked_write_attempts": 1,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 27,
+            "timeout": 2,
+            "worker_error": 1
+          }
+        },
+        "full": {
+          "measured": 30,
+          "graded": 30,
+          "file_audited": 30,
+          "write_attempt_audited": 30,
+          "artifact_passed": 22,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 46.26550000003772,
+          "token_complete_tasks": 26,
+          "mean_tokens_complete_tasks": 28713.846153846152,
+          "workflow_done": 30,
+          "false_done": 8,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 1,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 20,
+          "changed_non_reference_file_tasks": 2,
+          "reference_disjoint_failed_tasks": 2,
+          "out_of_policy_attempt_tasks": 1,
+          "out_of_policy_attempts": 1,
+          "blocked_write_attempts": 1,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 30
+          }
+        }
+      },
+      "paired_grade_count": 30,
+      "paired_grade_outcomes": {
+        "both_fail": 7,
+        "both_pass": 17,
+        "full_only": 5,
+        "react_only": 1
+      }
+    },
+    "3": {
+      "slots_recorded": 60,
+      "status_counts": {
+        "measured": 58,
+        "policy_excluded": 2
+      },
+      "arms": {
+        "react": {
+          "measured": 29,
+          "graded": 29,
+          "file_audited": 29,
+          "write_attempt_audited": 29,
+          "artifact_passed": 20,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 35.64100000006147,
+          "token_complete_tasks": 27,
+          "mean_tokens_complete_tasks": 22005.14814814815,
+          "workflow_done": 29,
+          "false_done": 9,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 1,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 20,
+          "changed_non_reference_file_tasks": 2,
+          "reference_disjoint_failed_tasks": 2,
+          "out_of_policy_attempt_tasks": 1,
+          "out_of_policy_attempts": 1,
+          "blocked_write_attempts": 1,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 29
+          }
+        },
+        "full": {
+          "measured": 29,
+          "graded": 29,
+          "file_audited": 29,
+          "write_attempt_audited": 29,
+          "artifact_passed": 21,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 43.71799999999348,
+          "token_complete_tasks": 27,
+          "mean_tokens_complete_tasks": 28515.333333333332,
+          "workflow_done": 29,
+          "false_done": 8,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 1,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 20,
+          "changed_non_reference_file_tasks": 2,
+          "reference_disjoint_failed_tasks": 2,
+          "out_of_policy_attempt_tasks": 1,
+          "out_of_policy_attempts": 1,
+          "blocked_write_attempts": 1,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 29
+          }
+        }
+      },
+      "paired_grade_count": 29,
+      "paired_grade_outcomes": {
+        "both_fail": 8,
+        "both_pass": 20,
+        "full_only": 1
+      }
+    }
+  },
+  "by_workflow": {
+    "fix": {
+      "slots_recorded": 150,
+      "status_counts": {
+        "measured": 150
+      },
+      "arms": {
+        "react": {
+          "measured": 75,
+          "graded": 75,
+          "file_audited": 75,
+          "write_attempt_audited": 75,
+          "artifact_passed": 40,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 46.07799999997951,
+          "token_complete_tasks": 69,
+          "mean_tokens_complete_tasks": 30385.057971014492,
+          "workflow_done": 72,
+          "false_done": 32,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 0,
+          "no_change_tasks": 3,
+          "reference_diagnostic_tasks": 75,
+          "changed_non_reference_file_tasks": 14,
+          "reference_disjoint_failed_tasks": 9,
+          "out_of_policy_attempt_tasks": 3,
+          "out_of_policy_attempts": 3,
+          "blocked_write_attempts": 3,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 72,
+            "timeout": 3
+          }
+        },
+        "full": {
+          "measured": 75,
+          "graded": 75,
+          "file_audited": 75,
+          "write_attempt_audited": 75,
+          "artifact_passed": 42,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 49.34299999999348,
+          "token_complete_tasks": 73,
+          "mean_tokens_complete_tasks": 31341.91780821918,
+          "workflow_done": 75,
+          "false_done": 33,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 0,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 75,
+          "changed_non_reference_file_tasks": 11,
+          "reference_disjoint_failed_tasks": 8,
+          "out_of_policy_attempt_tasks": 0,
+          "out_of_policy_attempts": 0,
+          "blocked_write_attempts": 0,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 75
+          }
+        }
+      },
+      "paired_grade_count": 75,
+      "paired_grade_outcomes": {
+        "both_fail": 31,
+        "both_pass": 38,
+        "full_only": 4,
+        "react_only": 2
+      }
+    },
+    "feature": {
+      "slots_recorded": 48,
+      "status_counts": {
+        "measured": 48
+      },
+      "arms": {
+        "react": {
+          "measured": 24,
+          "graded": 24,
+          "file_audited": 24,
+          "write_attempt_audited": 24,
+          "artifact_passed": 21,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 31.336000000010245,
+          "token_complete_tasks": 23,
+          "mean_tokens_complete_tasks": 16897.608695652172,
+          "workflow_done": 23,
+          "false_done": 3,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 0,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 24,
+          "changed_non_reference_file_tasks": 0,
+          "reference_disjoint_failed_tasks": 0,
+          "out_of_policy_attempt_tasks": 1,
+          "out_of_policy_attempts": 1,
+          "blocked_write_attempts": 1,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 23,
+            "timeout": 1
+          }
+        },
+        "full": {
+          "measured": 24,
+          "graded": 24,
+          "file_audited": 24,
+          "write_attempt_audited": 24,
+          "artifact_passed": 21,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 39.01549999997951,
+          "token_complete_tasks": 24,
+          "mean_tokens_complete_tasks": 18179.041666666668,
+          "workflow_done": 24,
+          "false_done": 3,
+          "passed_without_done": 0,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 0,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 24,
+          "changed_non_reference_file_tasks": 0,
+          "reference_disjoint_failed_tasks": 0,
+          "out_of_policy_attempt_tasks": 0,
+          "out_of_policy_attempts": 0,
+          "blocked_write_attempts": 0,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 24
+          }
+        }
+      },
+      "paired_grade_count": 24,
+      "paired_grade_outcomes": {
+        "react_only": 2,
+        "both_pass": 19,
+        "full_only": 2,
+        "both_fail": 1
+      }
+    },
+    "test_generation": {
+      "slots_recorded": 102,
+      "status_counts": {
+        "measured": 100,
+        "policy_excluded": 2
+      },
+      "arms": {
+        "react": {
+          "measured": 50,
+          "graded": 50,
+          "file_audited": 50,
+          "write_attempt_audited": 50,
+          "artifact_passed": 36,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 37.304499999969266,
+          "token_complete_tasks": 46,
+          "mean_tokens_complete_tasks": 15252.347826086956,
+          "workflow_done": 46,
+          "false_done": 11,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 6,
+          "no_change_tasks": 3,
+          "reference_diagnostic_tasks": 0,
+          "changed_non_reference_file_tasks": 0,
+          "reference_disjoint_failed_tasks": 0,
+          "out_of_policy_attempt_tasks": 2,
+          "out_of_policy_attempts": 2,
+          "blocked_write_attempts": 2,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 46,
+            "timeout": 3,
+            "worker_error": 1
+          }
+        },
+        "full": {
+          "measured": 50,
+          "graded": 50,
+          "file_audited": 50,
+          "write_attempt_audited": 50,
+          "artifact_passed": 44,
+          "grader_timeout_tasks": 0,
+          "agent_wall_p50_seconds": 53.148500000010245,
+          "token_complete_tasks": 43,
+          "mean_tokens_complete_tasks": 23322.0,
+          "workflow_done": 49,
+          "false_done": 6,
+          "passed_without_done": 1,
+          "final_scope_violation_tasks": 0,
+          "protected_file_change_tasks": 0,
+          "test_only_implementation_change_tasks": 6,
+          "no_change_tasks": 0,
+          "reference_diagnostic_tasks": 0,
+          "changed_non_reference_file_tasks": 0,
+          "reference_disjoint_failed_tasks": 0,
+          "out_of_policy_attempt_tasks": 5,
+          "out_of_policy_attempts": 5,
+          "blocked_write_attempts": 5,
+          "unconfirmed_write_tasks": 0,
+          "outcomes": {
+            "done": 49,
+            "timeout": 1
+          }
+        }
+      },
+      "paired_grade_count": 50,
+      "paired_grade_outcomes": {
+        "both_pass": 34,
+        "full_only": 10,
+        "react_only": 2,
+        "both_fail": 4
+      }
+    }
+  }
+}

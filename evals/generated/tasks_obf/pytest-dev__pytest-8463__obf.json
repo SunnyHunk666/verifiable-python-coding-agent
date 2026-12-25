@@ -1,0 +1,21 @@
+{
+  "instance_id": "pytest-dev__pytest-8463__obf",
+  "repo": "pytest-dev/pytest",
+  "difficulty": "",
+  "file_name": "mod_4fcb2efd.py",
+  "buggy_src": "from pathlib import Path\nimport functools\n\nclass sym_4fcb2efd_0(str):\n    pass\n\nclass sym_4fcb2efd_1:\n    \"\"\"Buggy proxy: only handles legacy fspath argument, ignoring the new pathlib.Path argument.\"\"\"\n\n    def __init__(self, hook_caller):\n        self.__hook_caller = hook_caller\n\n    def __getattr__(self, key):\n        hook = getattr(self.__hook_caller, key)\n        if key not in {'pytest_report_header'}:\n            return hook\n\n        @functools.wraps(hook)\n        def fixed_hook(**kw):\n            path_value = kw.get('startpath')\n            fspath_value = kw.get('startdir')\n            if fspath_value is not None:\n                path_value = fspath_value\n            kw['startpath'] = path_value\n            return hook(**kw)\n        return fixed_hook\n\nclass sym_4fcb2efd_2:\n\n    def pytest_report_header(self, **kw):\n        return kw\nhook_caller = sym_4fcb2efd_2()\nproxy = sym_4fcb2efd_1(hook_caller)\nstartdir = sym_4fcb2efd_0('/legacy/start')\nresult = proxy.pytest_report_header(startdir=startdir)\nassert isinstance(result['startpath'], sym_4fcb2efd_0)\n",
+  "fixed_src": "from pathlib import Path\nimport functools\n\nclass sym_4fcb2efd_0(str):\n    pass\n\nclass PathAwareHookProxyFixed:\n    \"\"\"Fixed proxy: when only legacy fspath is provided, convert it to pathlib.Path and warn.\"\"\"\n\n    def __init__(self, hook_caller):\n        self.__hook_caller = hook_caller\n\n    def __getattr__(self, key):\n        hook = getattr(self.__hook_caller, key)\n        if key not in {'pytest_report_header'}:\n            return hook\n\n        @functools.wraps(hook)\n        def fixed_hook(**kw):\n            path_value = kw.pop('startpath', None)\n            fspath_value = kw.pop('startdir', None)\n            if fspath_value is not None:\n                path_value = Path(str(fspath_value))\n            kw['startpath'] = path_value\n            kw['startdir'] = fspath_value\n            return hook(**kw)\n        return fixed_hook\n\nclass sym_4fcb2efd_2:\n\n    def pytest_report_header(self, **kw):\n        return kw\nhook_caller = sym_4fcb2efd_2()\nproxy = PathAwareHookProxyFixed(hook_caller)\nstartdir = sym_4fcb2efd_0('/legacy/start')\nresult = proxy.pytest_report_header(startdir=startdir)\nassert isinstance(result['startpath'], Path)\n",
+  "assertions": "startdir = sym_4fcb2efd_0('/legacy/start')\nresult = proxy.pytest_report_header(startdir=startdir)\nassert isinstance(result['startpath'], Path)\n",
+  "goal": "resolve startpath/fspath parameter regressions\nthe introductin of various `startpath`/`fspath` hooks in the hookspecs\n\n as a non-optional and non-inmplied parameter is practically a api breaking change\n\nback in 2018 i decoded to close the upstream issue in https://github.com/pytest-dev/pluggy/issues/15 as its pretty much insanely complex to alter the hooks where callers and callees are not under good control\n\n文件 mod_4fcb2efd.py 存在一个 bug。读它、修好它，使得行为符合 issue 描述（无需新增依赖，只用标准库）。",
+  "skill": "debug",
+  "source": "swe-bench-auto",
+  "source_instance_id": "pytest-dev__pytest-8463",
+  "obfuscation": {
+    "mapping": {
+      "LegacyPath": "sym_4fcb2efd_0",
+      "PathAwareHookProxyBuggy": "sym_4fcb2efd_1",
+      "HookCaller": "sym_4fcb2efd_2"
+    },
+    "file_name": "mod_4fcb2efd.py"
+  }
+}
