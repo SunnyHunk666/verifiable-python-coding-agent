@@ -332,7 +332,7 @@ def verify_changes(
             但即将改的文件，或者想在还没动过任何东西时先跑一遍基线。
         full_when_no_paths: paths 为空且改动文件也在定向范围外时，跑全量命令
             而不是定向命令。**这是 run_tests 中途调用的默认行为** —— 理由见
-            tools/run_tests.py「为什么留空是跑全套」：修 bug 时测试文件通常
+            tools/verification/run_tests.py「为什么留空是跑全套」：修 bug 时测试文件通常
             没有改动，定向命令会收不到测试并以退出码 5 假绿。
             提交前验证保持 False（要快、要 fail-fast）。
 
@@ -354,7 +354,7 @@ def verify_changes(
 
     if full_when_no_paths:
         # 全量模式：用「语法/编译检查 + 整个测试套件」，不按改动文件定向。
-        # 理由见 tools/run_tests.py「为什么留空是跑全套」—— 修 bug 时测试
+        # 理由见 tools/verification/run_tests.py「为什么留空是跑全套」—— 修 bug 时测试
         # 文件通常没有改动，定向命令收不到测试、退出码 5，会被当假绿。
         try:
             commands, reason = _suite_commands(root, report.changed), ""
@@ -496,7 +496,7 @@ def _subprocess_runner(cmd: str, cwd: str, timeout: int, *, observe_pytest=False
     import os
     import shutil
     import sys
-    from tools.pytest_capture import command_result, instrument
+    from tools.verification.pytest_capture import command_result, instrument
     argv = shlex.split(cmd)
     python_check = bool(argv) and argv[0] in ("python", "python3")
     if python_check:

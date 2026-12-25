@@ -12,8 +12,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from tools.docker_runtime import local_image_id, require_local_docker
-from tools.script_sandbox import ProjectRuntimeProfile
+from tools.execution.docker_runtime import local_image_id, require_local_docker
+from tools.execution.script_sandbox import ProjectRuntimeProfile
 
 
 @dataclass(frozen=True)

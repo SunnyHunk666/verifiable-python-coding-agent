@@ -8,7 +8,7 @@ from agent.runtime.goal_state import GoalState
 from agent.verification.test_conflict import TEST_ONLY_GUIDANCE, is_test_only_plan
 from core.context import RuntimeContext
 from tools.executor import ToolCall, ToolResult
-from tools.run_tests import VerifyLedger
+from tools.verification.run_tests import VerifyLedger
 
 
 def make_tool_result_hook(
@@ -23,7 +23,7 @@ def make_tool_result_hook(
         """Optional, bounded evidence after the final green suite and receipts."""
         import time
         from agent.verification.test_quality import QUALITY_SECONDS, quality_tasks, record_quality
-        from tools.run_tests import RUN_TESTS_TIMEOUT
+        from tools.verification.run_tests import RUN_TESTS_TIMEOUT
         if not quality_tasks(goal.spec):
             return
         if call.name == "run_tests":
@@ -98,7 +98,7 @@ def make_tool_result_hook(
         if (goal.active and not result.is_error and call.name in ("write", "edit")
                 and getattr(goal.spec, "acceptance", None) == "buggy_regression"
                 and get_runtime_context().get("pytest_output_hints", True)):
-            from tools.pytest_output_hints import format_hints, output_hints
+            from tools.verification.pytest_output_hints import format_hints, output_hints
 
             hints = output_hints(goal.spec.workspace_root, [call.arguments["path"]])
             if hints:

@@ -8,7 +8,7 @@ import tempfile
 
 from tools.builtins.tool_def import PARALLEL_EXCLUSIVE, Tool, ToolOutput
 from tools.executor import MAX_CALL_TIMEOUT
-from tools.verification_cache import fingerprint
+from tools.verification.verification_cache import fingerprint
 
 
 @dataclass(frozen=True)

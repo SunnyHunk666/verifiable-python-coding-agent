@@ -134,7 +134,7 @@ def main():
     rows = []
     base = Path(__file__).resolve().parents[1]
     version = {name: sha256((base / name).read_bytes()).hexdigest() for name in
-               ("agent/verification/test_quality.py", "tools/mutation_analysis.py", "tools/pytest_quality_observer.py", "evals/quality_acceptance.py")}
+               ("agent/verification/test_quality.py", "tools/verification/mutation_analysis.py", "tools/verification/pytest_quality_observer.py", "evals/quality_acceptance.py")}
     with args.output.open("x", encoding="utf-8") as stream:
         for case in CASES[:args.limit]:
             for variant in ("weak", "strong"):

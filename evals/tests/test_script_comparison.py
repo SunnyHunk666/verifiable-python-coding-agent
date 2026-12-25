@@ -9,7 +9,7 @@ from evals.script_comparison import audit, grade, matches, public_task, summariz
 from evals.script_comparison_cases import CASES, PROTECTED
 from evals.script_comparison_worker import comparison_decision, configure_control
 from tools.executor import ToolCall
-from tools.verification_cache import fingerprint
+from tools.verification.verification_cache import fingerprint
 
 IMAGE = "sha256:" + "a" * 64
 

@@ -625,7 +625,7 @@ def test_repository_verification_reports_test_writes_outside_scope(tmp_path, des
 def test_registered_build_applies_only_to_current_verification(tmp_path, monkeypatch, exit_code, ordered_batch):
     from agent.create_agent import ToolCallNode, _build_agent
     from tools.executor import ToolCall
-    from tools.project_commands import ProjectBuild
+    from tools.execution.project_commands import ProjectBuild
     from evals.dev_acceptance import repository_runtime
 
     root = tmp_path / "repo"

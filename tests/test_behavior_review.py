@@ -7,9 +7,9 @@ import pytest
 from agent.contracts import PlanProgress, contract_id
 from agent.create_agent import _build_agent, goal_message
 from evals.dev_acceptance.repository_runtime import configure_repository_tools, repository_spec, seed_feedback
-from tools.behavior_review import behavior_inventory, compare_behaviors
+from tools.verification.behavior_review import behavior_inventory, compare_behaviors
 from tools.executor import ToolCall
-from tools.pytest_capture import ObservedResult, command_result, instrument
+from tools.verification.pytest_capture import ObservedResult, command_result, instrument
 from tools.workspace_policy import WorkspacePolicy
 
 

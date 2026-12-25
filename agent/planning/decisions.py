@@ -8,7 +8,7 @@ from typing import Any, Union
 from agent.safety.policy import DEFAULT_POLICY, RISK_R0, RISK_R1
 from agent.verification.requirement_evidence import RequirementCheck
 from intent.taxonomy import TaskPlan, action_label, operation_label
-from tools.script_sandbox import ProjectRuntimeProfile
+from tools.execution.script_sandbox import ProjectRuntimeProfile
 
 
 ACCEPT_TESTS = "tests"
@@ -58,7 +58,7 @@ class GoalSpec:
         if self.commit_policy not in ("default", "manual"):
             raise ValueError("Invalid commit policy")
         if self.required_behaviors:
-            from tools.behavior_review import XFAIL_BEHAVIORS
+            from tools.verification.behavior_review import XFAIL_BEHAVIORS
             if (self.acceptance != "buggy_regression" or not isinstance(self.required_behaviors, tuple)
                     or any(not isinstance(k, str) or k not in XFAIL_BEHAVIORS for k in self.required_behaviors)):
                 raise ValueError("Invalid required regression behaviors")

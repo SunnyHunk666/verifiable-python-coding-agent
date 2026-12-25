@@ -57,7 +57,7 @@ def static_delivery(case, root, content):
 
 def run_slot(case, slot, folder):
     from agent.verification.structured_pairs import _trial
-    from tools.implementation_evidence import compare_trials
+    from tools.verification.implementation_evidence import compare_trials
     folder.mkdir(parents=True,exist_ok=False)
     source=test_source(case,slot['variant'])
     public=case.public_files()

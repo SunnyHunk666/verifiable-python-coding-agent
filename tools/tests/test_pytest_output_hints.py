@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.pytest_output_hints import output_hints
+from tools.verification.pytest_output_hints import output_hints
 
 
 def source(options='"-rX"', patterns='"XPASS *test_example*", "*expected reason*"'):

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from agent.persistence.contract_identity import contract_id
 from agent.runtime.plan_progress import PlanProgress
-from tools.run_tests import VerifyLedger
+from tools.verification.run_tests import VerifyLedger
 
 
 def checkpoint_state(runtime) -> dict:

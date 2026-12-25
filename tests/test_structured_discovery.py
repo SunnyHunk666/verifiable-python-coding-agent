@@ -34,7 +34,7 @@ def test_unspecified_test_delivery_defaults_to_workspace(tmp_path):
     assert isinstance(chat, Chat) and chat.reason == "chat_code"
 
 
-@pytest.mark.parametrize("prefix", ["", "/goal "])
+@pytest.mark.parametrize("prefix", ["", "/goal ", "/goal\n"])
 def test_cli_launches_the_structured_goal(tmp_path, monkeypatch, prefix):
     from types import SimpleNamespace
 

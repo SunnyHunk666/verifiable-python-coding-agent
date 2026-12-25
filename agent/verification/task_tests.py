@@ -8,7 +8,7 @@ from agent.runtime.goal_state import GoalState
 from core.context import RuntimeContext
 from memory import MemoryManager
 from tools.builtins.tool_def import Tool
-from tools.run_tests import VerifyLedger, make_run_tests_tool
+from tools.verification.run_tests import VerifyLedger, make_run_tests_tool
 
 
 def make_task_run_tests_tool(
@@ -24,8 +24,8 @@ def make_task_run_tests_tool(
     def _run_current_tests(**kwargs):
         import time
         from agent.verification.completion_gate import public_reproduction_profile, requires_paired_tests
-        from tools.run_tests import RUN_TESTS_TIMEOUT
-        from tools.verification_cache import runtime_excludes
+        from tools.verification.run_tests import RUN_TESTS_TIMEOUT
+        from tools.verification.verification_cache import runtime_excludes
         from agent.verification.structured_pairs import requires_structured_pairs, final_stage, record_structured_pairs
 
         ctx = get_runtime_context()
@@ -71,7 +71,7 @@ def make_task_run_tests_tool(
             runner = bounded_runner
         elif deadline is not None:
             from core.request_budget import closeout_command_timeout
-            from tools.verify import _subprocess_runner
+            from tools.verification.verify import _subprocess_runner
 
             def bounded_local_runner(command, cwd, timeout):
                 return _subprocess_runner(command, cwd, closeout_command_timeout(timeout, deadline), observe_pytest=True)
@@ -95,12 +95,12 @@ def make_task_run_tests_tool(
                                  "side_effect_unknown": uncertain or result.metadata.get("side_effect_unknown", False)})
         if paired and result.metadata.get("verify_scope") == "full":
             paired_started = time.monotonic()
-            from tools.implementation_evidence import record_paired_tests
+            from tools.verification.implementation_evidence import record_paired_tests
             result = record_paired_tests(result, goal, ledger, ctx.get("paired_test_runner"), deadline, kwargs.get("force", False))
             if "paired_tests" in result.metadata:
                 result.metadata["paired_verification_duration_ms"] = round((time.monotonic() - paired_started) * 1000, 2)
         if reproduce and result.metadata.get("verify_scope") == "full":
-            from tools.reproduction_evidence import record_reproduction
+            from tools.verification.reproduction_evidence import record_reproduction
             result = record_reproduction(result, goal, ledger, ctx.get("public_reproduction_runner"), deadline, kwargs.get("force", False))
         if structured_pair and result.metadata.get("verify_scope") == "full":
             paired_started = time.monotonic()
@@ -118,9 +118,9 @@ def make_task_run_tests_tool(
                                 {**result.metadata, "requirement_evidence": evidence})
         if contracted and goal.spec.acceptance == "buggy_regression":
             from tools.builtins.tool_def import ToolOutput
-            from tools.pytest_output_hints import format_hints, output_hints
-            from tools.regression_evidence import observed_regression
-            from tools.run_tests import _parse_paths
+            from tools.verification.pytest_output_hints import format_hints, output_hints
+            from tools.verification.regression_evidence import observed_regression
+            from tools.verification.run_tests import _parse_paths
 
             files = [(Path(root) / p).resolve().relative_to(root).as_posix() for p in _parse_paths(kwargs["paths"])]
             probe = observed_regression(result.metadata, files)
@@ -129,7 +129,7 @@ def make_task_run_tests_tool(
             message = feedback.get(probe["status"], "Missing usable test-body evidence. Inspect collection and fixtures.")
             metadata = {**result.metadata, "buggy_regression": probe}
             if ctx.get("behavior_profile") and probe["status"] in ("call_failed", "all_passed"):
-                from tools.behavior_review import compare_behaviors, receipt_inventory
+                from tools.verification.behavior_review import compare_behaviors, receipt_inventory
                 seed = goal.progress.behavior_baseline or {"witnesses": {}, "files": []}
                 current = receipt_inventory(metadata)
                 if not set(seed["files"]).issubset(files):

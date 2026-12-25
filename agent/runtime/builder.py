@@ -6,6 +6,7 @@ from pathlib import Path
 
 from agent.runtime.agent_runtime import AgentRuntime
 from agent.runtime.chat_node import ChatNode
+from agent.runtime.conversation_memory import make_conversation_memory, make_memory_index_reader
 from agent.runtime.goal_completion import make_goal_complete_tool
 from agent.runtime.goal_state import GoalState
 from agent.runtime.system_prompt import build_system_prompt
@@ -13,10 +14,9 @@ from agent.runtime.tool_call_node import ToolCallNode
 from agent.runtime.tool_dispatch import configure_tool_dispatch
 from agent.runtime.tool_result_hooks import make_tool_result_hook
 from core.context import new_context
-from core.memory import ConversationMemory
 from core.node import Flow
 from memory import MemoryManager
-from memory.utils import _format_messages_for_archive, _make_memory_tools
+from memory.utils import _make_memory_tools
 from tools import get_tools, ToolExecutor
 from tools.git_tools import make_git_commit_tool
 
@@ -37,14 +37,10 @@ def _build_agent(cwd: Path, project_root: Path) -> AgentRuntime:
 
     final_system_prompt = build_system_prompt(cwd)
 
-    # 记忆索引不注入 system prompt，改为作为独立 system 消息动态注入
-    # 收益：system prompt 完全静态 → prompt cache 前缀永远命中
-    # 索引通过 ctx["_get_memory_index"] 传递，由 ChatNode 动态注入
-
     # ---- 验证账本：goal_complete 的判据来源 ----
     # 账本在 ctx 建立之后登记（见下面 new_context() 之后的赋值）。
     # 这里先建对象，避免 _build_agent 中途失败时留下半初始化状态。
-    from tools.run_tests import VerifyLedger
+    from tools.verification.run_tests import VerifyLedger
     ledger = VerifyLedger()
 
     # ---- goal 状态与工具执行器 ----
@@ -72,12 +68,12 @@ def _build_agent(cwd: Path, project_root: Path) -> AgentRuntime:
     from agent.verification.task_tests import make_task_run_tests_tool
     run_tests_tool = make_task_run_tests_tool(project_root, goal, ledger, lambda: ctx, memory_manager)
     from agent.runtime.script_runtime import make_run_project_tool
-    from tools.verification_cache import runtime_excludes
+    from tools.verification.verification_cache import runtime_excludes
     script_tool = make_run_project_tool(goal, ledger, lambda: ctx, lambda: runtime_excludes(ctx, memory_manager))
     executor.tools.append(run_tests_tool)
     executor.tool_map[run_tests_tool.name] = run_tests_tool
 
-    from tools.scratch import make_calculate_tool, make_scratch_check_tool
+    from tools.execution.scratch import make_calculate_tool, make_scratch_check_tool
     calculate_tool = make_calculate_tool()
     scratch_tool = make_scratch_check_tool(goal, ledger)
 
@@ -92,34 +88,7 @@ def _build_agent(cwd: Path, project_root: Path) -> AgentRuntime:
     executor.tool_map[ask_user_tool.name] = ask_user_tool
 
     # ---- 初始化短期对话记忆（带压缩回调） ----
-    def _on_compress(_conv, old_msgs):
-        """压缩时归档：① 压缩摘要 ② 被压缩的原文（跳过摘要消息）。
-
-        「跳过」方案：old_msgs 里可能混有上一次压缩产生的摘要消息
-        （role=system 且含「对话历史摘要：」标记），它已在上一轮
-        「上下文压缩归档」里单独存过，这里跳过，避免重复归档。
-        """
-        # ① 压缩摘要 — 由 ConversationMemory.compress() 里的 LLM 调用生成
-        llm_summary = getattr(_conv, "_summary", None) or ""
-        if llm_summary:
-            try:
-                memory_manager.archive_conversation(
-                    summary=f"## 上下文压缩归档\n\n{llm_summary}",
-                )
-            except Exception:
-                pass
-
-        # ② 被压缩的原文 — 复用 _format_messages_for_archive，跳过摘要消息
-        archive_text = _format_messages_for_archive(
-            old_msgs, "## 压缩前原文归档", skip_summary=True
-        )
-        if archive_text:
-            try:
-                memory_manager.archive_conversation(summary=archive_text)
-            except Exception:
-                pass
-
-    conv_mem = ConversationMemory(project_root, on_compress=_on_compress)
+    conv_mem = make_conversation_memory(project_root, memory_manager)
 
     # ---- 建立本次运行的上下文（ChatNode / ToolCallNode 显式持有它）----
     # new_context() 同时把兼容层 shared 指向这里 —— evals/examples 里
@@ -146,10 +115,10 @@ def _build_agent(cwd: Path, project_root: Path) -> AgentRuntime:
     )
     kept_tools, dropped_tools = apply_profile(_all_tools)
 
-    # 断网模式（评测专用，见 tools/offline.py）：出网工具连**选项**都不该给。
+    # 断网模式（评测专用，见 tools/execution/offline.py）：出网工具连**选项**都不该给。
     # 和档位裁剪走同一条路 —— executor 与 ctx["tools"] 必须同时生效，
     # 只摘一边就会出现「模型看得见却调不通」或「调得通但模型不知道」。
-    from tools.offline import OFFLINE_TOOLS, enabled as _offline_enabled
+    from tools.execution.offline import OFFLINE_TOOLS, enabled as _offline_enabled
     _offline = _offline_enabled()
     if _offline:
         _net_gone = [t for t in kept_tools if t.name in OFFLINE_TOOLS]
@@ -183,20 +152,8 @@ def _build_agent(cwd: Path, project_root: Path) -> AgentRuntime:
     # 账本登记在 clear() 之后 —— 见上面建 ledger 处的说明
     ctx["verify_ledger"] = ledger
     ctx["system_prompt"] = final_system_prompt
-    # 记忆索引 — 由 ChatNode 作为独立 system 消息注入到 system 之后，不并入 system prompt
-    # 这样可以保持 system prompt 完全静态，使 prompt cache 前缀永远命中
     ctx["max_index_entries"] = memory_manager.max_index_entries
-    def _get_memory_index() -> str:
-        """每次调用时重新读取 MEMORY.md，获取最新索引。"""
-        idx = memory_manager.load_index()
-        if not idx:
-            return "\n\n## 当前已有记忆\n\n（暂无）"
-        return (
-            f"\n\n## 当前已有记忆（索引，上限 {memory_manager.max_index_entries} 条）\n\n"
-            f"{idx}\n\n"
-            "用 memory_read(topic=\"name\") 读取具体内容。"
-        )
-    ctx["_get_memory_index"] = _get_memory_index
+    ctx["_get_memory_index"] = make_memory_index_reader(memory_manager)
 
     # ---- Flow 编排 ----
     # 节点显式持有 ctx：之后即使全局当前上下文被切换（子 agent / 并行任务），

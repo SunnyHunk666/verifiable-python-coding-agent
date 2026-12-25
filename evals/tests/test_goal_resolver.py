@@ -280,7 +280,7 @@ def test_goal_message_includes_acceptance_and_workspace():
 
 def test_acceptance_none_skips_verification_gate():
     from agent.create_agent import make_goal_complete_tool
-    from tools.run_tests import VerifyLedger
+    from tools.verification.run_tests import VerifyLedger
 
     ledger = VerifyLedger()
     ledger.note_mutation("edit", {"path": "a.py"})
@@ -296,7 +296,7 @@ def test_acceptance_none_skips_verification_gate():
 
 def test_acceptance_tests_still_rejects_once_when_dirty():
     from agent.create_agent import GATE_REJECTION_MARKER, make_goal_complete_tool
-    from tools.run_tests import VerifyLedger
+    from tools.verification.run_tests import VerifyLedger
 
     ledger = VerifyLedger()
     ledger.note_mutation("edit", {"path": "a.py"})
@@ -313,7 +313,7 @@ def test_acceptance_tests_still_rejects_once_when_dirty():
 def test_no_spec_keeps_legacy_tests_behavior():
     """评测和旧 /goal 路径没有 spec —— 行为必须与引入 spec 之前一致。"""
     from agent.create_agent import make_goal_complete_tool
-    from tools.run_tests import VerifyLedger
+    from tools.verification.run_tests import VerifyLedger
 
     ledger = VerifyLedger()
     ledger.note_mutation("edit", {"path": "a.py"})
@@ -407,8 +407,10 @@ def test_clarify_then_new_code_replaces_pending(tmp_path):
     (["```python", "x = 1", "", "print(x)", "```"], "```python\nx = 1\n\nprint(x)\n```"),
     (["def f():", "    return 1", ""], "def f():\n    return 1"),
     (["你好"], "你好"),
+    (["/paste", "请解释", "    x = 1", "", "print(x)", "/end"], "请解释\n    x = 1\n\nprint(x)"),
 ])
 def test_cli_preserves_snippet_as_one_turn(monkeypatch, lines, expected):
+    monkeypatch.setattr("agent.cli._interactive_terminal", lambda: False)
     from agent.create_agent import _read_chat_input
     incoming = iter(lines)
     monkeypatch.setattr("builtins.input", lambda _: next(incoming))

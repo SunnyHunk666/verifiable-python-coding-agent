@@ -1,6 +1,6 @@
 """第 3 步的接线测试 —— 验证是否真的挂到了提交和 bash 两条路径上。
 
-tools/verify.py 的单元测试在 test_verify.py；这里只测「接得对不对」：
+tools/verification/verify.py 的单元测试在 test_verify.py；这里只测「接得对不对」：
   - git_commit 工具：提交前跑验证、failed 时能拦住
   - commit_with_verify：自动提交路径永不阻断
   - bash 的 git 改写确认闸口
@@ -125,7 +125,7 @@ class TestGitCommitTool:
         """
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
         monkeypatch.setattr(
             v, "verify_changes",
             lambda *a, **k: v.VerifyReport(
@@ -152,7 +152,7 @@ class TestGitCommitTool:
         """
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
         monkeypatch.setattr(
             v, "verify_changes",
             lambda *a, **k: v.VerifyReport(
@@ -169,7 +169,7 @@ class TestGitCommitTool:
     def test_green_commit_is_not_marked_red(self, repo, monkeypatch):
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
         monkeypatch.setattr(
             v, "verify_changes",
             lambda *a, **k: v.VerifyReport(
@@ -211,7 +211,7 @@ class TestCommitWithVerify:
         """自动提交路径的核心约定：没人能修，就别卡住。"""
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
         monkeypatch.setattr(
             v, "verify_changes",
             lambda *a, **k: v.VerifyReport(
@@ -227,7 +227,7 @@ class TestCommitWithVerify:
         """验证模块自己崩了，最坏退化成纯提交。"""
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
 
         def boom(*a, **k):
             raise RuntimeError("verify exploded")
@@ -255,7 +255,7 @@ class TestCommitWithVerify:
 
         (repo / "a.py").write_text("x = 1\n", encoding="utf-8")
 
-        import tools.verify as v
+        import tools.verification.verify as v
         monkeypatch.setattr(
             v, "verify_changes",
             lambda *a, **k: v.VerifyReport(
@@ -295,7 +295,7 @@ class TestVerifyToolBudgets:
     def test_budget_covers_every_targeted_command(self):
         """常量必须 ≥「最多命令数 × 单条超时」，加命令时这条会先红。"""
         from tools.builtins.languages import _TARGETED_HINTS
-        from tools.verify import DEFAULT_TIMEOUT, VERIFY_TOOL_TIMEOUT
+        from tools.verification.verify import DEFAULT_TIMEOUT, VERIFY_TOOL_TIMEOUT
 
         widest = max(len(cmds) for cmds in _TARGETED_HINTS.values())
         assert VERIFY_TOOL_TIMEOUT >= DEFAULT_TIMEOUT * widest
@@ -303,13 +303,13 @@ class TestVerifyToolBudgets:
 
     def test_goal_complete_declares_it(self, tmp_path):
         from agent.create_agent import GoalState, make_goal_complete_tool
-        from tools.verify import VERIFY_TOOL_TIMEOUT
+        from tools.verification.verify import VERIFY_TOOL_TIMEOUT
 
         tool = make_goal_complete_tool(GoalState(), tmp_path)
         assert tool.timeout == VERIFY_TOOL_TIMEOUT
 
     def test_git_commit_declares_it(self, tmp_path):
-        from tools.verify import VERIFY_TOOL_TIMEOUT
+        from tools.verification.verify import VERIFY_TOOL_TIMEOUT
 
         tool = make_git_commit_tool(tmp_path)
         assert tool.timeout == VERIFY_TOOL_TIMEOUT
@@ -317,7 +317,7 @@ class TestVerifyToolBudgets:
     def test_executor_waits_longer_than_the_tool(self, tmp_path):
         """executor 必须比工具晚一步，否则模型看到的是「工具超时」而非结果。"""
         from tools.executor import TOOL_TIMEOUT_GRACE, _resolve_timeout
-        from tools.verify import VERIFY_TOOL_TIMEOUT
+        from tools.verification.verify import VERIFY_TOOL_TIMEOUT
 
         tool = make_git_commit_tool(tmp_path)
         assert _resolve_timeout(tool, {}) == VERIFY_TOOL_TIMEOUT + TOOL_TIMEOUT_GRACE
@@ -347,7 +347,7 @@ class TestBashGitGate:
     def test_gate_failure_does_not_block_commands(self, monkeypatch):
         """闸口本身出问题时放行 —— 二次提醒不该变成新的故障点。"""
         from pathlib import Path
-        import tools.verify as v
+        import tools.verification.verify as v
         from tools.builtins.bash import _confirm_git_rewrite
 
         monkeypatch.setattr(v, "confirm_git_command",

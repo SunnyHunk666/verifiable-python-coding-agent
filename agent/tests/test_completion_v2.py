@@ -9,8 +9,8 @@ from agent.create_agent import GoalState, make_goal_complete_tool
 from agent.goal_resolver import GoalSpec
 from tools.executor import ToolCall
 from tools.git_boundary import initialize_public_repo, verify_git_root, clean_git_env
-from tools.run_tests import VerifyLedger, make_run_tests_tool, verification_details
-from tools.verify import CheckOutcome, VerifyReport
+from tools.verification.run_tests import VerifyLedger, make_run_tests_tool, verification_details
+from tools.verification.verify import CheckOutcome, VerifyReport
 
 
 def state(root):
@@ -29,7 +29,7 @@ def test_step_completion_is_idempotent_and_existing_tests_can_be_reused(tmp_path
     (tmp_path / "tests").mkdir()
     (tmp_path / "tests/test_app.py").write_text("def test_x():\n    assert True\n")
     ledger.note_mutation("write", {})
-    from tools.verification_cache import fingerprint
+    from tools.verification.verification_cache import fingerprint
     ledger.note_verification(True, scope="full")
     ledger.last_verification = {"test_ok": True, "verify_scope": "full", "revision": ledger.revision}
     ledger.workspace_evidence = (tmp_path.resolve(), fingerprint(tmp_path, bounded=False), (), str(goal.generation))

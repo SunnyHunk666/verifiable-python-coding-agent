@@ -3,7 +3,7 @@ from dataclasses import replace
 import os
 
 from agent.contracts import tool_guard
-from tools.run_tests import make_run_tests_tool
+from tools.verification.run_tests import make_run_tests_tool
 from core.llm import call_llm
 
 

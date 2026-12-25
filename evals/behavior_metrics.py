@@ -75,7 +75,7 @@ from failure_taxonomy import (  # noqa: E402
     is_test_run,
     load_steps,
 )
-from tools.run_tests import GATE_REJECTION_MARKER  # noqa: E402
+from tools.verification.run_tests import GATE_REJECTION_MARKER  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # 动作分类
@@ -99,7 +99,7 @@ _EXPLORE_BASH = (
 _NEUTRAL_BASH = ("echo", "printf", "true", ":")
 
 # 结果里出现这句话 = 验证闸门拒绝了收工。原文与产生方共用
-# tools.run_tests.GATE_REJECTION_MARKER，避免两边措辞漂移后静默匹配失败。
+# tools.verification.run_tests.GATE_REJECTION_MARKER，避免两边措辞漂移后静默匹配失败。
 
 # 预算/守护进程终止的轨迹：行为指标只反映截止前那一段，主汇总必须分开。
 CENSORED_OUTCOMES = {"timeout", "max_steps", "loop_break", "stalled", "incomplete"}

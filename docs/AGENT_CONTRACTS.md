@@ -104,7 +104,7 @@ v3 增加可选的 WorkspacePolicy。六题试点的执行器与判分器共享�
 
 ## 验证和完成
 
-`agent/verification/task_tests.py` 给 `run_tests` 接入当前任务的验收要求，选择执行环境并补充所需证据。`tools/run_tests.py` 负责执行验证并记录结果。
+`agent/verification/task_tests.py` 给 `run_tests` 接入当前任务的验收要求，选择执行环境并补充所需证据。`tools/verification/run_tests.py` 负责执行验证并记录结果。
 
 手动结束和自动收尾共用 `agent/verification/completion_gate.py` 的验收判定。
 
@@ -206,8 +206,8 @@ results.json schema_version=3 同时衡量产物、正常结束和联合成功�
 在 `web_structured`、`acceptance=tests` 的独立测试生成步骤中，先满足 AST 产物检测、当前版本的全量测试及精确测试节点执行验收，再尝试质量评估。若已有明确关联的前序实施步骤，仍使用 P0 的关联双版本机制，不将两种证据混为一种分数。
 
 - `agent/verification/test_quality.py` 使用步骤收据中的新/修改测试函数，在隔离工作区重新运行未修改实现作为控制组。其他既有绿测试不进入质量评分。
-- `tools/pytest_quality_observer.py` 在 pytest 用例执行期间观测目标 Python 文件的行事件；分母为显式被测函数体中的 AST 语句行，不是 coverage.py 的标准语句/分支覆盖率，也不覆盖子进程、动态代码等全部执行情形。
-- `tools/mutation_analysis.py` 从已定位的函数体选取有限的比较边界、算术、布尔和返回常量变异，每次只改变一个词法 token；保留其余源文件内容。每个变体在新的临时副本执行同一批测试节点。
+- `tools/verification/pytest_quality_observer.py` 在 pytest 用例执行期间观测目标 Python 文件的行事件；分母为显式被测函数体中的 AST 语句行，不是 coverage.py 的标准语句/分支覆盖率，也不覆盖子进程、动态代码等全部执行情形。
+- `tools/verification/mutation_analysis.py` 从已定位的函数体选取有限的比较边界、算术、布尔和返回常量变异，每次只改变一个词法 token；保留其余源文件内容。每个变体在新的临时副本执行同一批测试节点。
 - 只有原始控制组通过、测试节点一致且出现可用的测试体失败才计为 killed；断言失败和纯异常失败分别记录。超时、收集/fixture 错误等不计入有效分母。抽样分数为 `killed / (killed + survived)`，无可判定样本时为 null；存活变体可能等价，分数不是正确性的证明。
 - 默认每次质量评估最多 25 秒、每步骤最多 4 个变异、每任务最多 8 个变异；复用 P0 的工作区大小限制及任务截止时间。质量评估仅为建议证据，不降低或提高完成闸门的基础放行要求。发现真实工作区意外变化则保留原有安全阻塞机制。
 - VerifyLedger 将质量记录绑定任务 generation、revision、工作区指纹及计划收据；写入或恢复后旧记录失效。同版本可以复用，`run_tests(force=True)` 可重做。主机可通过 `OPENCLAW_TEST_QUALITY=0` 关闭该附加实验用于性能对照，模型不能改变该配置。
@@ -225,7 +225,7 @@ python -m evals.quality_acceptance --output evals/reports/quality02/report.json
 
 第一版仅支持可信普通 Python 脚本，不支持 Web 服务健康检查、任意 Shell、安装依赖、外部服务或数据文件。Web 结构化入口识别明确的故障修复请求（如“项目运行不了，入口是 main.py，帮我修好”），将本地固定镜像和入口绑定到 `ProjectRuntimeProfile`。未指定入口时询问实际运行入口而非修改文件；未配置镜像时报告受阻，不回退到宿主机。Web `/api/analyze` 仍只是决策预览，执行宿主消费 `resolve_structured_turn` 返回的类型化 Goal 后运行 Agent。
 
-- `tools/script_sandbox.py` 复制工作区中的 Python 源码及受限测试配置到临时目录，只读挂载副本；不自动复制 `.env`、普通数据文件、Git、虚拟环境及记忆数据。预加载镜像通过本地 SHA256 ID 固定，禁网络、非 root、限制内存/CPU/进程/时间和输出，不自动拉取镜像。
+- `tools/execution/script_sandbox.py` 复制工作区中的 Python 源码及受限测试配置到临时目录，只读挂载副本；不自动复制 `.env`、普通数据文件、Git、虚拟环境及记忆数据。预加载镜像通过本地 SHA256 ID 固定，禁网络、非 root、限制内存/CPU/进程/时间和输出，不自动拉取镜像。
 - `run_project({})` 不接受模型命令、参数或镜像。仅允许在带有已登记配置的 Discovery/最终验证阶段调用。原始脚本真实非零退出（排除明显环境异常、超时等）才可完成 Discovery，之后仍按原 Scope 登记修改文件。
 - 驱动证据由 `agent/runtime/script_runtime.py` 记录；原始失败基线随 PlanProgress/Checkpoint 保存，当前运行证据绑定任务、revision、镜像、配置和工作区指纹；恢复后重新验证当前版本。运行失败时可重新打开修复步骤；环境受阻不会伪造通过。没有测试基础设施时使用 `script_runtime` 验收；已有 pytest 要求时，`run_tests` 也使用同一已登记容器，且必须与最终脚本运行结果同时通过。
 - 临时副本及容器限制不是面向恶意多租户的完整安全沙箱。脚本正常退出仅证明指定调用在该环境下正常结束；不证明全部业务语义正确。此入口不允许宿主 Bash 或 scratch 执行项目。

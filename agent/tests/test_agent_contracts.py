@@ -16,7 +16,7 @@ from agent.create_agent import GoalState, _build_agent, make_goal_complete_tool,
 from evals.legacy_goal_fixtures import Chat, Clarify, Goal, SessionContext, resolve_goal
 from intent.taxonomy import IntentTask, TaskPlan
 from tools.executor import ToolCall, ToolExecutor
-from tools.run_tests import VerifyLedger
+from tools.verification.run_tests import VerifyLedger
 
 
 def test_task_file_changes_follow_actual_writes_across_resume(project):
@@ -978,7 +978,7 @@ os._exit(7)
 
 
 def test_targeted_python_checks_handle_spaces_without_shell_injection(tmp_path):
-    from tools.verify import verify_changes
+    from tools.verification.verify import verify_changes
     path = tmp_path / "test file.py"
     path.write_text("def test_pass():\n    assert True\n", encoding="utf-8")
     report = verify_changes(tmp_path, paths=[path.name])
@@ -986,7 +986,7 @@ def test_targeted_python_checks_handle_spaces_without_shell_injection(tmp_path):
 
 
 def test_test_path_parser_preserves_windows_paths_and_quoted_spaces():
-    from tools.run_tests import _parse_paths
+    from tools.verification.run_tests import _parse_paths
     assert _parse_paths('"tests/test parser.py"') == ["tests/test parser.py"]
     assert _parse_paths(r'C:\repo\test_parser.py') == [r'C:\repo\test_parser.py']
     assert _parse_paths('["tests/test parser.py"]') == ["tests/test parser.py"]

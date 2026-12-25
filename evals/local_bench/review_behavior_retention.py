@@ -14,7 +14,7 @@ from evals.dev_acceptance.repository_runtime import configure_repository_tools, 
 from evals.dev_acceptance.run import save
 from evals.local_bench.repo_pilot import fresh_workspace, load_candidates
 from evals.local_bench.review_failed_regressions import REPORTS, outcomes_only_7490, read, replace_once
-from tools.behavior_review import behavior_inventory, compare_behaviors
+from tools.verification.behavior_review import behavior_inventory, compare_behaviors
 from tools.executor import ToolCall
 from tools.workspace_policy import WorkspacePolicy
 

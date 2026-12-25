@@ -5,7 +5,7 @@ This module contains no cases, reference implementations or grading oracles.
 from dataclasses import replace
 
 from agent.goal_resolver import Goal
-from tools.script_sandbox import ProjectRuntimeProfile
+from tools.execution.script_sandbox import ProjectRuntimeProfile
 
 
 def comparison_decision(data, workspace):
@@ -32,7 +32,7 @@ def comparison_decision(data, workspace):
 def configure_control(runtime, profile):
     """Static control has identical container pytest, but no startup tool/gate."""
     from agent.runtime.script_runtime import script_test_runner
-    from tools.verification_cache import runtime_excludes
+    from tools.verification.verification_cache import runtime_excludes
     ctx = runtime.context
     ctx["public_validation_runner"] = script_test_runner(runtime.goal,
         lambda: runtime_excludes(ctx, runtime.memory_manager), None, [], profile_override=profile)

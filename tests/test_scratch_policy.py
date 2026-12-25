@@ -13,7 +13,7 @@ from evals.legacy_goal_fixtures import Goal, resolve_goal
 from dev_acceptance.cases import CASES
 from dev_acceptance.grader import audit, policy_for, public_files, setup
 from tools.executor import ToolCall
-from tools.scratch import calculate
+from tools.execution.scratch import calculate
 from tools.workspace_policy import WorkspacePolicy
 
 
@@ -100,7 +100,7 @@ def test_temporary_check_cleans_success_failure_and_collection_error(discount, c
 
 def test_temporary_check_timeout_is_cleaned(discount, monkeypatch):
     _, root, runtime = discount
-    monkeypatch.setattr("tools.scratch.CHECK_TIMEOUT", 0.5)
+    monkeypatch.setattr("tools.execution.scratch.CHECK_TIMEOUT", 0.5)
     result = runtime.executor.execute(ToolCall("timeout", "scratch_check", {
         "code": "import time\ndef test_wait():\n    time.sleep(60)\n"}))
     assert not result.is_error

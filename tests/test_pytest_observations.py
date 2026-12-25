@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 from agent.verification.completion_summary import completion_report
 from evals.dev_acceptance.repository_runtime import public_validation_runner
-from tools.run_tests import VerifyLedger, make_run_tests_tool
+from tools.verification.run_tests import VerifyLedger, make_run_tests_tool
 
 
 def test_observations_follow_workspace_and_actual_public_node_selection(tmp_path):

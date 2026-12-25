@@ -247,7 +247,7 @@ def get_environment_prompt() -> str:
     # 实测 22/58 道题真的访问过外网，其中不少是**先搜再抄**。
     # 让它自己撞一次墙，代价是 1 轮 + 一次失败重试，还会留下去网上找答案的念头。
     try:
-        from tools.offline import enabled as _offline
+        from tools.execution.offline import enabled as _offline
         _is_offline = _offline()
     except ImportError:
         _is_offline = False
@@ -367,7 +367,7 @@ def _check_command_safety(command: str, work_dir: Path) -> dict:
     # 断网闸口放在最前面：它不是「这条命令危不危险」，而是「评测允许不允许」。
     # 放到 safety 之后会被 CAUTION/DANGEROUS 的解释掩盖，模型看到的原因是错的。
     try:
-        from tools.offline import network_attempt, BLOCK_MESSAGE
+        from tools.execution.offline import network_attempt, BLOCK_MESSAGE
         reason = network_attempt(command)
     except ImportError:          # offline 模块缺失时按「不断网」处理
         reason = None
@@ -420,7 +420,7 @@ def _confirm_git_rewrite(command: str, work_dir: Path) -> dict:
     verify 模块不可用时放行 —— 这只是二次提醒，不该成为新的故障点。
     """
     try:
-        from tools.verify import confirm_git_command
+        from tools.verification.verify import confirm_git_command
     except ImportError:
         return {"blocked": False, "message": ""}
     return confirm_git_command(command, str(work_dir))
@@ -474,7 +474,7 @@ def _exec(cmd_args: list[str] | str, use_shell: bool,
     # 万一模型用了没覆盖到的客户端（换了拼写、脚本里藏一层），
     # 死代理会让它一样连不出去，而且连接被立即拒绝、不会卡住等超时。
     try:
-        from tools.offline import blackhole_env
+        from tools.execution.offline import blackhole_env
         net_env = blackhole_env()
     except ImportError:
         net_env = {}

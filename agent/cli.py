@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 import uuid
 from dataclasses import replace
@@ -72,8 +73,28 @@ def _run_goal_interactive(
             runtime.conv_mem.add_message({"role": "assistant", "content": "任务执行记录\n" + json.dumps(record, ensure_ascii=False)})
 
 
+def _interactive_terminal() -> bool:
+    return sys.stdin.isatty() and sys.stdout.isatty() and os.environ.get("TERM") != "dumb"
+
+
 def _read_chat_input() -> str:
+    if _interactive_terminal():
+        from prompt_toolkit import prompt
+
+        # Keep the entire paste in the editor until the user explicitly accepts it.
+        return prompt("You: ", multiline=True, prompt_continuation="... ",
+                      bottom_toolbar="Enter 换行 · Esc 再按 Enter 发送 · Ctrl+C 清空 · 空输入 Ctrl+D 退出")
+
+    # Line-oriented input for pipes and terminals without cursor control.
     first = input("You: ")
+    if first.strip() == "/paste":
+        lines = []
+        while True:
+            line = input("... ")
+            if line == "/end":
+                return "\n".join(lines)
+            lines.append(line)
+
     fenced = re.fullmatch(r"\s*```[\w.+#-]*\s*", first)
     python_block = re.fullmatch(r"\s*(?:async\s+def|def|class)\s+[^\n]+:\s*(?:#.*)?", first)
     if not (fenced or python_block):
@@ -137,16 +158,21 @@ def run_chat() -> None:
     print("可以直接描述任务，也可以用 /goal <目标>。需要确认时会先展示计划。")
     print("Goal 命令: /goal <goal>, /goal status, /goal clear")
     print("/compress — 手动压缩上下文（将早期消息压为摘要）")
-    print("多行代码可用 ``` 围栏粘贴；直接输入 Python 函数或类时用空行结束。")
+    if not _interactive_terminal():
+        print("多行输入请先单独输入 /paste，粘贴完成后单独输入 /end 发送。")
     print("输入 'quit' 或 'exit' 退出\n")
 
     while True:
         try:
             user_input = _read_chat_input()
+        except KeyboardInterrupt:
+            print("已取消本次输入。")
+            continue
         except EOFError:
             user_input = "exit"
 
-        if user_input.lower() in ("quit", "exit", "q"):
+        command_text = user_input.strip()
+        if command_text.lower() in ("quit", "exit", "q"):
             _finalize_session(conv_mem, memory_manager)
             # ---- Token 消耗统计 ----
             from core.llm_client import get_client
@@ -156,11 +182,11 @@ def run_chat() -> None:
             print("\n再见！")
             break
 
-        if not user_input:
+        if not command_text:
             continue
 
-        if user_input == "/goal" or user_input.startswith("/goal "):
-            command = user_input.removeprefix("/goal").strip()
+        if re.match(r"^/goal(?:\s|$)", command_text):
+            command = command_text.removeprefix("/goal").strip()
 
             if not command or command == "status":
                 if goal.text:
@@ -178,9 +204,10 @@ def run_chat() -> None:
 
             session.clear()
             user_input = command
+            command_text = command
 
         # /compress 命令：手动压缩上下文
-        if user_input == "/compress":
+        if command_text == "/compress":
             result = conv_mem.compress(force=True)
             print(f"\n[Compress] {result}\n")
             continue

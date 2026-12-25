@@ -127,7 +127,7 @@ def goal_message(goal: GoalState) -> dict[str, str]:
             )
             if acceptance == "buggy_regression":
                 if required := getattr(spec, "required_behaviors", ()):
-                    from tools.behavior_review import XFAIL_BEHAVIORS
+                    from tools.verification.behavior_review import XFAIL_BEHAVIORS
                     procedure += "Preserve these explicitly required behaviors: " + ", ".join(
                         f"{key} ({XFAIL_BEHAVIORS[key]})" for key in required) + ". "
                 procedure += (

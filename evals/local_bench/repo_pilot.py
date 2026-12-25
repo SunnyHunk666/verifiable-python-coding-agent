@@ -13,7 +13,7 @@ from evals.dev_acceptance.repository_runtime import test_environment
 from core.request_budget import summarize_requests
 from tools.git_boundary import clean_git_env, initialize_public_repo
 from tools.workspace_policy import WorkspacePolicy
-from tools.regression_evidence import paired_observation
+from tools.verification.regression_evidence import paired_observation
 
 from .data import CLONE_NAME, load_candidates
 from .envs import venv_python
@@ -162,7 +162,7 @@ def generated_test_trial(ws, python, paths, report_path, *, docker_image=None):
     if docker_image:
         from evals.dev_acceptance.repository_container import command as docker_command
 
-        container_bootstrap = (ROOT / "tools/pytest_observer.py").read_text(encoding="utf-8") + (
+        container_bootstrap = (ROOT / "tools/verification/pytest_observer.py").read_text(encoding="utf-8") + (
             "\nimport sys\n"
             "import pytest\n"
             "evidence = Evidence(Path.cwd(), failure_locations=True)\n"

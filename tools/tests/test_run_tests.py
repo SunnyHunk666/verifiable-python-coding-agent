@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.run_tests import (
+from tools.verification.run_tests import (
     RUN_TESTS_TIMEOUT,
     VerifyLedger,
     _parse_paths,
@@ -775,7 +775,7 @@ class TestNonGitWorkspace:
         仍然能用，但留空这条路会失效。
         """
         from evals.tasks import make_git_workspace
-        from tools.verify import changed_files
+        from tools.verification.verify import changed_files
         (tmp_path / "a.py").write_text("x = 1\n", encoding="utf-8")
         make_git_workspace(tmp_path)
         assert changed_files(tmp_path) == [], "基线应把已有文件收进去"

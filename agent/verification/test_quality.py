@@ -6,7 +6,7 @@ import tempfile
 import time
 
 from agent.verification.structured_pairs import _identity, _trial, final_stage, isolated_workspace
-from tools.mutation_analysis import Inventory
+from tools.verification.mutation_analysis import Inventory
 
 QUALITY_SECONDS = 25
 MAX_MUTANTS_PER_STEP = 4
@@ -99,7 +99,7 @@ def _run_trial(temp, source, targets, deadline, *, trace_files=(), mutation=None
 
 def _assess_step(temp, source, manifest, step, subjects, delivery, deadline, limit):
     from agent.safety.access_scope import is_test_path
-    from tools.implementation_evidence import _test_results, compare_trials
+    from tools.verification.implementation_evidence import _test_results, compare_trials
     inventory_rows, inventories = [], []
     for index, subject in enumerate(subjects):
         row = {**subject.to_dict(), "status": "not_assessed"}
@@ -193,7 +193,7 @@ def record_quality(goal, ledger, deadline, *, force=False, local_runner=True, en
     from agent.verification.completion_gate import has_current_full_verification
     from agent.verification.structured_pairs import pair_rejection
     from agent.verification.test_delivery import delivery_rejection
-    from tools.verification_cache import fingerprint
+    from tools.verification.verification_cache import fingerprint
     groups = quality_tasks(getattr(goal, "spec", None), getattr(goal,"progress",None))
     if not (groups and final_stage(goal.progress) and has_current_full_verification(ledger) and ledger.workspace_evidence
             and not delivery_rejection(goal, ledger, check_workspace=False) and not pair_rejection(goal, ledger)):

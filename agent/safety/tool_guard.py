@@ -65,7 +65,7 @@ def tool_guard(spec: Any, progress: PlanProgress | None, call: Any) -> str | Non
                 return "[scope] test execution was explicitly disabled for this goal"
             # Project tests are executable code, not a sandboxed read operation.
             # Limit paths to literal workspace entries, not pytest option injection.
-            from tools.run_tests import _parse_paths, _test_target_path
+            from tools.verification.run_tests import _parse_paths, _test_target_path
             targets = _parse_paths(args.get("paths", ""))
             if spec.acceptance == "buggy_regression":
                 if not targets or progress is None:

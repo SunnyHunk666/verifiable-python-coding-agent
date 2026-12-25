@@ -121,8 +121,8 @@ def completion_rejection(goal: Any, ledger: Any, *, check_workspace: bool = True
 
 
 def _regression_rejection(goal, ledger, artifacts, *, check_workspace=True):
-    from tools.regression_evidence import observed_regression
-    from tools.verification_cache import fingerprint
+    from tools.verification.regression_evidence import observed_regression
+    from tools.verification.verification_cache import fingerprint
 
     receipt = ledger.last_verification or {}
     bound = ledger.observed_workspace
@@ -155,7 +155,7 @@ def _regression_rejection(goal, ledger, artifacts, *, check_workspace=True):
     if evidence["status"] != "call_failed":
         return f"Generated tests lack a usable test-body failure ({evidence['status']}). " + instruction
     if required := getattr(goal.spec, "required_behaviors", ()):
-        from tools.behavior_review import receipt_inventory
+        from tools.verification.behavior_review import receipt_inventory
         observed = receipt_inventory(receipt)["witnesses"]
         missing = [key for key in required if key not in observed]
         if missing:
@@ -187,7 +187,7 @@ def verification_rejection(goal: Any, ledger: Any, *, check_workspace: bool = Tr
         if root != Path(goal.spec.workspace_root).resolve() or namespace != str(goal.generation):
             return "Run verification for this task and workspace before completing."
         if check_workspace:
-            from tools.verification_cache import fingerprint
+            from tools.verification.verification_cache import fingerprint
             if fingerprint(root, bounded=False, exclude=exclude) != expected:
                 ledger._mark_dirty()
                 return ("Workspace inputs changed or could not be checked after verification. "

@@ -140,7 +140,7 @@ def mini_issue(definition, repo, policy):
 
 def docker_environment(root, image, package, deadline):
     from minisweagent.environments.docker import DockerEnvironment
-    from tools.docker_runtime import docker_executable, mount, require_local_docker
+    from tools.execution.docker_runtime import docker_executable, mount, require_local_docker
 
     endpoint = require_local_docker()
     for name in ("DOCKER_CONTEXT", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH"):

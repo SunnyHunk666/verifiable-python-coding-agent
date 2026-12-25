@@ -41,7 +41,7 @@ def _all_tools(tmp_path):
     from tools import get_tools
     from tools.ask_user import make_ask_user_tool
     from tools.git_tools import make_git_commit_tool
-    from tools.run_tests import VerifyLedger, make_run_tests_tool
+    from tools.verification.run_tests import VerifyLedger, make_run_tests_tool
 
     from agent.create_agent import GoalState, make_goal_complete_tool
 
@@ -87,7 +87,7 @@ def test_lean_drops_exactly_the_measured_dead_tools():
 
         memory_*      write/search/list 均 0 次调用，read 仅 2 次；
                       评测会话即焚，写了没人读
-        search        评测默认断网（tools/offline.py）—— 注意这个理由在
+        search        评测默认断网（tools/execution/offline.py）—— 注意这个理由在
                       2026-10-30 之前是假的：当时没人断网，模型真的用它抄答案
         git_commit    0 次调用，且与 goal_complete 收工时的自动提交重复
     """

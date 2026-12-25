@@ -61,7 +61,7 @@ def seed_feedback(runtime, tests, *, submit=True):
     feedback = {"paths": list(tests), "observation": run.metadata["buggy_regression"], "run_tests": run.content,
                 "output_hints": run.metadata.get("test_output_hints", [])}
     if runtime.context.get("behavior_profile"):
-        from tools.behavior_review import receipt_inventory
+        from tools.verification.behavior_review import receipt_inventory
         inventory = receipt_inventory(run.metadata)
         runtime.goal.progress.behavior_baseline = {**inventory, "files": [Path(p).as_posix() for p in tests]}
         feedback["behavior_inventory"] = inventory
@@ -151,8 +151,8 @@ def configure_repository_tools(runtime, spec, repository=None, metadata_dir=None
     else:
         allowed = {tool.name for tool in runtime.executor.tools} - {"scratch_check"}
     if requires_project_build(spec):
-        from tools.project_commands import make_run_project_command_tool
-        from tools.verification_cache import runtime_excludes
+        from tools.execution.project_commands import make_run_project_command_tool
+        from tools.verification.verification_cache import runtime_excludes
 
         if repository is None or repository.get("build_profile") != "requests-package" or metadata_dir is None:
             raise ValueError("Missing trusted project build configuration.")
@@ -210,7 +210,7 @@ def configure_repository_tools(runtime, spec, repository=None, metadata_dir=None
 
 
 def requests_package_build(workspace, metadata_dir, python, *, docker_image=None, timeout=45):
-    from tools.project_commands import ProjectBuild
+    from tools.execution.project_commands import ProjectBuild
 
     output = (metadata_dir / "package-build").resolve()
     if output.is_relative_to(workspace.resolve()):
@@ -257,7 +257,7 @@ def public_validation_runner(workspace, repository, metadata_dir, *, failure_loc
         config.write_text("[pytest]\n", encoding="utf-8")
 
     def run(command, cwd, timeout):
-        from tools.pytest_capture import command_result, instrument
+        from tools.verification.pytest_capture import command_result, instrument
         from .retention_fixture import public_test_copy
 
         argv = shlex.split(command)

@@ -1,4 +1,4 @@
-"""提交前验证（tools/verify.py）的单元测试。
+"""提交前验证（tools/verification/verify.py）的单元测试。
 
 分四组：
   1. 改动文件收集 —— 只看该看的
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.verify import (
+from tools.verification.verify import (
     CheckOutcome,
     VerifyReport,
     _is_pytest,

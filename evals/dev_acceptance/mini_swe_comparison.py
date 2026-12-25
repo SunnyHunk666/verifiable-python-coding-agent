@@ -62,7 +62,7 @@ def run(output, rows, *, count, timeout, steps):
     from core.llm_config import get_config
     from evals.local_bench.data import load_candidates
     from evals.local_bench.repo_pilot import calibrated, measure
-    from tools.docker_runtime import require_local_docker
+    from tools.execution.docker_runtime import require_local_docker
     from .repository_container import boundary_probe
 
     require_local_docker()

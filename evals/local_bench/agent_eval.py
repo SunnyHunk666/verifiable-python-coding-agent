@@ -59,7 +59,7 @@ from run_eval import (  # noqa: E402
     trace_dir_for,
     write_report,
 )
-from tools import offline  # noqa: E402
+from tools.execution import offline  # noqa: E402
 
 _WORK = Path(__file__).resolve().parent / "_work"
 DEFAULT_REPORT_DIR = _PROJECT_ROOT / "evals/reports/local_bench"

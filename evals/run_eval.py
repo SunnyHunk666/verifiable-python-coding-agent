@@ -55,8 +55,8 @@ from agent.create_agent import _build_agent, goal_message
 from evals.runner.stall_guard import BREAK, CONTINUE, NUDGE, STALL_NUDGE, decide
 from evals.runner import completion_guard
 from evals.runner.completion_guard import COMPLETION_NUDGE
-from tools import offline
-from tools.run_tests import GATE_REJECTION_MARKER
+from tools.execution import offline
+from tools.verification.run_tests import GATE_REJECTION_MARKER
 
 
 # ---------------------------------------------------------------------------
@@ -189,7 +189,7 @@ def _error_report(task, outcome: str, msg: str, duration_s: float) -> TaskReport
 def _prepare_sandbox(sandbox_dir: Path) -> None:
     """setup 之后的沙盒准备 —— 目前是把沙盒变成 git 仓库。
 
-    必须做，否则 tools/verify.py 的 changed_files() 在沙盒里返回空，
+    必须做，否则 tools/verification/verify.py 的 changed_files() 在沙盒里返回空，
     run_tests 永远回「没有可验证的改动」，整条测试驱动反馈链**静默**失效。
     （静默是关键：没有任何报错，只是 agent 每次都拿不到反馈。）
     子进程路径在 task_worker.py 里也调了同一个函数 —— 两条路径都要覆盖。
@@ -309,7 +309,7 @@ def _run_task_in_subprocess(task, sandbox_dir, agent_runner, timeout_s, start,
         #   ② 不经 CLI 的入口（negative_controls 等直接 import run_eval 的脚本）
         #      默认也断网 —— 否则「评测断网」只对一半的评测成立。
         # 子进程里的 LLM 客户端也要访问 DeepSeek，死代理只加在**工具子进程**
-        # 的 bash 上（tools/offline.blackhole_env 在执行时注入），这里不污染。
+        # 的 bash 上（tools/execution/offline.blackhole_env 在执行时注入），这里不污染。
         env.setdefault(offline.ENV_VAR, "1")
 
         with log_path.open("wb") as logfh:
@@ -1031,7 +1031,7 @@ def _run_goal_eval(runtime, goal_text: str, mc: MetricsCollector) -> dict:
         "iterations": iterations,
         "stall_nudges": stall_nudges,
         "completion_nudges": completion_nudges,
-        # 验证闸门拒绝收工的次数与绿信号来源 —— 见 tools/run_tests.VerifyLedger。
+        # 验证闸门拒绝收工的次数与绿信号来源 —— 见 tools/verification/run_tests.VerifyLedger。
         # 与 completion_nudges 分开：后者是默认关的 A/B 开关。
         "verify_gate_rejections": getattr(ledger, "gate_rejections", 0),
         "green_scope": getattr(ledger, "green_scope", "none"),

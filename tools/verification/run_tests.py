@@ -2,7 +2,7 @@
 
 ## 为什么需要它
 
-`tools/verify.py` 已经有完整管道（选命令 → 跑 → 判定 → 喂回 LLM），但它只挂在
+`tools/verification/verify.py` 已经有完整管道（选命令 → 跑 → 判定 → 喂回 LLM），但它只挂在
 **提交那一刻**（`verify_before_commit`）。也就是说：
 
     改代码 → 改代码 → 改代码 → [提交时才发现全错] → 提交被拦
@@ -381,7 +381,7 @@ class VerifyLedger:
 
 
 def verification_details(report) -> dict:
-    from tools.verify import _is_pytest
+    from tools.verification.verify import _is_pytest
     commands = []
     for outcome in report.outcomes:
         counts = None
@@ -436,8 +436,8 @@ def make_run_tests_tool(
         LoopGuard 判成死循环。
         """
         from functools import partial
-        from tools.verify import _subprocess_runner, verify_changes
-        from tools.verification_cache import fingerprint, target_key
+        from tools.verification.verify import _subprocess_runner, verify_changes
+        from tools.verification.verification_cache import fingerprint, target_key
 
         if type(force) is not bool:
             raise ValueError("force must be a boolean")

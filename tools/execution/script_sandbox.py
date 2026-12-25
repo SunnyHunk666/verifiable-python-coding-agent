@@ -14,8 +14,8 @@ import threading
 import time
 from uuid import uuid4
 
-from tools.docker_runtime import docker_executable, local_image_id, mount, require_local_docker, pinned_docker_env
-from tools.verification_cache import fingerprint
+from tools.execution.docker_runtime import docker_executable, local_image_id, mount, require_local_docker, pinned_docker_env
+from tools.verification.verification_cache import fingerprint
 
 MAX_OUTPUT = 64 * 1024
 MAX_SOURCE = 16 * 1024 * 1024

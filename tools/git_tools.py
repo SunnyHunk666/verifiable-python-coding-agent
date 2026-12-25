@@ -17,7 +17,7 @@ import subprocess
 from pathlib import Path
 
 from tools.builtins.tool_def import PARALLEL_EXCLUSIVE, Tool, ToolOutput
-from tools.verify import VERIFY_TOOL_TIMEOUT
+from tools.verification.verify import VERIFY_TOOL_TIMEOUT
 
 
 def auto_commit_enabled() -> bool:
@@ -184,7 +184,7 @@ def commit_with_verify_status(
     """
     report = None
     try:
-        from tools.verify import verify_changes
+        from tools.verification.verify import verify_changes
         report = verify_changes(project_root, blocking=blocking)
         verification = report.summary()
     except Exception as e:                              # noqa: BLE001
@@ -206,7 +206,7 @@ def commit_with_verify_status(
 def make_git_commit_tool(project_root: Path | str) -> Tool:
     """返回受控的 git_commit 工具（只暴露 message，内部只做本地 add+commit）。
 
-    提交前会跑一遍改动相关的验证（见 tools/verify.py）。
+    提交前会跑一遍改动相关的验证（见 tools/verification/verify.py）。
     verify=False 可关掉 —— 有些仓库没有可跑的检查命令，或用户就想要纯提交。
     """
 
@@ -219,7 +219,7 @@ def make_git_commit_tool(project_root: Path | str) -> Tool:
                 "committed_while_red": False,
                 "verification_ok": None,
             })
-        from tools.verify import verify_and_commit
+        from tools.verification.verify import verify_and_commit
         text, report, committed = verify_and_commit(project_root, message)
         # committed_while_red：验证有失败、但仍然提交了。
         # 默认 blocking=False 时这是常态（文本里只写「仅供参考，未阻止提交」），

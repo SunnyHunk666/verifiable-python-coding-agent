@@ -17,7 +17,7 @@ from agent.safety.task_scope import scope_for
 from agent.planning.discovery_binding import effective_test_subjects, subject_binding_rejection
 from agent.verification.requirement_evidence import _node_status
 from agent.verification.test_delivery import submitted_nodes
-from tools.verification_cache import fingerprint
+from tools.verification.verification_cache import fingerprint
 
 REVIEW_ROUNDS = 2
 MAX_REPORTED_NODES = 64

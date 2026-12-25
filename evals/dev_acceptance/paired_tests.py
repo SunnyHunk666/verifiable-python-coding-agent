@@ -11,8 +11,8 @@ from zipfile import ZipFile
 
 from agent.contracts import contract_id
 from core.request_budget import closeout_command_timeout
-from tools.implementation_evidence import compare_trials
-from tools.verification_cache import fingerprint, runtime_excludes
+from tools.verification.implementation_evidence import compare_trials
+from tools.verification.verification_cache import fingerprint, runtime_excludes
 from .repository_runtime import public_validation_runner
 
 

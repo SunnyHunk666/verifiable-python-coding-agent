@@ -297,7 +297,7 @@ def get_task(task_id: str) -> Task | None:
 # 写进沙盒，agent 就能自己跑它们拿到反馈 —— 判分逻辑一行都不用改。
 #
 # 为什么必须 git init（踩过，是个静默失效）：
-#   tools/verify.py 的 changed_files() 靠 `git status --porcelain` 找改动文件。
+#   tools/verification/verify.py 的 changed_files() 靠 `git status --porcelain` 找改动文件。
 #   沙盒是 TemporaryDirectory，**不是 git 仓库** → 返回 [] →
 #   verify_changes 判定「没有检测到改动」→ 整个 run_tests 空转返回
 #   「没有可验证的改动」。agent 跑了测试却什么都看不到，而没有任何报错。

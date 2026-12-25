@@ -141,7 +141,7 @@ def current_pytest_observations(goal, ledger, *, spec=None, check_workspace=True
     current = bool(bound and bound[0] == root and bound[3] == str(goal.generation)
                    and not getattr(goal, "recovery_uncertain", False))
     if current and check_workspace:
-        from tools.verification_cache import fingerprint
+        from tools.verification.verification_cache import fingerprint
         current = fingerprint(root, bounded=False, exclude=bound[2]) == bound[1]
     runs = []
     if current:

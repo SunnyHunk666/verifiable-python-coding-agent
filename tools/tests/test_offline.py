@@ -1,4 +1,4 @@
-"""评测断网（tools/offline.py）—— 锁住「模型拿不到外网」这件事。
+"""评测断网（tools/execution/offline.py）—— 锁住「模型拿不到外网」这件事。
 
 ## 为什么这组测试必须先存在，再谈信任任何分数
 
@@ -26,8 +26,8 @@ from __future__ import annotations
 
 import pytest
 
-from tools import offline
-from tools.offline import ENV_VAR, BLACKHOLE
+from tools.execution import offline
+from tools.execution.offline import ENV_VAR, BLACKHOLE
 
 
 @pytest.fixture

@@ -8,7 +8,7 @@ import tempfile
 from zipfile import ZipFile
 
 from core.request_budget import closeout_command_timeout
-from tools.verification_cache import fingerprint, runtime_excludes
+from tools.verification.verification_cache import fingerprint, runtime_excludes
 from .paired_tests import _read, capture_public_baseline
 from .delivery_examples import BLACK, BLACK_CACHE, BLACK_LOCK, PUBLIC_CASES, RETENTION, SOURCES, classify_black, classify_retention
 from .public_examples import EXAMPLES, FLASK_DRIVER, PYTEST_DRIVER, STEPWISE, SUBDOMAIN, classify

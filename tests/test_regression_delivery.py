@@ -7,8 +7,8 @@ import pytest
 from agent.create_agent import _build_agent, goal_message
 from evals.dev_acceptance.repository_runtime import configure_repository_tools, repository_spec, seed_feedback
 from tools.executor import ToolCall
-from tools.pytest_capture import ObservedResult, command_result, instrument
-from tools.regression_evidence import buggy_observation, paired_observation
+from tools.verification.pytest_capture import ObservedResult, command_result, instrument
+from tools.verification.regression_evidence import buggy_observation, paired_observation
 from tools.workspace_policy import WorkspacePolicy
 
 

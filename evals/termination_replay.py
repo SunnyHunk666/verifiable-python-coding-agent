@@ -55,10 +55,10 @@ for _p in (_PROJECT_ROOT, _EVAL_DIR):
         sys.path.insert(0, str(_p))
 
 from evals.run_eval import MAX_EMPTY_ROUNDS
-from tools.run_tests import GATE_REJECTION_MARKER
+from tools.verification.run_tests import GATE_REJECTION_MARKER
 # 收工成功的原文
 _COMPLETE_MARK = "Goal complete"
-# run_tests 判定「真的验证到了行为」的标记（见 tools/run_tests._format）
+# run_tests 判定「真的验证到了行为」的标记（见 tools/verification/run_tests._format）
 _GREEN_MARK = "[验证通过]"
 
 # 由 driver 判定的终止原因 —— 回放时原样保留，不做重新分类

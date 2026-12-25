@@ -5,11 +5,11 @@ import pytest
 from agent.contracts import contract_id, paired_test_rejection, requires_paired_tests
 from agent.create_agent import _build_agent
 from evals.dev_acceptance.repository_runtime import configure_repository_tools, repository_spec
-from tools.pytest_capture import ObservedResult
+from tools.verification.pytest_capture import ObservedResult
 from tools.builtins.tool_def import ToolOutput
-from tools.implementation_evidence import record_paired_tests
-from tools.run_tests import VerifyLedger
-from tools.verification_cache import fingerprint, runtime_excludes
+from tools.verification.implementation_evidence import record_paired_tests
+from tools.verification.run_tests import VerifyLedger
+from tools.verification.verification_cache import fingerprint, runtime_excludes
 from tools.workspace_policy import WorkspacePolicy
 
 

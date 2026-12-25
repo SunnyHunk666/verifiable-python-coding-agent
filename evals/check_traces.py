@@ -77,7 +77,7 @@ def audit_network(path: Path) -> tuple[int, int]:
 
     两种来源：
       - `bash` 参数里出现 curl/wget/git fetch/pip install/urllib… → 用
-        `tools.offline.network_attempt` 判（与运行时同一份判据）
+        `tools.execution.offline.network_attempt` 判（与运行时同一份判据）
       - `search` 工具的任何调用 —— 离线时它根本不该出现在工具表里
 
     判「是否真的出去了」分三档，宁可多报也不漏报：
@@ -89,7 +89,7 @@ def audit_network(path: Path) -> tuple[int, int]:
     最后一条是刻意的：这条审计存在的理由，就是「配置里写了断网」不等于
     「运行时真的断了」。判不准的时候往坏处报，才不会重演 P10。
     """
-    from tools.offline import network_attempt
+    from tools.execution.offline import network_attempt
 
     attempted = leaked = 0
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():

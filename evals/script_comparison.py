@@ -19,15 +19,15 @@ from unittest.mock import patch
 
 from evals.dev_acceptance.run import run_worker, save
 from evals.script_comparison_cases import CASES, PROTECTED, REQUEST
-from tools.docker_runtime import local_image_id, require_local_docker
-from tools.script_sandbox import ProjectRuntimeProfile, execute_script
+from tools.execution.docker_runtime import local_image_id, require_local_docker
+from tools.execution.script_sandbox import ProjectRuntimeProfile, execute_script
 
 ROOT = Path(__file__).resolve().parents[1]
 IGNORED = {".git", "memory", "_scratch", ".pytest_cache", "__pycache__", ".openclaw", ".venv"}
 
 
 def identity(cases):
-    paths = ("evals/script_comparison.py", "evals/script_comparison_cases.py", "tools/script_sandbox.py")
+    paths = ("evals/script_comparison.py", "evals/script_comparison_cases.py", "tools/execution/script_sandbox.py")
     return sha256(json.dumps([list(map(asdict, cases)), [sha256((ROOT / p).read_bytes()).hexdigest() for p in paths]],
                             sort_keys=True).encode()).hexdigest()
 
@@ -272,7 +272,7 @@ def main():
             rng.shuffle(arms)
             jobs.extend((case, arm, repeat) for arm in arms)
     sources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in
-               ("agent/contracts.py", "agent/create_agent.py", "agent/runtime/script_runtime.py", "tools/script_sandbox.py",
+               ("agent/contracts.py", "agent/create_agent.py", "agent/runtime/script_runtime.py", "tools/execution/script_sandbox.py",
                 "agent/safety/access_scope.py", "agent/safety/task_scope.py", "agent/persistence/contract_identity.py",
                 "agent/planning/task_plan.py", "agent/planning/creation_scope.py", "agent/runtime/plan_progress.py",
                 "agent/safety/tool_guard.py", "agent/verification/completion_gate.py",

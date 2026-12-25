@@ -198,7 +198,7 @@ def completion_report(goal, ledger=None, *, objective=None, spec=None) -> dict:
     elif acceptance == "none":
         lines.append("验收要求：未要求运行验证。")
     elif acceptance == "buggy_regression":
-        from tools.regression_evidence import observed_regression
+        from tools.verification.regression_evidence import observed_regression
 
         probe = {"status": "no_current_run"}
         if ledger and ledger.observed_workspace and last and last["revision"] == ledger.revision:

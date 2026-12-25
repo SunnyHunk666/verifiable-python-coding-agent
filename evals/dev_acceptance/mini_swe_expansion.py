@@ -157,7 +157,7 @@ def run(output, manifest, batches, workers):
     from core.llm_config import get_config
     from evals.local_bench.data import load_candidates
     from evals.local_bench.repo_pilot import measure
-    from tools.docker_runtime import require_local_docker
+    from tools.execution.docker_runtime import require_local_docker
 
     require_local_docker()
     load_mini()

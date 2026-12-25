@@ -5,7 +5,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from evals.local_bench.repo_pilot import generated_test_trial, manifest
-from tools.implementation_evidence import compare_trials
+from tools.verification.implementation_evidence import compare_trials
 
 
 def _digest(entries):

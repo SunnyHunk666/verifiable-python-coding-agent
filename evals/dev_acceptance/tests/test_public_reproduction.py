@@ -8,8 +8,8 @@ from agent.contracts import public_reproduction_profile, reproduction_rejection
 from evals.dev_acceptance import public_reproduction as probe
 from evals.dev_acceptance.repository_runtime import repository_spec
 from tools.builtins.tool_def import ToolOutput
-from tools.reproduction_evidence import record_reproduction
-from tools.run_tests import VerifyLedger
+from tools.verification.reproduction_evidence import record_reproduction
+from tools.verification.run_tests import VerifyLedger
 from tools.workspace_policy import WorkspacePolicy
 
 

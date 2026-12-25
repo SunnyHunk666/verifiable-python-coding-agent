@@ -9,7 +9,7 @@ from agent.create_agent import _build_agent
 from agent.verification.test_quality import current_quality_rows
 from tests.test_test_delivery import action, claim, resolve
 from tools.executor import ToolCall
-from tools.mutation_analysis import Inventory
+from tools.verification.mutation_analysis import Inventory
 
 
 DISCOUNT = b"def discount(price):\n    if price >= 100:\n        return price * 0.8\n    return price\n"

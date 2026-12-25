@@ -7,7 +7,7 @@
 单次平均输入 13610 token —— 光工具说明书就占 **21.5%**。
 
 档位不是「删功能」。「精简」和「删能力」是两件事：
-    - 评测默认断网（`tools/offline.py`，2026-10-30 才真正实现）—— search 无从下手
+    - 评测默认断网（`tools/execution/offline.py`，2026-10-30 才真正实现）—— search 无从下手
       ⚠️ 这句话以前写的是「评测沙盒里没有网络」，但那时**根本没有人断过网**：
       58 题基线里有 22 道真的访问了外网，至少 3 道 curl 到了本题的 PR 补丁。
       「沙盒没网」曾经只是一个假设，不是事实 —— 现在它有开关、有测试、进报告了。
@@ -27,7 +27,7 @@
         memory_write 805   会话即焚，写了没人读；而且是全项目第 3 大的 schema
         memory_search 339  同上
         memory_list 180    同上
-        search 354         评测默认断网（tools/offline.py）。注意：这条理由在
+        search 354         评测默认断网（tools/execution/offline.py）。注意：这条理由在
                            2026-10-30 之前是**假的**——当时并没有断网，
                            模型真的用 search/curl 抄过答案
         git_commit 478     与 goal_complete 收工时的自动提交**功能重复**，0 次调用

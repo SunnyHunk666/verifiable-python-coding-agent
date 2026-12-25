@@ -112,7 +112,7 @@ def resolve_structured_turn(text, cwd, session, *, cwd_exists=True, client_facto
     """Resolve a turn, retaining its typed decision for the transport."""
     decision_id = uuid.uuid4().hex
     from agent.runtime.script_runtime import parse_script_request, script_entry_reply, make_script_goal
-    from tools.script_sandbox import ProjectRuntimeProfile
+    from tools.execution.script_sandbox import ProjectRuntimeProfile
     if _CANCEL.fullmatch(text):
         session.clear()
         return Interpretation("cancelled"), Chat(hint="已取消当前请求。", reason="cancelled", decision_id=decision_id)

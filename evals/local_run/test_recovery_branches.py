@@ -75,7 +75,7 @@ def make_runtime(cwd: Path):
     from agent.create_agent import AgentRuntime, GoalState
     from core.context import RuntimeContext
     from tools.executor import ToolExecutor
-    from tools.run_tests import VerifyLedger
+    from tools.verification.run_tests import VerifyLedger
 
     rt = AgentRuntime.__new__(AgentRuntime)      # 绕过 __init__ 的重依赖
     rt.goal = GoalState()

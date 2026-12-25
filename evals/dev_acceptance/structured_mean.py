@@ -38,7 +38,7 @@ def probe_contract(spec, root):
     from agent.contracts import has_current_full_verification
     from agent.create_agent import _build_agent
     from tools.executor import ToolCall
-    from tools.run_tests import GATE_REJECTION_MARKER
+    from tools.verification.run_tests import GATE_REJECTION_MARKER
 
     with chdir(root), patch.dict(os.environ, OPENCLAW_SANDBOX_ROOT=str(root)):
         runtime = _build_agent(root, root)

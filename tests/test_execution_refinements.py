@@ -16,8 +16,8 @@ from dev_acceptance.cases import CASES
 from dev_acceptance.grader import policy_for, setup
 from intent.signals import detect
 from tools.executor import ToolCall
-from tools.run_tests import VerifyLedger, make_run_tests_tool
-from tools.scratch import calculate
+from tools.verification.run_tests import VerifyLedger, make_run_tests_tool
+from tools.execution.scratch import calculate
 
 
 def test_ordered_batch_calculation_and_single_compatibility():
@@ -69,7 +69,7 @@ def coding(tmp_path, monkeypatch):
     result = runtime.executor.execute(ToolCall("write", "write", {
         "path": "tests/test_pricing.py", "content": case.generated_tests}))
     assert not result.is_error, result.content
-    import tools.verify as verify
+    import tools.verification.verify as verify
     original = verify.verify_changes
     invocations = []
 

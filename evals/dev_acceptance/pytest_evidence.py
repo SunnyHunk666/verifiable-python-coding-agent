@@ -6,7 +6,7 @@ import runpy
 import pytest
 
 
-Evidence = runpy.run_path(str(Path(__file__).resolve().parents[2] / "tools/pytest_observer.py"))["Evidence"]
+Evidence = runpy.run_path(str(Path(__file__).resolve().parents[2] / "tools/verification/pytest_observer.py"))["Evidence"]
 
 
 def run(root, evidence_path, targets):

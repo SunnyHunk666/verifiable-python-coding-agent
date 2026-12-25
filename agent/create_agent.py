@@ -29,7 +29,7 @@ from agent.runtime.goal_messages import (
 from agent.runtime.goal_runner import run_goal as run_goal
 from agent.runtime.goal_state import GoalState as GoalState
 from agent.runtime.tool_call_node import ToolCallNode as ToolCallNode
-from tools.run_tests import GATE_REJECTION_MARKER as GATE_REJECTION_MARKER
+from tools.verification.run_tests import GATE_REJECTION_MARKER as GATE_REJECTION_MARKER
 
 
 if __name__ == "__main__":

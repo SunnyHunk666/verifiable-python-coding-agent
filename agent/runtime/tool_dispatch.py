@@ -8,7 +8,7 @@ from agent.runtime.goal_state import GoalState
 from core.context import RuntimeContext
 from memory import MemoryManager
 from tools.executor import ToolExecutor
-from tools.run_tests import VerifyLedger
+from tools.verification.run_tests import VerifyLedger
 
 
 def configure_tool_dispatch(
@@ -38,7 +38,7 @@ def configure_tool_dispatch(
                 try:
                     from agent.runtime.script_runtime import requires_runtime
                     if requires_runtime(goal.spec) and not goal.changed_files:
-                        from tools.verification_cache import fingerprint, runtime_excludes
+                        from tools.verification.verification_cache import fingerprint, runtime_excludes
                         baseline = goal.progress.runtime_baseline or {}
                         if not baseline.get("workspace") or fingerprint(goal.spec.workspace_root, bounded=True, exclude=runtime_excludes(get_runtime_context(), memory_manager)) != baseline.get("workspace"):
                             return "[scope] Workspace changed after script diagnosis; restart against a fresh baseline."

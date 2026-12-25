@@ -1,5 +1,5 @@
 """Interpret public test executions on the original and submitted implementations."""
-from tools.regression_evidence import buggy_observation
+from tools.verification.regression_evidence import buggy_observation
 
 
 def _test_results(trial, files):

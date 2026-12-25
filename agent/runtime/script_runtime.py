@@ -5,8 +5,8 @@ import re
 import shlex
 from types import SimpleNamespace
 
-from tools.script_sandbox import ProjectRuntimeProfile, execute_script
-from tools.verification_cache import fingerprint
+from tools.execution.script_sandbox import ProjectRuntimeProfile, execute_script
+from tools.verification.verification_cache import fingerprint
 
 
 _REQUEST = re.compile(
@@ -181,7 +181,7 @@ def make_run_project_tool(goal, ledger, context, exclusions):
 
 def script_test_runner(goal, exclusions, deadline, events, *, profile_override=None):
     """Use the same pinned source-only sandbox for the existing full pytest suite."""
-    from tools.pytest_capture import instrument, command_result
+    from tools.verification.pytest_capture import instrument, command_result
 
     def run(command, cwd, timeout):
         argv = shlex.split(command)

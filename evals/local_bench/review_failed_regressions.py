@@ -10,7 +10,7 @@ import tempfile
 
 from evals.dev_acceptance.repository_container import _mount, command
 from evals.dev_acceptance.run import ROOT, save
-from tools.pytest_capture import command_result, instrument
+from tools.verification.pytest_capture import command_result, instrument
 
 
 REPORTS = ROOT / "evals/reports"

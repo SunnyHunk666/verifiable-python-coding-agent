@@ -6,8 +6,8 @@ from pathlib import Path
 from agent.runtime.goal_state import GoalState
 from tools.builtins.tool_def import Tool, ToolOutput
 from tools.git_tools import auto_commit_enabled, commit_task_artifacts
-from tools.run_tests import GATE_REJECTION_MARKER
-from tools.verify import VERIFY_TOOL_TIMEOUT
+from tools.verification.run_tests import GATE_REJECTION_MARKER
+from tools.verification.verify import VERIFY_TOOL_TIMEOUT
 
 def make_goal_complete_tool(
     goal: GoalState,

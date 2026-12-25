@@ -12,8 +12,8 @@ from agent.create_agent import _build_agent, ToolCallNode
 from agent.goal_resolver import Clarify, Goal
 from evals.metrics import MetricsCollector
 from tools.executor import ToolCall
-from tools.script_sandbox import ProjectRuntimeProfile, _classify, _copy_inputs, docker_argv, script_inputs
-from tools.verification_cache import fingerprint
+from tools.execution.script_sandbox import ProjectRuntimeProfile, _classify, _copy_inputs, docker_argv, script_inputs
+from tools.verification.verification_cache import fingerprint
 from web.server import WebSession, resolve_structured_turn
 
 IMAGE = "sha256:" + "a" * 64
@@ -227,7 +227,7 @@ def test_copy_only_sources_and_docker_flags(tmp_path, monkeypatch):
     assert set(files) == {"main.py"}
     _copy_inputs(root, dest, files)
     assert sorted(p.name for p in dest.iterdir()) == ["main.py"]
-    monkeypatch.setattr("tools.script_sandbox.docker_executable", lambda: "docker")
+    monkeypatch.setattr("tools.execution.script_sandbox.docker_executable", lambda: "docker")
     argv = docker_argv(dest, ProjectRuntimeProfile("main.py", IMAGE), "test-name", ["main.py"], 15)
     assert argv[-2:] == ["python", "main.py"] and IMAGE in argv
     assert "--network" in argv and argv[argv.index("--network") + 1] == "none"
@@ -244,7 +244,7 @@ def test_runtime_exit_classification(code,error,forced,status):
 
 
 def test_real_wrapper_never_invokes_runner_when_image_unavailable(tmp_path, monkeypatch):
-    from tools import script_sandbox
+    from tools.execution import script_sandbox
     (tmp_path / "main.py").write_text("print(1)")
     monkeypatch.setattr(script_sandbox, "require_local_docker", lambda: "unix:///fake.sock")
     monkeypatch.setattr(script_sandbox, "local_image_id", Mock(side_effect=RuntimeError("Docker unavailable")))
@@ -256,7 +256,7 @@ def test_real_wrapper_never_invokes_runner_when_image_unavailable(tmp_path, monk
 
 
 def test_wrapper_snapshot_and_external_change_detection(tmp_path, monkeypatch):
-    from tools import script_sandbox
+    from tools.execution import script_sandbox
     root = tmp_path.resolve()
     (root / "main.py").write_text("print(1)")
     (root / ".env").write_text("not copied")
@@ -278,7 +278,7 @@ def test_wrapper_snapshot_and_external_change_detection(tmp_path, monkeypatch):
 def test_bounded_output_and_exact_container_cleanup(monkeypatch):
     from io import BytesIO
     from types import SimpleNamespace
-    from tools import script_sandbox
+    from tools.execution import script_sandbox
     process = Mock()
     process.stdout = BytesIO(b"A" * (script_sandbox.MAX_OUTPUT + 1))
     process.stderr = BytesIO(b"err")
@@ -293,7 +293,7 @@ def test_bounded_output_and_exact_container_cleanup(monkeypatch):
 
 
 def test_remote_docker_host_is_rejected_without_running_commands(monkeypatch):
-    from tools import docker_runtime
+    from tools.execution import docker_runtime
     monkeypatch.setenv("DOCKER_HOST", "tcp://192.0.2.1:2375")
     run = Mock()
     monkeypatch.setattr(docker_runtime.subprocess, "run", run)

@@ -201,8 +201,8 @@ def _prepare_group(goal, step, related, files, delivery):
 
 def _trial(workspace, targets, deadline, *, trace_files=(), timeout=45):
     from core.request_budget import closeout_command_timeout
-    from tools.verify import _subprocess_runner
-    from tools.verification_cache import fingerprint
+    from tools.verification.verify import _subprocess_runner
+    from tools.verification.verification_cache import fingerprint
     before = fingerprint(workspace)
     if before is None:
         raise ValueError("Cannot fingerprint isolated test inputs")
@@ -220,7 +220,7 @@ def _trial(workspace, targets, deadline, *, trace_files=(), timeout=45):
 
 
 def _compare_group(source, temp, step, overlays, targets, expected, files, deadline):
-    from tools.implementation_evidence import compare_trials
+    from tools.verification.implementation_evidence import compare_trials
     trials = []
     with tempfile.TemporaryDirectory(dir=temp, prefix=f"step-{step}-") as folder:
         for side in ("base", "submitted"):
@@ -245,7 +245,7 @@ def _compare_group(source, temp, step, overlays, targets, expected, files, deadl
 @contextmanager
 def isolated_workspace(bound):
     """Freeze the currently verified workspace; never edit the live project."""
-    from tools.verification_cache import fingerprint
+    from tools.verification.verification_cache import fingerprint
     root, expected_workspace, exclude, _ = bound
     files = {}
     if fingerprint(root, bounded=True, exclude=exclude, file_digests=files) != expected_workspace:
@@ -305,7 +305,7 @@ def run_pairs(goal, ledger, deadline, *, completed=None):
 def record_structured_pairs(result, goal, ledger, deadline, force=False, *, local_runner=True):
     from tools.builtins.tool_def import ToolOutput
     from agent.verification.test_delivery import delivery_rejection
-    from tools.verification_cache import fingerprint
+    from tools.verification.verification_cache import fingerprint
     if not (requires_structured_pairs(goal.spec) and final_stage(goal.progress)
             and result.metadata.get("test_ok") and ledger.workspace_evidence):
         return result
